@@ -1,0 +1,17 @@
+scenario,mode,design,eps,runs,loss_real,recall,early_alarm_rate,delay_median_s,delay_max_s
+fuego_lento,ml,iid,0.8,15,0.7994,1.0,0.0,2289.1,2798.8
+fuego_lento,ml,iid,0.9,15,0.8997,1.0,0.0,3894.5,5664.5
+fuego_lento,ml,iid,0.95,15,0.95,0.933,0.0,5543.7,16238.8
+fuego_lento,ml,iid,0.98,15,0.9799,0.133,0.0,4553.6,4822.9
+fuego_lento,rules,iid,0.8,15,0.7994,1.0,0.0,4148.8,7312.9
+fuego_lento,rules,iid,0.9,15,0.8997,1.0,0.0,11528.8,16508.8
+fuego_lento,rules,iid,0.95,15,0.95,0.333,0.0,13779.1,17199.1
+fuego_lento,rules,iid,0.98,15,0.9799,0.0,0.0,,
+fuego_rapido,ml,iid,0.8,15,0.7995,1.0,0.0,290.1,364.1
+fuego_rapido,ml,iid,0.9,15,0.8998,1.0,0.0,343.9,513.3
+fuego_rapido,ml,iid,0.95,15,0.9499,1.0,0.0,468.9,674.1
+fuego_rapido,ml,iid,0.98,15,0.9798,1.0,0.0,649.1,876.1
+fuego_rapido,rules,iid,0.8,15,0.7995,1.0,0.0,406.5,461.5
+fuego_rapido,rules,iid,0.9,15,0.8998,1.0,0.0,483.9,655.1
+fuego_rapido,rules,iid,0.95,15,0.9499,1.0,0.0,616.5,773.9
+fuego_rapido,rules,iid,0.98,15,0.9798,0.867,0.0,748.3,1041.9
