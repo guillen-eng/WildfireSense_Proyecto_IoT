@@ -1,0 +1,3 @@
+run_id,seed,cloud_during_run,sent,received,offered_msg_s,evidence_batches,evidence_readings,evidence_dropped_batches,evidence_dropped_readings,backlog_before_reconnect,backlog_final,processing_p95_ms,processing_p99_ms,sender_to_decision_p95_ms,sender_to_decision_p99_ms,peak_rss_kib
+f66e501d065c,42,true,119701,119701,1994.99,215,3302,0,0,0,0,0.182,0.345,4.185,20.461,56632
+5ff7d297fb2f,43,false,119701,119701,1994.98,221,3263,0,0,314,0,0.348,0.773,278.023,370.566,81080
