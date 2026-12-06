@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import math
+import time
 
 from .contract import parse_reading, MEASUREMENTS, BANNED_FIELDS
 from .features import Filters
@@ -142,7 +143,8 @@ class Node:
 
 
 class Engine:
-    def __init__(self, forest=None, mode="ml", capacity=4096, policy=None):
+    def __init__(self, forest=None, mode="ml", capacity=4096, policy=None, profiler=None):
+        self.profiler = profiler
         self.forest = forest or Forest()
         self.policy = DetectionPolicy() if policy is None else policy
         if not isinstance(self.policy, DetectionPolicy):
@@ -208,6 +210,8 @@ class Engine:
         return events
 
     def handle(self, topic, msg):
+        prof = self.profiler
+        tic = time.perf_counter_ns() if prof is not None else 0
         if not isinstance(msg, dict) or BANNED_FIELDS.intersection(msg):
             raise ValueError("Invalid message")
         if "values" in msg or "v" in msg:
@@ -258,11 +262,15 @@ class Engine:
             type(period) not in (int, float) or not 1 <= period <= 3600
         ):
             raise ValueError("Invalid period")
+        if prof is not None:
+            prof.elapsed(run, 'validation', tic)
         return self.evaluate(
             run, node, boot, seq, stamp.timestamp(), v, msg["timebase"], period
         )
 
     def evaluate(self, run, node, boot, seq, t, v, clock="simulated", period=None):
+        prof = self.profiler
+        tic = time.perf_counter_ns() if prof is not None else 0
         key = (run, node)
         s = self.nodes.get(key)
         if s and (t <= s.t or (boot == s.boot and seq <= s.seq)):
@@ -323,17 +331,27 @@ class Engine:
                 )
             )
             s.health = health
-        x = s.filters.update(t, v)
+        if prof is not None:
+            prof.elapsed(run, "state_health", tic)
+            x = prof.call(run, "filters", s.filters.update, t, v)
+            tic = time.perf_counter_ns()
+        else:
+            x = s.filters.update(t, v)
         if self.mode == "rules":
             cls, score = "rules", None
             fire = x[0] >= 35.5 and x[2] >= 0.30 and (x[5] < 90 or x[4] > 1.5)
         else:
-            cls, score = self.forest.predict(x)
+            cls, score = (prof.call(run, "rf_predict", self.forest.predict, x)
+                          if prof is not None else self.forest.predict(x))
             fire = (
                 score >= self.policy.fire_score
                 and x[0] >= self.policy.min_pm25
                 and x[2] >= self.policy.min_fine_fraction
             )
+        if prof is not None:
+            if self.mode == "rules":
+                prof.elapsed(run, "rules", tic)
+            tic = time.perf_counter_ns()
         if fire:
             s.clear_since = None
             if s.since is None:
@@ -415,4 +433,6 @@ class Engine:
                 s.alarm = s.risk = s.unconfirmed_alarm = False
                 s.evidence = -math.inf
         self.accepted += 1
+        if prof is not None:
+            prof.elapsed(run, "decision", tic)
         return (cls, score), events
