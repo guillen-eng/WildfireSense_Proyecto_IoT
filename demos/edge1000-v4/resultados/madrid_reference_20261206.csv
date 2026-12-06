@@ -1,0 +1,3 @@
+year,paired_rows,inversions,pm10_zero,ordered_positive_pairs,pearson,spearman,pm25_p05,pm25_median,pm25_p95,pm10_p05,pm10_median,pm10_p95,ratio_ordered_p05,ratio_ordered_median,ratio_ordered_p95,summer_pm25_p05,summer_pm25_median,summer_pm25_p95,summer_pm10_p05,summer_pm10_median,summer_pm10_p95
+2025,92235,1032,592,90790,0.8358613353554185,0.8763163144838646,1,7,22,3,15,46,0.2254867770996802,0.5,0.9285714285714286,2,12,31,8,25,63
+2026,77167,277,733,76272,0.8394644032527532,0.8842153006518694,1,8,23,3,17,53,0.2,0.4666666666666667,0.8,2,10,26,7,23,61
