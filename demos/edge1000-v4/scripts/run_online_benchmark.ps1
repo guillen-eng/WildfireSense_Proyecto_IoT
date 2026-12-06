@@ -27,6 +27,13 @@ function Read-Status {
     $raw = Invoke-Compose @("exec","-T","mosquitto","mosquitto_sub","-h","127.0.0.1","-t","wildfiresense/edge/status","-R","-C","1","-W","15")
     return ($raw -join [Environment]::NewLine | ConvertFrom-Json)
 }
+function Save-Cgroup([string]$name) {
+    # Diagnostic only: cgroup v2 on current Docker Linux, v1 fallback.
+    $raw = & docker @prefix exec -T edge sh -c 'if [ -r /sys/fs/cgroup/cpu.stat ]; then cat /sys/fs/cgroup/cpu.stat; echo CPU_MAX; cat /sys/fs/cgroup/cpu.max; elif [ -r /sys/fs/cgroup/cpu/cpu.stat ]; then cat /sys/fs/cgroup/cpu/cpu.stat; echo CPU_QUOTA; cat /sys/fs/cgroup/cpu/cpu.cfs_quota_us; echo CPU_PERIOD; cat /sys/fs/cgroup/cpu/cpu.cfs_period_us; else echo CPU_CGROUP_UNAVAILABLE; fi'
+    $code = $LASTEXITCODE
+    $raw | Set-Content -Encoding UTF8 (Join-Path $dir $name)
+    if ($code -ne 0) { Write-Warning "Cgroup capture failed: $name" }
+}
 function Save-Json($obj, [string]$path) {
     $obj | ConvertTo-Json -Depth 30 | Set-Content -Encoding UTF8 $path
 }
@@ -66,14 +73,18 @@ $cmd = @("run","--rm","--no-deps","simulator","python","-m","lab.mqtt_run",
     "--speed",$Speed.ToString($ci),"--scene",$Scene,"--seed","$Seed")
 if ($Profiling -eq 1) { $cmd += "--profile" }
 # Keep partial output even if the simulator exits with a nonzero PDR status.
+Save-Cgroup "cpu_before.txt"
 $raw = & docker @prefix @cmd
 $runExit = $LASTEXITCODE
+Save-Cgroup "cpu_after_send.txt"
 $raw | Set-Content -Encoding UTF8 (Join-Path $dir "simulator.json")
-if ($runExit -ne 0) { throw "Simulator failed ($runExit); inspect saved output in $dir" }
-$result = ($raw -join [Environment]::NewLine | ConvertFrom-Json)
+Save-Json ([ordered]@{simulator_exit=$runExit}) (Join-Path $dir "execution.json")
 Start-Sleep -Seconds 15
+Save-Cgroup "cpu_after_flush.txt"
 $final = Read-Status
 Save-Json $final (Join-Path $dir "edge_final.json")
+if ($runExit -ne 0) { throw "Simulator failed ($runExit); inspect saved output in $dir" }
+$result = ($raw -join [Environment]::NewLine | ConvertFrom-Json)
 if ($Profiling -eq 1) {
     $rawProfile = Invoke-Compose @("exec","-T","edge","cat","/app/state/profile.json")
     $rawProfile | Set-Content -Encoding UTF8 (Join-Path $dir "edge_profile.json")
