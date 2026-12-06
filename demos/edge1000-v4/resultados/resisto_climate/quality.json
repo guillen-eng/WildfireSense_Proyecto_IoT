@@ -1,0 +1,12 @@
+{
+  "raw": 497749,
+  "duplicate_extra_rows": 12905,
+  "invalid_time_or_id": 68,
+  "outside_summer": 192885,
+  "invalid_pair": 260088,
+  "duplicate_keys_excluded": 6120,
+  "paired_summer_rows": 25681,
+  "source_alert_excluded": 2,
+  "sensor_hours": 24443,
+  "site_hours": 1607
+}
