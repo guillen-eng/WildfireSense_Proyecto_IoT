@@ -133,6 +133,8 @@ def group_suspected_fire(events, gap_s=MAX_NEIGHBOUR_GAP_S):
         first_ts = {}
         for e in ordered:
             first_ts.setdefault(e["node_id"], e["_ts"])
+        received = [_timestamp(e.get("received_at")) for e in cluster]
+        received = [t for t in received if t is not None]
         origin_ts = ordered[0]["_ts"]
         timeline = [
             dict(
@@ -148,6 +150,8 @@ def group_suspected_fire(events, gap_s=MAX_NEIGHBOUR_GAP_S):
                 timeline=timeline,
                 duration_s=round(ordered[-1]["_ts"] - origin_ts, 1),
                 run_id=run,
+                first_received_at=(datetime.fromtimestamp(min(received), timezone.utc).isoformat()
+                                   if received else None),
                 first_seen=datetime.fromtimestamp(ordered[0]["_ts"], timezone.utc).isoformat(),
                 last_seen=datetime.fromtimestamp(ordered[-1]["_ts"], timezone.utc).isoformat(),
                 first_node=ordered[0]["node_id"],
