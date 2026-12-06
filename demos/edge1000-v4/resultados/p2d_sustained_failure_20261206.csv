@@ -1,0 +1,2 @@
+run_id,nominal_rate,sent,accepted,pdr,send_duration_s,offered_msg_s,accepted_per_send_s,edge_cpu_mean_cores,peak_rss_kib,gaps,health_events,backlog,send_errors_at_drain,send_errors_later,processing_p95_ms,delivery_p95_ms,cgroup_periods_delta,cgroup_throttled_periods_delta,cgroup_throttled_usec_delta,simulator_exit
+0f0968b7edf4,6000,1800000,287229,0.15957166666666667,489.161,3679.77,587.1870406675921,0.4318352598845668,189632,1497819,167122,74,90296,119082,0.6,10743.18,5016,1829,58574197,1
