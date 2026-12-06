@@ -9,6 +9,7 @@ from __future__ import annotations
 from edge.transport import ACK, PING, PONG, STATS, SUMMARY, wire
 from .analysis import summarize
 from edge.zones import SCHEMA as ZONE_SCHEMA
+from edge.profiling import Profiler
 from .incidents import group_suspected_fire
 from . import readings as rd
 from . import labels as lb
@@ -569,6 +570,18 @@ def serve_http(
 def run_mqtt(store: AlertStore, status: BrokerStatus, host: str, port: int):
     import paho.mqtt.client as mqtt
 
+    flag = os.environ.get("CLOUD_PROFILE", "0")
+    if flag not in ("0", "1"):
+        raise ValueError("CLOUD_PROFILE must be 0 or 1")
+    prof = Profiler(role="cloud") if flag == "1" else None
+    profile_path = os.environ.get("CLOUD_PROFILE_PATH", "/app/state/cloud_profile.json")
+    next_report = 0
+
+    def measure(stage, fn, *args, **kwargs):
+        if prof is None:
+            return fn(*args, **kwargs)
+        return prof.call(None, stage, fn, *args, **kwargs)
+
     def on_connect(client, userdata, flags, reason_code, properties):
         if reason_code.is_failure:
             status.connected.clear()
@@ -595,12 +608,12 @@ def run_mqtt(store: AlertStore, status: BrokerStatus, host: str, port: int):
         status.connected.clear()
         LOGGER.warning("MQTT_DISCONNECTED %s", reason_code)
 
-    def on_message(client, userdata, msg):
+    def handle_message(client, userdata, msg):
         try:
             if msg.topic == rd.READINGS_TOPIC:
-                result, batch_id, added, dup = store.ingest_readings(msg.payload)
+                result, batch_id, added, dup = measure('cloud_evidence', store.ingest_readings, msg.payload)
                 if result in ("inserted", "duplicate"):
-                    client.publish(ACK, wire(dict(event_id=batch_id)), qos=1)
+                    measure('cloud_ack_publish', client.publish, ACK, wire(dict(event_id=batch_id)), qos=1)
                     LOGGER.info(
                         "READINGS_STORED batch=%s inserted=%s duplicates=%s",
                         batch_id,
@@ -629,19 +642,19 @@ def run_mqtt(store: AlertStore, status: BrokerStatus, host: str, port: int):
                 client.publish(PONG, msg.payload, qos=0)
                 return
             if msg.topic == SUMMARY:
-                result, ident = store.ingest_summary(msg.payload)
+                result, ident = measure('cloud_summary', store.ingest_summary, msg.payload)
                 if result in ("inserted", "duplicate"):
-                    client.publish(ACK, wire(dict(event_id=ident)), qos=1)
+                    measure('cloud_ack_publish', client.publish, ACK, wire(dict(event_id=ident)), qos=1)
                 elif result == "conflict":
                     LOGGER.error("SUMMARY_ID_CONFLICT not acknowledged")
                 else:
                     LOGGER.warning("SUMMARY_REJECTED invalid payload")
                 return
-            result = store.ingest(msg.topic, msg.payload)
+            result = measure('cloud_alert', store.ingest, msg.topic, msg.payload)
             if result in ("inserted", "duplicate") and (
                 ident := json.loads(msg.payload).get("event_id")
             ):
-                client.publish(ACK, wire(dict(event_id=ident)), qos=1)
+                measure('cloud_ack_publish', client.publish, ACK, wire(dict(event_id=ident)), qos=1)
             if result == "inserted":
                 LOGGER.info(
                     "ALERT_STORED topic=%s bytes=%s", msg.topic, len(msg.payload)
@@ -653,6 +666,20 @@ def run_mqtt(store: AlertStore, status: BrokerStatus, host: str, port: int):
         except (ValueError, KeyError, TypeError, sqlite3.Error):
             LOGGER.exception("ALERT_STORE_ERROR database write failed")
             # Paho will still ACK QoS1; do not claim this is lossless under DB failure.
+
+    def on_message(client, userdata, msg):
+        nonlocal next_report
+        if prof is None:
+            return handle_message(client, userdata, msg)
+        stage = {TOPIC:"cloud_callback_alert", SUMMARY:"cloud_callback_summary",
+                 rd.READINGS_TOPIC:"cloud_callback_evidence"}.get(msg.topic, "cloud_callback_control")
+        try:
+            return prof.call(None, stage, handle_message, client, userdata, msg)
+        finally:
+            now = time.monotonic()
+            if now >= next_report:
+                prof.write(profile_path)
+                next_report = now + 10
 
     while True:
         client = mqtt.Client(

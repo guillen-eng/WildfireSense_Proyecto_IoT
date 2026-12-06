@@ -3,7 +3,7 @@
 Single event-loop owner. Totals cover all recorded calls; quantiles cover only
 the most recent samples. Nested stage times are inclusive, not additive.
 """
-from collections import deque
+from collections import deque, OrderedDict
 from math import ceil
 from pathlib import Path
 import json
@@ -44,11 +44,19 @@ class Profiler:
         "journal_save", "journal_evidence", "journal_confirm", "journal_pending",
         "publish_call", "global_flush", "zone_flush", "evidence_flush",
         "sender_to_rx", "status", "report_write", "invalid_callback",
+        "ack_alert", "ack_summary", "ack_evidence",
+        "generate", "serialize", "schedule_lateness", "pump",
+        "cloud_alert", "cloud_summary", "cloud_evidence", "cloud_ack_publish",
+        "cloud_callback_alert", "cloud_callback_summary", "cloud_callback_evidence",
+        "cloud_callback_control",
     ))
 
-    def __init__(self, max_runs=4, sample_limit=2048):
+    def __init__(self, max_runs=4, sample_limit=2048, role='edge'):
         if not 1 <= max_runs <= 16 or not 1 <= sample_limit <= 8192:
             raise ValueError("Invalid profiler capacity")
+        if role not in ('edge', 'simulator', 'cloud'):
+            raise ValueError('Invalid profiler role')
+        self.role = role
         self.max_runs = max_runs
         self.sample_limit = sample_limit
         self.runs = {}
@@ -57,6 +65,8 @@ class Profiler:
         self.report_errors = 0
         self.session = uuid.uuid4().hex
         self.start = time.monotonic()
+        self.cpu_start = time.process_time()
+        self.counters = {}
 
     def add(self, run, stage, ns):
         if stage not in self.STAGES or ns < 0:
@@ -90,7 +100,8 @@ class Profiler:
     def snapshot(self):
         def bucket(b):
             return {k: v.report() for k, v in sorted(b.items())}
-        return dict(schema="edge-profile-v1", session=self.session,
+        return dict(schema=self.role + "-profile-v1", session=self.session,
+                    cpu_s=round(time.process_time() - self.cpu_start, 6), counters=dict(self.counters),
                     elapsed_s=round(time.monotonic() - self.start, 3),
                     sample_limit=self.sample_limit, max_runs=self.max_runs,
                     overflow_calls=self.overflow_calls, report_errors=self.report_errors,
@@ -110,3 +121,44 @@ class Profiler:
             self.report_errors += 1
         finally:
             self.elapsed(None, "report_write", start)
+
+
+class AckTracker:
+    """Track first successful local publish to matching application ACK.
+
+    Includes retries, queueing and Cloud processing. Not a pure network RTT.
+    A process restart loses outstanding measurements, not journal events.
+    """
+    STAGES = frozenset(("ack_alert", "ack_summary", "ack_evidence"))
+
+    def __init__(self, profiler, limit=4096):
+        if not 1 <= limit <= 4096:
+            raise ValueError("Invalid ACK tracking capacity")
+        self.profile = profiler
+        self.limit = limit
+        self.pending = OrderedDict()
+
+    def _inc(self, key):
+        self.profile.counters[key] = self.profile.counters.get(key, 0) + 1
+
+    def sent(self, ident, stage, run, start):
+        if not isinstance(ident, str) or not 0 < len(ident) <= 128 or stage not in self.STAGES:
+            self._inc("ack_untracked_publish")
+            return
+        if ident in self.pending:
+            self._inc("ack_republish")
+            return
+        if len(self.pending) >= self.limit:
+            self.pending.popitem(last=False)
+            self._inc("ack_tracking_evictions")
+        self.pending[ident] = (stage, run, start)
+        self.profile.counters["ack_pending"] = len(self.pending)
+
+    def confirmed(self, ident, now):
+        item = self.pending.pop(ident, None)
+        if item is None:
+            self._inc("ack_unmatched")
+            return
+        stage, run, start = item
+        self.profile.add(run, stage, now - start)
+        self.profile.counters["ack_pending"] = len(self.pending)

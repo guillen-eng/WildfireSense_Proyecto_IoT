@@ -10,6 +10,7 @@ from pathlib import Path
 import paho.mqtt.client as mqtt
 from edge.logic import READINGS, SOS, adapt
 from edge.transport import STATS, READY, wire
+from edge.profiling import Profiler
 from .fleet import fleet
 
 
@@ -143,25 +144,41 @@ def run(args):
                 args.nodes, args.cycles, args.period, args.seed, args.scene, run_id
             )
         )
+        prof = Profiler(role="simulator") if getattr(args, "profile", False) else None
         at = time.monotonic()
-        for sim_t, msg in stream:
+        stream = iter(stream)
+        while True:
+            try:
+                sim_t, msg = prof.call(run_id, "generate", next, stream) if prof is not None else next(stream)
+            except StopIteration:
+                break
             when = at + sim_t / args.speed
             while (rest := when - time.monotonic()) > 0:
                 pool.pump(min(rest, 0.04))
+            if prof is not None:
+                prof.add(run_id, "schedule_lateness", int(max(0, time.monotonic() - when) * 1e9))
             topic = SOS if msg["type"] == "sos" else READINGS + msg["node_id"]
             if msg["node_id"] not in node_clients:
                 node_clients[msg["node_id"]] = len(node_clients) % len(pool.clients)
             c = pool.clients[node_clients[msg["node_id"]]]
             msg["sent_unix_ns"] = time.time_ns()
-            rc = c.publish(topic, wire(msg), qos=int(topic == SOS)).rc
+            if prof is not None:
+                payload = prof.call(run_id, "serialize", wire, msg)
+                rc = prof.call(run_id, "publish_call", c.publish, topic, payload, qos=int(topic == SOS)).rc
+            else:
+                rc = c.publish(topic, wire(msg), qos=int(topic == SOS)).rc
             if rc != mqtt.MQTT_ERR_SUCCESS:
                 raise RuntimeError(f"PUBLISH rc={rc}")
-            pool.pump(0)
+            if prof is not None:
+                prof.call(run_id, 'pump', pool.pump, 0)
+            else:
+                pool.pump(0)
             if topic == SOS:
                 sos += 1
             else:
                 sent += 1
         send_duration = time.monotonic() - at
+        send_cpu_s = time.process_time() - prof.cpu_start if prof is not None else None
         try:
             pool.wait(
                 lambda: (
@@ -194,6 +211,9 @@ def run(args):
             stats_before=start,
             stats_after=last,
         )
+        if prof is not None:
+            result['simulator_profile'] = prof.snapshot()
+            result['simulator_profile']['send_phase_cpu_s'] = round(send_cpu_s, 6)
         print(json.dumps(result, indent=2))
         if args.out:
             args.out.parent.mkdir(exist_ok=True, parents=True)
@@ -219,4 +239,5 @@ if __name__ == "__main__":
     p.add_argument("--scene", choices=["normal", "fast_fire"], default="fast_fire")
     p.add_argument("--file", type=Path)
     p.add_argument("--out", type=Path)
+    p.add_argument("--profile", action="store_true", help="Record bounded simulator stage timings")
     run(p.parse_args())

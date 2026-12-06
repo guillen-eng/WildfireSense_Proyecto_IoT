@@ -38,6 +38,9 @@ services:
       MQTT_HOST: mosquitto
       MQTT_PORT: "1883"
       EDGE_PROFILE: "${EDGE_PROFILE:-0}"
+      EDGE_EVIDENCE: "${EDGE_EVIDENCE:-1}"
+      EDGE_ZONES: "${EDGE_ZONES:-1}"
+      EDGE_ZONE_NODES: "${EDGE_ZONE_NODES:-1000}"
     cpus: 0.5
     mem_limit: 512m
     restart: unless-stopped

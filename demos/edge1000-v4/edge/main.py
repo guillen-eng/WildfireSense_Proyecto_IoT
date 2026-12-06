@@ -11,7 +11,7 @@ import paho.mqtt.client as mqtt
 from .logic import Engine, DetectionPolicy, ALERTS, HEALTH, READINGS, SOS, iso
 from .evidence import EVIDENCE, TRIGGERS, EvidenceBuffer
 from .zones import ZoneWindows
-from .profiling import Profiler
+from .profiling import Profiler, AckTracker
 from .transport import (
     ACK,
     PING,
@@ -36,6 +36,7 @@ class Gateway:
         if profile_flag not in ("0", "1"):
             raise ValueError("EDGE_PROFILE must be 0 or 1")
         self.profile = Profiler() if profile_flag == "1" else None
+        self.ack_tracker = AckTracker(self.profile) if self.profile is not None else None
         self.profile_path = os.getenv("EDGE_PROFILE_PATH", "state/profile.json")
         self.next_profile = 0
         self.engine = Engine(profiler=self.profile, policy=DetectionPolicy(
@@ -71,12 +72,17 @@ class Gateway:
         self.start = time.monotonic()
 
     def send(self, topic, payload, qos=0, retain=False):
+        ack_start = time.perf_counter_ns() if self.ack_tracker is not None and topic in (ALERTS, SUMMARY, EVIDENCE) else None
         info = (self.profile.call(None, "publish_call", self.client.publish, topic, payload, qos=qos, retain=retain)
                 if self.profile is not None else self.client.publish(topic, payload, qos=qos, retain=retain))
         if info.rc != mqtt.MQTT_ERR_SUCCESS:
             self.count["send_errors"] += 1
             return
         if topic in (ALERTS, SUMMARY, EVIDENCE):
+            if ack_start is not None:
+                obj = json.loads(payload)
+                stage = {ALERTS:"ack_alert", SUMMARY:"ack_summary", EVIDENCE:"ack_evidence"}[topic]
+                self.ack_tracker.sent(obj.get("event_id"), stage, obj.get("run_id"), ack_start)
             self.count["up_payload_bytes"] += len(payload.encode())
             self.count["up_publish_bytes"] += publish_size(
                 topic, len(payload.encode()), qos
@@ -162,7 +168,9 @@ class Gateway:
                 return
             if msg.topic == ACK:
                 if prof is not None:
+                    ack_now = time.perf_counter_ns()
                     prof.call(None, "journal_confirm", self.store.confirm, data["event_id"])
+                    self.ack_tracker.confirmed(data["event_id"], ack_now)
                 else:
                     self.store.confirm(data["event_id"])
                 return
