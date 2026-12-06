@@ -1,0 +1,17 @@
+split,model,design,fires,detected,clean_detected,pre_ignition_episodes,negatives,false_positive_episodes,median_clean_delay_s,median_post_delay_s
+development,control24,A_original,20,20,20,0,40,0,413.43,413.43
+development,control24,D_joint,20,20,18,2,40,8,292.805,208.845
+development,deployed,A_original,20,20,20,0,40,0,413.43,413.43
+development,deployed,D_joint,20,20,18,2,40,9,327.3,249.745
+development,mixed12,A_original,20,20,20,0,40,0,413.43,413.43
+development,mixed12,D_joint,20,20,18,2,40,7,395.915,395.915
+development,mixed24,A_original,20,20,20,0,40,0,413.43,413.43
+development,mixed24,D_joint,20,20,19,1,40,5,370.36,385.915
+development,mixed6,A_original,20,18,18,0,40,0,442.185,442.185
+development,mixed6,D_joint,20,18,18,0,40,5,326.4,326.4
+reference,control24,A_original,40,40,40,0,80,0,329.435,329.435
+reference,control24,D_joint,40,30,26,14,80,30,574.595,269.08
+reference,deployed,A_original,40,40,40,0,80,0,452.125,452.125
+reference,deployed,D_joint,40,30,27,13,80,33,369.02,269.08
+reference,mixed24,A_original,40,40,40,0,80,0,452.125,452.125
+reference,mixed24,D_joint,40,38,34,5,80,14,316.925,261.135

@@ -1,0 +1,7 @@
+mode,baseline_detected_of_12,candidate_detected_of_12,baseline_negative_high_of_24,candidate_negative_high_of_24,baseline_pre_ignition_of_12,candidate_pre_ignition_of_12,baseline_delay_mean_s,candidate_delay_mean_s
+baseline,12,12,0,0,0,0,655.79,735.79
+high_background,0,10,24,23,12,8,,342.84
+coarse_mixture,0,0,0,0,0,0,,
+high_humidity,11,0,0,0,0,0,2054.96,
+pm25_underread,10,10,0,0,0,0,1121.05,1070.83
+single_node,0,0,0,0,0,0,,
