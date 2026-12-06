@@ -1,0 +1,3 @@
+model,role,accuracy,macro_f1,detected,fires,false_positive_episodes,negative_episodes,mean_delay_s,scenario_passed,scenario_total
+rf-a288fc78989a,baseline,0.8135728923414193,0.7602814239397185,12,12,0,24,629.99,,
+rf-4928704aa2cc,candidate,0.8164037554210551,0.7696980116558344,12,12,0,24,630.82,9,9
