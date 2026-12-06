@@ -2,11 +2,14 @@
 
 import json
 import os
+import sqlite3
 import time
 import uuid
+from datetime import datetime
 from collections import Counter, deque
 import paho.mqtt.client as mqtt
 from .logic import Engine, DetectionPolicy, ALERTS, HEALTH, READINGS, SOS, iso
+from .evidence import EVIDENCE, TRIGGERS, EvidenceBuffer
 from .transport import (
     ACK,
     PING,
@@ -47,6 +50,11 @@ class Gateway:
         self.timing = deque(maxlen=50000)
         self.delivery = deque(maxlen=50000)
         self.count = Counter()
+        enabled = os.getenv("EDGE_EVIDENCE", "1")
+        if enabled not in ("0", "1"):
+            raise ValueError("EDGE_EVIDENCE must be 0 or 1")
+        self.evidence = EvidenceBuffer(self.save_evidence) if enabled == "1" else None
+        self.next_evidence_flush = 0
         self.cpu_start = time.process_time()
         self.start = time.monotonic()
 
@@ -55,11 +63,27 @@ class Gateway:
         if info.rc != mqtt.MQTT_ERR_SUCCESS:
             self.count["send_errors"] += 1
             return
-        if topic in (ALERTS, SUMMARY):
+        if topic in (ALERTS, SUMMARY, EVIDENCE):
             self.count["up_payload_bytes"] += len(payload.encode())
             self.count["up_publish_bytes"] += publish_size(
                 topic, len(payload.encode()), qos
             )
+            if topic == EVIDENCE:
+                self.count["evidence_up_payload_bytes"] += len(payload.encode())
+                self.count["evidence_up_publish_bytes"] += publish_size(topic, len(payload.encode()), qos)
+
+    def save_evidence(self, batch):
+        try:
+            saved = self.store.save_evidence(batch)
+        except (sqlite3.Error, ValueError, OverflowError):
+            saved = False
+        if not saved:
+            self.count["evidence_dropped_batches"] += 1
+            self.count["evidence_dropped_readings"] += len(batch["readings"])
+            return
+        self.count["evidence_batches"] += 1
+        self.count["evidence_readings"] += len(batch["readings"])
+        # The regular retry loop publishes pending evidence after critical messages.
 
     def on_connect(self, client, userdata, flags, reason, properties):
         if not reason.is_failure:
@@ -80,6 +104,9 @@ class Gateway:
         if event["decision"] in (
             "suspected_fire", "sos_alert", "unconfirmed_fire_risk"
         ):
+            if self.evidence is not None and event["decision"] in TRIGGERS:
+                t = datetime.fromisoformat(event["reading_timestamp"]).timestamp()
+                self.evidence.trigger(event["run_id"], event["node_id"], t, event.get("neighbour"))
             print(
                 "ALARMA LOCAL",
                 event["decision"],
@@ -113,6 +140,11 @@ class Gateway:
             ms = 1000 * (time.perf_counter() - tic)
             if prediction is not None:
                 self.timing.append(ms)
+                if self.evidence is not None:
+                    run = "raw-live" if "values" in data or "v" in data else data["run_id"]
+                    node = msg.topic[len(READINGS):]
+                    state = self.engine.nodes[(run, node)]
+                    self.evidence.observe(run, node, state.boot, state.seq, state.t, state.last_values)
                 self.count["in_payload_bytes"] += len(msg.payload)
                 self.count["in_publish_bytes"] += publish_size(
                     msg.topic, len(msg.payload), msg.qos
@@ -174,6 +206,11 @@ class Gateway:
         eng = self.engine
         snapshot = dict(
             **self.count,
+            **(self.evidence.count if self.evidence is not None else {}),
+            evidence_enabled=self.evidence is not None,
+            evidence_pending_batches=self.store.pending_evidence(),
+            evidence_history_nodes=len(self.evidence.history) if self.evidence is not None else 0,
+            evidence_active_nodes=len(self.evidence.active) if self.evidence is not None else 0,
             readings=eng.accepted,
             nodes=len({node for _, node in eng.nodes}),
             run_node_states=len(eng.nodes),
@@ -195,6 +232,11 @@ class Gateway:
             uptime_s=round(time.monotonic() - self.start, 3),
             cpu_s=round(time.process_time() - self.cpu_start, 3),
         )
+        for key in ("evidence_batches", "evidence_readings", "evidence_dropped_batches",
+                    "evidence_dropped_readings", "evidence_up_payload_bytes", "evidence_up_publish_bytes",
+                    "evidence_history_evictions", "evidence_history_overwrites",
+                    "evidence_capture_evictions", "evidence_incompatible_readings"):
+            snapshot.setdefault(key, 0)
         try:
             import resource
 
@@ -223,6 +265,9 @@ class Gateway:
                 for ev in self.engine.expire(rid, time.time()):
                     self.save_event(ev, 0)
             self.next_watch = now + 1
+        if self.evidence is not None and now >= self.next_evidence_flush:
+            self.evidence.flush()
+            self.next_evidence_flush = now + 5
         if self.uplink() and now >= self.next_retry:
             for topic, body in self.store.pending():
                 self.send(topic, body, 1)

@@ -3,6 +3,7 @@ import math
 import sqlite3
 from pathlib import Path
 from .logic import HEALTH
+from .evidence import EVIDENCE
 
 SUMMARY = "wildfiresense/cloud/analysis"
 ACK = "wildfiresense/cloud/ack"
@@ -60,14 +61,37 @@ class Journal:
             )
         return cursor.rowcount == 1
 
+    def save_evidence(self, event, limit=256):
+        # Cap optional evidence separately from critical alerts/summaries.
+        with self.db:
+            if self.pending_evidence() >= limit:
+                return False
+            return self.db.execute(
+                "INSERT OR IGNORE INTO events VALUES(?,?,?,0)",
+                (event["event_id"], EVIDENCE, wire(event)),
+            ).rowcount == 1
+
+    def pending_evidence(self):
+        return self.db.execute(
+            "SELECT count(*) FROM events WHERE confirmed=0 AND topic=?", (EVIDENCE,)
+        ).fetchone()[0]
+
     def confirm(self, ident):
         with self.db:
+            self.db.execute("DELETE FROM events WHERE id=? AND topic=?", (ident, EVIDENCE))
             self.db.execute("UPDATE events SET confirmed=1 WHERE id=?", (ident,))
 
     def pending(self):
-        return self.db.execute(
-            "SELECT topic,payload FROM events WHERE confirmed=0 ORDER BY rowid LIMIT 150"
+        rows = self.db.execute(
+            "SELECT topic,payload FROM events WHERE confirmed=0 AND topic<>? ORDER BY rowid LIMIT 150",
+            (EVIDENCE,),
         ).fetchall()
+        if len(rows) < 150:
+            rows.extend(self.db.execute(
+                "SELECT topic,payload FROM events WHERE confirmed=0 AND topic=? ORDER BY rowid LIMIT ?",
+                (EVIDENCE, 150-len(rows)),
+            ).fetchall())
+        return rows
 
     def backlog(self):
         return self.db.execute(
