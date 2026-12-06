@@ -10,7 +10,7 @@ PERIOD = 10
 ORIGIN = 496
 
 
-def make_scene(seed, scene):
+def make_scene(seed, scene, *, pm_background=None):
     """Return a source-time ordered iterator, real node ids, ignition offset."""
     rng = random.Random(seed * 97 + SCENES.index(scene))
     # Equal sampling and randomized start phase for every class.
@@ -36,6 +36,11 @@ def make_scene(seed, scene):
         rng.uniform(-4, 4),
         rng.uniform(-10, 10),
     )
+    if pm_background is not None:
+        if not (len(pm_background) == 2 and all(math.isfinite(v) for v in pm_background)
+                and 0 <= pm_background[0] <= pm_background[1]):
+            raise ValueError("Invalid paired PM background")
+        bg_pm = pm_background[0]
     if scene in ("fast_fire", "slow_fire"):
         fast = scene == "fast_fire"
         kind = "fast" if fast else "slow"
@@ -63,6 +68,8 @@ def make_scene(seed, scene):
                 rh = g.RHdiurnal(clock + phase) + rh_bias
                 temp = g.Tdiurnal(clock + phase) + t_bias
                 background = bg_pm + 1.5 * math.sin((clock + phase) / 4000) + 0.35 * j
+                coarse_background = (2 * background if pm_background is None else
+                                     pm_background[1] + 2 * (background - bg_pm))
                 f, coarse, dtemp = 0.0, 0.0, 0.0
                 label = "normal"
                 if scene.endswith("_fire"):
@@ -102,7 +109,7 @@ def make_scene(seed, scene):
                 pm = g.meas_pm(r, background + f)
                 values = (
                     round(pm, 1),
-                    round(max(pm, g.meas_pm(r, 2 * background + coarse)), 1),
+                    round(max(pm, g.meas_pm(r, coarse_background + coarse)), 1),
                     round(temp + dtemp + r.gauss(0, 0.25), 2),
                     round(min(100, max(0, rh + r.gauss(0, 1))), 1),
                 )
