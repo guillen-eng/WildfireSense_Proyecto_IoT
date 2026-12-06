@@ -1,0 +1,13 @@
+mode,model,fire_episodes,negative_episodes,high_detected,high_missed,negative_high_episodes,negative_advisory_episodes,pre_ignition_high_episodes,isolated_detected,isolated_false_episodes,isolated_pre_ignition_episodes,isolated_delay_mean_s,isolated_delay_p95_s,isolated_detected_by_5m,isolated_detected_by_15m,isolated_detected_by_30m,delay_mean_s,delay_p50_s,delay_p95_s,detected_by_5m,detected_by_15m,detected_by_30m,detected_by_60m
+baseline,rf-a288fc78989a,12,24,12,0,0,2,0,0,0,0,,,0,0,0,613.13,486.54,1367.04,6,11,11,12
+high_background,rf-a288fc78989a,12,24,0,12,24,24,12,0,0,0,,,0,0,0,,,,0,0,0,0
+coarse_mixture,rf-a288fc78989a,12,24,0,12,0,0,0,0,0,0,,,0,0,0,,,,0,0,0,0
+high_humidity,rf-a288fc78989a,12,24,11,1,0,0,0,0,0,0,,,0,0,0,2165.1,462.93,4882.41,4,6,6,6
+pm25_underread,rf-a288fc78989a,12,24,11,1,0,0,0,0,0,0,,,0,0,0,1232.06,616.38,2994.18,2,6,8,11
+single_node,rf-a288fc78989a,12,24,0,12,0,0,0,0,0,0,,,0,0,0,,,,0,0,0,0
+baseline,rf-4928704aa2cc,12,24,12,0,0,3,0,0,0,0,,,0,0,0,628.13,486.54,1448.04,6,11,11,12
+high_background,rf-4928704aa2cc,12,24,0,12,24,24,12,0,0,0,,,0,0,0,,,,0,0,0,0
+coarse_mixture,rf-4928704aa2cc,12,24,0,12,0,0,0,0,0,0,,,0,0,0,,,,0,0,0,0
+high_humidity,rf-4928704aa2cc,12,24,7,5,0,0,0,0,0,0,,,0,0,0,732.56,257.82,2616.65,6,6,6,6
+pm25_underread,rf-4928704aa2cc,12,24,11,1,0,0,0,0,0,0,,,0,0,0,1164.02,626.38,2646.66,3,6,8,11
+single_node,rf-4928704aa2cc,12,24,0,12,0,0,0,0,0,0,,,0,0,0,,,,0,0,0,0
