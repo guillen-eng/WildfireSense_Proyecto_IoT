@@ -10,6 +10,7 @@ from collections import Counter, deque
 import paho.mqtt.client as mqtt
 from .logic import Engine, DetectionPolicy, ALERTS, HEALTH, READINGS, SOS, iso
 from .evidence import EVIDENCE, TRIGGERS, EvidenceBuffer
+from .zones import ZoneWindows
 from .transport import (
     ACK,
     PING,
@@ -47,6 +48,10 @@ class Gateway:
             self.next_watch
         ) = 0
         self.samples = []
+        zones_enabled = os.getenv("EDGE_ZONES", "1")
+        if zones_enabled not in ("0", "1"):
+            raise ValueError("EDGE_ZONES must be 0 or 1")
+        self.zones = ZoneWindows(int(os.getenv("EDGE_ZONE_NODES", "1000"))) if zones_enabled == "1" else None
         self.timing = deque(maxlen=50000)
         self.delivery = deque(maxlen=50000)
         self.count = Counter()
@@ -140,22 +145,19 @@ class Gateway:
             ms = 1000 * (time.perf_counter() - tic)
             if prediction is not None:
                 self.timing.append(ms)
+                run = "raw-live" if "values" in data or "v" in data else data["run_id"]
+                node = msg.topic[len(READINGS):]
+                state = self.engine.nodes[(run, node)]
                 if self.evidence is not None:
-                    run = "raw-live" if "values" in data or "v" in data else data["run_id"]
-                    node = msg.topic[len(READINGS):]
-                    state = self.engine.nodes[(run, node)]
                     self.evidence.observe(run, node, state.boot, state.seq, state.t, state.last_values)
+                if self.zones is not None:
+                    self.zones.observe(run, node, state.t, state.last_values, state.health, state.alarm or state.unconfirmed_alarm)
                 self.count["in_payload_bytes"] += len(msg.payload)
                 self.count["in_publish_bytes"] += publish_size(
                     msg.topic, len(msg.payload), msg.qos
                 )
                 if self.engine.accepted % 10 == 0:
-                    raw = (
-                        data["values"]["PM2.5"]
-                        if "values" in data
-                        else data["measurements"]["pm25_ug_m3"]
-                    )
-                    self.samples.append(raw)
+                    self.samples.append(state.last_values[0])
                     if len(self.samples) >= 512:
                         self.flush()
             for event in events:
@@ -202,12 +204,25 @@ class Gateway:
             self.send(SUMMARY, wire(obj), 1)
         self.samples = []
 
+    def flush_zones(self):
+        if self.zones is None:
+            return
+        for obj in self.zones.drain():
+            obj.update(event_id=uuid.uuid4().hex, generated_at=iso(time.time()))
+            if self.store.save(SUMMARY, obj):
+                self.count["zone_windows"] += 1
+                self.count["zone_readings"] += sum(z["n"] for z in obj["zones"])
+                if self.uplink():
+                    self.send(SUMMARY, wire(obj), 1)
+
     def status(self):
         eng = self.engine
         snapshot = dict(
             **self.count,
             **(self.evidence.count if self.evidence is not None else {}),
             evidence_enabled=self.evidence is not None,
+            zones_enabled=self.zones is not None,
+            zone_evicted_readings=self.zones.evicted_readings if self.zones else 0,
             evidence_pending_batches=self.store.pending_evidence(),
             evidence_history_nodes=len(self.evidence.history) if self.evidence is not None else 0,
             evidence_active_nodes=len(self.evidence.active) if self.evidence is not None else 0,
@@ -232,7 +247,7 @@ class Gateway:
             uptime_s=round(time.monotonic() - self.start, 3),
             cpu_s=round(time.process_time() - self.cpu_start, 3),
         )
-        for key in ("evidence_batches", "evidence_readings", "evidence_dropped_batches",
+        for key in ("zone_windows", "zone_readings", "evidence_batches", "evidence_readings", "evidence_dropped_batches",
                     "evidence_dropped_readings", "evidence_up_payload_bytes", "evidence_up_publish_bytes",
                     "evidence_history_evictions", "evidence_history_overwrites",
                     "evidence_capture_evictions", "evidence_incompatible_readings"):
@@ -257,6 +272,7 @@ class Gateway:
             self.next_ping = now + 2
         if now >= self.next_window:
             self.flush()
+            self.flush_zones()
             self.next_window = now + 5
         if now >= self.next_watch:
             for rid in {

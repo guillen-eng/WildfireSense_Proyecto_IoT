@@ -33,6 +33,7 @@ canvas{max-width:100%;background:#0d1a22;border:1px solid #2d414b;border-radius:
   <div><h2 style="font-size:15px;margin-bottom:8px">PM2,5 de los primeros nodos</h2><canvas id="chart" width="460" height="260" role="img" aria-label="PM2,5 de los primeros nodos del incidente"></canvas><div id="chart-note" class="hint" style="margin-top:6px"></div></div></div>
  </section>
 
+ <section class="section" style="margin-bottom:22px"><div class="sectionhead"><div><h2>Resumen ambiental por zonas</h2><div class="hint" id="zones-note">Esperando resúmenes zonales</div></div></div><div class="tablewrap" style="max-height:340px;overflow:auto"><table><thead><tr><th>Zona</th><th>Nodos con datos / previstos</th><th>Muestras</th><th>PM2,5 media / máx.</th><th>PM10 media / máx.</th><th>T media / máx. °C</th><th>HR media / mín. %</th><th>Nodos en alarma</th></tr></thead><tbody id="zone-rows"></tbody></table></div></section>
  <section class="section" style="margin-bottom:22px"><div class="sectionhead"><div><h2>Incidentes y etiquetas</h2><div class="hint">Marca una alarma como correcta o falsa. Esa etiqueta verificada alimenta el reentrenamiento. Una etiqueta manual prevalece sobre la del escenario.</div></div></div><div class="msg" id="label-msg"></div><div class="tablewrap"><table><thead><tr><th>Primera señal</th><th>Duración</th><th>Nodos</th><th>Origen</th><th>Pico PM2,5</th><th>Etiqueta</th><th>Marcar</th></tr></thead><tbody id="incident-rows"></tbody></table><div id="incidents-empty" style="padding:16px;color:#9bb0b9">Sin sospechas corroboradas agrupables.</div></div></section>
 
  <section class="section" style="margin-bottom:22px"><div class="sectionhead"><div><h2>Modelo y reentrenamiento</h2><div class="hint" id="retrain-hint">—</div></div><div class="act"><button id="retrain" type="button">Reentrenar ahora</button><button id="rollback" type="button">Volver al modelo anterior</button></div></div><div class="msg" id="model-msg"></div><div class="tablewrap"><table><thead><tr><th>Versión</th><th>Estado</th><th>Puerta sintética</th><th>Creado</th><th></th></tr></thead><tbody id="model-rows"></tbody></table></div></section>
@@ -81,6 +82,15 @@ function renderModels(m){const rows=byId('model-rows');rows.replaceChildren();co
  for(const x of m.models){const tr=document.createElement('tr');field(tr,'',x.version);field(tr,'',({active:'ACTIVO',candidate:'candidato aprobado',previous:'anterior',rejected:'rechazado'})[x.status]||x.status);
   const met=x.metrics;field(tr,'muted',met?((met.approved?'aprobado':'rechazado')+(met.reasons&&met.reasons.length?' · '+met.reasons.join(', '):'')):'—');field(tr,'muted',dateText(x.created_at));
   const td=el('td');if(x.status==='candidate'){const b=el('button','Promover');b.type='button';b.addEventListener('click',async()=>{try{await api('/api/models/promote',{version:x.version});byId('model-msg').textContent='';await refresh();}catch(e){byId('model-msg').textContent='No se pudo promover: '+e.message;}});td.appendChild(b);}tr.appendChild(td);rows.appendChild(tr);}}
+function renderZones(items){
+ const rows=byId('zone-rows');rows.replaceChildren();
+ const current=items.filter(z=>Number.isInteger(z.reporting_nodes));
+ if(!current.length){byId('zones-note').textContent='Sin ventanas zonales v1';return;}
+ const s=current[0],age=Date.now()-Date.parse(s.generated_at);
+ byId('zones-note').textContent='Run '+s.run_id+' · '+dateText(s.generated_at)+(age>15000?' · datos históricos, sin actualización reciente':'')+' · ventana de recepción Edge; PM en µg/m³';
+ const fmt=v=>v==null?'—':Number(v).toFixed(1);
+ for(const z of current){const tr=el('tr');field(tr,'',z.zone);field(tr,'',z.reporting_nodes+' / '+z.expected_nodes);field(tr,'',z.n);for(const [a,b] of [['mean_pm25','max_pm25'],['mean_pm10','max_pm10'],['mean_temperature','max_temperature'],['mean_humidity','min_humidity']])field(tr,'',fmt(z[a])+' / '+fmt(z[b]));field(tr,'',z.alarm_nodes);rows.appendChild(tr);}
+}
 async function refresh(){try{const [stats,data,inc]=await Promise.all([api('/api/stats'),api('/api/alerts?limit=100'),api('/api/incidents?limit=40')]);const e=stats.edge;
  if(e){const age=Date.now()-Date.parse(e.generated_at);byId('edge').textContent=(age>8000?'Último estado · ':'')+e.nodes+' sensores · '+e.readings+' lecturas · p95 Edge '+(e.processing_p95_ms??'—')+' ms';}
  incidents=inc.incidents.filter(i=>i.timeline&&i.timeline.length);byId('incidents-count').textContent=inc.total_incidents;renderSelect();renderIncidents();
@@ -88,7 +98,7 @@ async function refresh(){try{const [stats,data,inc]=await Promise.all([api('/api
  byId('total').textContent=stats.total_alerts;byId('sos').textContent=stats.sos_alerts;byId('readings-count').textContent=stats.stored_readings??0;byId('last').textContent=dateText(stats.last_received_at);byId('mqtt-dot').classList.toggle('ok',!!stats.mqtt_connected);byId('broker').textContent=stats.mqtt_connected?'MQTT conectado':'MQTT desconectado · reintentando';byId('sync').textContent='Datos actualizados: '+new Date().toLocaleTimeString('es-ES');
  const tbody=byId('rows');tbody.replaceChildren();byId('empty').hidden=data.alerts.length>0;for(const item of data.alerts){const tr=document.createElement('tr');field(tr,'muted',dateText(item.received_at));const t=field(tr,'',(item.alert_type==='sos_alert'?'SOS CRÍTICO':'AMBIENTAL')+(item.payload&&item.payload.test_only?' · TEST':''));t.className=item.alert_type==='sos_alert'?'tag sos':'tag env';field(tr,'',({environmental_risk:'Preaviso local',suspected_fire:'Sospecha con vecino',sos_alert:'Botón SOS'})[item.payload.decision]||'—');field(tr,'',item.node_id);field(tr,'',item.priority);field(tr,'muted',item.edge_processing_ms===null?'—':item.edge_processing_ms+' ms');tbody.appendChild(tr);}
  try{renderModels(await api('/api/models'));}catch(e){byId('retrain-hint').textContent='Reentrenamiento no activo en este despliegue';}
- try{const z=await api('/api/zones');zones={};(z.zones||z).forEach(x=>zones[x.zone]=x);}catch(e){}
+ try{const z=await api('/api/zones');zones={};(z.zones||z).forEach(x=>zones[x.zone]=x);renderZones(z.zones||z);drawMap();}catch(e){byId('zones-note').textContent='Error consultando zonas';}
  }catch(e){byId('sync').textContent='Error al actualizar · reintentando';}}
 async function init(){try{const n=await api('/api/nodes');(n.nodes||n).forEach(x=>nodes[x.node_id]=x);}catch(e){}drawMap();refresh();setInterval(refresh,2000);}
 byId('refresh').addEventListener('click',refresh);

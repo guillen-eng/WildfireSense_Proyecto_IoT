@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from edge.transport import ACK, PING, PONG, STATS, SUMMARY, wire
 from .analysis import summarize
+from edge.zones import SCHEMA as ZONE_SCHEMA
 from .incidents import group_suspected_fire
 from . import readings as rd
 from . import labels as lb
@@ -59,6 +60,8 @@ class AlertStore:
             conn.execute(
                 "CREATE TABLE IF NOT EXISTS summaries(id TEXT PRIMARY KEY,payload TEXT)"
             )
+            conn.execute("CREATE TABLE IF NOT EXISTS zone_windows(id TEXT PRIMARY KEY,payload TEXT,generated_at TEXT NOT NULL)")
+            conn.execute("CREATE INDEX IF NOT EXISTS zone_windows_time ON zone_windows(generated_at)")
             rd.create_tables(conn)
             conn.execute(
                 "CREATE INDEX IF NOT EXISTS idx_alerts_node ON alerts(node_id)"
@@ -183,15 +186,21 @@ class AlertStore:
         except (UnicodeDecodeError, json.JSONDecodeError, KeyError, TypeError, ValueError):
             return "invalid", None
 
+        table = "zone_windows" if summary.get("schema") == ZONE_SCHEMA else "summaries"
+        other = "summaries" if table == "zone_windows" else "zone_windows"
         with self.connect() as conn:
-            cursor = conn.execute(
-                "INSERT OR IGNORE INTO summaries(id,payload) VALUES (?,?)",
-                (event_id, body),
-            )
+            if conn.execute(f"SELECT 1 FROM {other} WHERE id=?", (event_id,)).fetchone():
+                return "conflict", event_id
+            if table == "zone_windows":
+                cursor = conn.execute("INSERT OR IGNORE INTO zone_windows VALUES(?,?,?)",
+                                      (event_id, body, generated_at))
+            else:
+                cursor = conn.execute("INSERT OR IGNORE INTO summaries(id,payload) VALUES (?,?)",
+                                      (event_id, body))
             if cursor.rowcount == 1:
                 return "inserted", event_id
             previous = conn.execute(
-                "SELECT payload FROM summaries WHERE id = ?", (event_id,)
+                f"SELECT payload FROM {table} WHERE id = ?", (event_id,)
             ).fetchone()
         return (
             ("duplicate", event_id)
@@ -338,6 +347,12 @@ class AlertStore:
         """Latest summary per zone (derived from the summaries table)."""
         latest = {}
         with self.connect() as conn:
+            row = conn.execute("SELECT payload FROM zone_windows ORDER BY generated_at DESC,rowid DESC LIMIT 1").fetchone()
+            if row is not None:
+                snapshot = json.loads(row["payload"])
+                return [dict(z, run_id=snapshot["run_id"], generated_at=snapshot["generated_at"],
+                             from_ts=snapshot["from_ts"], to_ts=snapshot["to_ts"],
+                             computed_by="edge") for z in snapshot["zones"]]
             rows = conn.execute(
                 "SELECT payload FROM summaries ORDER BY rowid DESC LIMIT 5000"
             ).fetchall()
@@ -358,6 +373,7 @@ class AlertStore:
             summary_count = conn.execute(
                 "SELECT COUNT(*) FROM summaries"
             ).fetchone()[0]
+            zone_count = conn.execute("SELECT COUNT(*) FROM zone_windows").fetchone()[0]
             last = conn.execute(
                 "SELECT received_at FROM alerts ORDER BY id DESC LIMIT 1"
             ).fetchone()
@@ -366,6 +382,7 @@ class AlertStore:
         return {
             "last_summary": json.loads(summary[0]) if summary else None,
             "total_summaries": summary_count,
+            "total_zone_windows": zone_count,
             "total_alerts": sum(counts.values()),
             "environmental_alerts": counts.get("environmental_alert", 0),
             "sos_alerts": counts.get("sos_alert", 0),
