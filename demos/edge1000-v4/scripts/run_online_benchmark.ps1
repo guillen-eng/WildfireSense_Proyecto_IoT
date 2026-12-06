@@ -9,6 +9,10 @@ param(
     [int]$Seed = 42,
     [ValidateSet(0,1)][int]$Evidence = 1,
     [ValidateSet(0,1)][int]$Zones = 1,
+    [ValidateSet("none","iid","origin","west","east")][string]$LossMode = "none",
+    [ValidateRange(0,1)][double]$LossProbability = 0,
+    [ValidateRange(0,1)][double]$LossOutside = 0.05,
+    [int]$LossSeed = 1001,
     [string]$OutputRoot = "$HOME\wildfiresense-bench"
 )
 $ErrorActionPreference = "Stop"
@@ -54,7 +58,8 @@ $env:EDGE_ZONE_NODES = "1000"
 Save-Json ([ordered]@{
     commit=$commit; profile=$Profiling; scene=$Scene; cycles=$Cycles;
     speed=$Speed; period=$Period; seed=$Seed; nodes=1000; clients=1000;
-    evidence=$Evidence; zones=$Zones; cloud_expected="online"
+    evidence=$Evidence; zones=$Zones; cloud_expected="online";
+    loss_mode=$LossMode; loss_probability=$LossProbability; loss_outside=$LossOutside; loss_seed=$LossSeed
 }) (Join-Path $dir "config.json")
 Write-Host "Results: $dir"
 Invoke-Compose @("up","-d","--no-deps","--force-recreate","edge") | Out-Host
@@ -72,6 +77,9 @@ $cmd = @("run","--rm","--no-deps","simulator","python","-m","lab.mqtt_run",
     "--clients","1000","--nodes","1000","--cycles","$Cycles","--period",$Period.ToString($ci),
     "--speed",$Speed.ToString($ci),"--scene",$Scene,"--seed","$Seed")
 if ($Profiling -eq 1) { $cmd += "--profile" }
+if ($LossMode -ne "none") {
+    $cmd += @("--loss-mode",$LossMode,"--loss-probability",$LossProbability.ToString($ci),"--loss-outside",$LossOutside.ToString($ci),"--loss-seed","$LossSeed")
+}
 # Keep partial output even if the simulator exits with a nonzero PDR status.
 Save-Cgroup "cpu_before.txt"
 $raw = & docker @prefix @cmd
@@ -107,7 +115,9 @@ $summary = [ordered]@{
     final_readings=$final.readings; final_zone_readings=$final.zone_readings;
     in_publish_bytes=$final.in_publish_bytes; up_publish_bytes=$final.up_publish_bytes;
     evidence_batches=$final.evidence_batches; evidence_readings=$final.evidence_readings;
-    suspected_fire=$final.suspected_fire; sos_alert=$final.sos_alert
+    suspected_fire=$final.suspected_fire; sos_alert=$final.sos_alert;
+    loss=$result.loss;
+    final_total_delivery_fraction=$(if($result.loss -and $result.loss.generated -gt 0){[double]$final.readings/[double]$result.loss.generated}else{$null})
 }
 Save-Json $summary (Join-Path $dir "summary.json")
 $summary | ConvertTo-Json

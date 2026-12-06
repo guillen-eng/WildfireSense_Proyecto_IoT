@@ -12,6 +12,7 @@ from edge.logic import READINGS, SOS, adapt
 from edge.transport import STATS, READY, wire
 from edge.profiling import Profiler
 from .fleet import fleet
+from .mqtt_loss import LossInjector
 
 
 def _safe_modify(selector, sock, events, client):
@@ -132,6 +133,8 @@ def run(args):
     run_id = uuid.uuid4().hex[:12]
     if not 1 <= args.clients <= 1024 or args.speed <= 0:
         raise ValueError("clients 1..1024 and speed > 0 required")
+    loss = LossInjector(getattr(args, 'loss_mode', 'none'), getattr(args, 'loss_probability', 0.),
+                        getattr(args, 'loss_outside', .05), getattr(args, 'loss_seed', 1001))
     pool = Pool(args.host, args.port, args.clients, run_id)
     try:
         start = pool.status.copy()
@@ -157,6 +160,9 @@ def run(args):
                 pool.pump(min(rest, 0.04))
             if prof is not None:
                 prof.add(run_id, "schedule_lateness", int(max(0, time.monotonic() - when) * 1e9))
+            if loss.omit(msg):
+                pool.pump(0)
+                continue
             topic = SOS if msg["type"] == "sos" else READINGS + msg["node_id"]
             if msg["node_id"] not in node_clients:
                 node_clients[msg["node_id"]] = len(node_clients) % len(pool.clients)
@@ -210,6 +216,7 @@ def run(args):
             offered_msg_s=round(sent / max(send_duration, 0.001), 2),
             stats_before=start,
             stats_after=last,
+            loss=loss.report(sent, received),
         )
         if prof is not None:
             result['simulator_profile'] = prof.snapshot()
@@ -240,4 +247,8 @@ if __name__ == "__main__":
     p.add_argument("--file", type=Path)
     p.add_argument("--out", type=Path)
     p.add_argument("--profile", action="store_true", help="Record bounded simulator stage timings")
+    p.add_argument("--loss-mode", choices=("none","iid","origin","west","east"), default="none")
+    p.add_argument("--loss-probability", type=float, default=0.)
+    p.add_argument("--loss-outside", type=float, default=.05)
+    p.add_argument("--loss-seed", type=int, default=1001)
     run(p.parse_args())
