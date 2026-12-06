@@ -10,7 +10,7 @@ PERIOD = 10
 ORIGIN = 496
 
 
-def make_scene(seed, scene, *, pm_background=None):
+def make_scene(seed, scene, *, pm_background=None, climate=None):
     """Return a source-time ordered iterator, real node ids, ignition offset."""
     rng = random.Random(seed * 97 + SCENES.index(scene))
     # Equal sampling and randomized start phase for every class.
@@ -67,6 +67,8 @@ def make_scene(seed, scene, *, pm_background=None):
                 clock = t0 + t
                 rh = g.RHdiurnal(clock + phase) + rh_bias
                 temp = g.Tdiurnal(clock + phase) + t_bias
+                if climate is not None:
+                    temp, rh = climate(clock + phase)
                 background = bg_pm + 1.5 * math.sin((clock + phase) / 4000) + 0.35 * j
                 coarse_background = (2 * background if pm_background is None else
                                      pm_background[1] + 2 * (background - bg_pm))

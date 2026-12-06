@@ -1,0 +1,111 @@
+{
+  "model": "rf-a288fc78989a",
+  "model_sha256": "31fc35607f7dd8b147b6cb0bdcbd86e24484c8b8046f015c71fba614757c4a7b",
+  "madrid_sha256": "7b6b5ab45beec348eb2a32c765d91e50351c5af5849c247e304306b6ca6f40d1",
+  "climate_sha256": "e2d76db43daf2653802146aad35a6ac62eac9429c4193acc014b269e7812ea1b",
+  "site": "437c652a-4884-4a85-ac3f-e5c2f4b22881",
+  "seeds": [
+    1501,
+    1502,
+    1503,
+    1504,
+    1505,
+    1506,
+    1507,
+    1508,
+    1509,
+    1510,
+    1511,
+    1512,
+    1513,
+    1514,
+    1515,
+    1516,
+    1517,
+    1518,
+    1519,
+    1520,
+    1521,
+    1522,
+    1523,
+    1524,
+    1525,
+    1526,
+    1527,
+    1528,
+    1529,
+    1530
+  ],
+  "execution_count": 720,
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "scipy": "1.17.0",
+  "elapsed_s": 64.7,
+  "detector": {
+    "A_original": {
+      "fires": 60,
+      "detected": 60,
+      "clean_detected": 60,
+      "pre_ignition_episodes": 0,
+      "negatives": 120,
+      "false_positive_episodes": 0,
+      "median_clean_delay_s": 291.015,
+      "median_post_delay_s": 291.015,
+      "false_by_scene": {},
+      "missed_by_scene": {}
+    },
+    "B_pm": {
+      "fires": 60,
+      "detected": 47,
+      "clean_detected": 38,
+      "pre_ignition_episodes": 22,
+      "negatives": 120,
+      "false_positive_episodes": 45,
+      "median_clean_delay_s": 394.54499999999996,
+      "median_post_delay_s": 255.84,
+      "false_by_scene": {
+        "dust": 13,
+        "fog": 10,
+        "normal": 11,
+        "direct_sun": 11
+      },
+      "missed_by_scene": {
+        "slow_fire": 6,
+        "fast_fire": 7
+      }
+    },
+    "C_climate": {
+      "fires": 60,
+      "detected": 60,
+      "clean_detected": 60,
+      "pre_ignition_episodes": 0,
+      "negatives": 120,
+      "false_positive_episodes": 0,
+      "median_clean_delay_s": 291.015,
+      "median_post_delay_s": 291.015,
+      "false_by_scene": {},
+      "missed_by_scene": {}
+    },
+    "D_joint": {
+      "fires": 60,
+      "detected": 46,
+      "clean_detected": 37,
+      "pre_ignition_episodes": 23,
+      "negatives": 120,
+      "false_positive_episodes": 46,
+      "median_clean_delay_s": 408.75,
+      "median_post_delay_s": 256.8,
+      "false_by_scene": {
+        "dust": 13,
+        "fog": 11,
+        "normal": 11,
+        "direct_sun": 11
+      },
+      "missed_by_scene": {
+        "slow_fire": 7,
+        "fast_fire": 7
+      }
+    }
+  }
+}
