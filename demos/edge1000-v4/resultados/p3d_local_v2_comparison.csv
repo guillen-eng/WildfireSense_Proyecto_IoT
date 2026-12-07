@@ -1,0 +1,3 @@
+scene,run_id,records,seconds,identified_sensor_clients,payload_streams,internal_gaps,unique_readings,readings_each_hop,publish_bytes_each_hop,json_bytes_each_hop,mqtt_overhead_each_hop,edge_business_publish_bytes
+normal,945586a30478,143398,173.963944,1000,2006,0,48000,48000,18526300,16750300,1776000,435598
+fast_fire,72eff7dd1d9c,143836,198.535844,1000,2006,0,47981,47981,18519257,16743960,1775297,405737
