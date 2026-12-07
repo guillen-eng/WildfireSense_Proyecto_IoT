@@ -1,0 +1,3 @@
+scene,run_id,sent,accepted,pdr,rate_msg_s,send_s,edge_cpu_cores,edge_rss_kib,processing_p95_ms,delivery_p95_ms,up_publish_bytes,in_publish_bytes,suspicions,sos,backlog
+normal,6c6f96958f7e,48000,48000,1,800,60,0.23432655159263127,52564,0.277,7.433,304132,18526300,0,0,0
+fast_fire,80920a1ab53f,47981,47981,1,799.68,60,0.23931963992639382,53248,0.282,7.565,405907,18519257,9,1,0
