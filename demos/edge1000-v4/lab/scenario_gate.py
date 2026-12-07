@@ -27,7 +27,8 @@ def _node(n):
 
 def run_scenario(name, forest, directory=DEFAULT_DIR):
     truth = json.loads((directory / f"{name}_verdad.json").read_text(encoding="utf-8"))
-    rows = [json.loads(line) for line in (directory / f"{name}.jsonl").open(encoding="utf-8")]
+    with (directory / f"{name}.jsonl").open(encoding="utf-8") as source:
+        rows = [json.loads(line) for line in source]
     rows.sort(key=lambda r: (r["ts"], r["id"], r["seq"]))
     engine, events, rejected = Engine(forest=forest), [], 0
     for raw in rows:

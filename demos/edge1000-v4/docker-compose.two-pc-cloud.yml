@@ -1,41 +1,71 @@
-# PC2 hosts only Cloud, persistence, dashboard and offline/periodic training jobs.
-# It connects to the MQTT broker running on PC1 over the private LAN.
+# PC2: local Cloud on trusted LAN; training is a separate, offline job.
 name: wildfiresense-two-pc-cloud
 
 services:
   cloud:
-    build:
-      context: .
-      target: runtime
+    build: {context: ., target: runtime}
     image: wildfiresense-cloud-ai:two-pc
+    container_name: wf-iot-cloud
     command: ["python", "-m", "cloud.app"]
     environment:
       MQTT_HOST: "${EDGE_MQTT_HOST:?Set EDGE_MQTT_HOST to PC1 LAN IPv4}"
       MQTT_PORT: "1883"
       CLOUD_DB_PATH: /app/state/cloud.sqlite
       HTTP_PORT: "8080"
-    # Dashboard accessible only from PC2 (not exposed to the LAN).
+      CLOUD_PROFILE: "${CLOUD_PROFILE:-1}"
+      CLOUD_RETRAIN: "0" # No training subprocesses in the 128 MiB receiver.
+    network_mode: bridge
     ports:
       - "127.0.0.1:${CLOUD_HTTP_PORT:-8090}:8080"
+    cpus: 0.5
+    mem_limit: 128m
+    memswap_limit: 128m
     volumes:
       - cloud_state:/app/state
+      - type: bind
+        source: "${CLOUD_MODELS_DIR:-./models}"
+        target: /app/models
+        read_only: true
+        bind: {create_host_path: false}
     restart: unless-stopped
 
   trainer:
     profiles: ["training"]
     build: {context: ., target: training}
+    image: wildfiresense-cloud-ai:trainer
+    command: ["python", "-m", "lab.isolated_retrain", "--db", "/input/cloud.sqlite", "--baseline", "/app/models/forest.json", "--out-root", "/exchange"]
+    cpus: 1
+    mem_limit: 3g
+    memswap_limit: 3g
+    network_mode: none
     volumes:
-      - ./candidate:/exchange
+      - type: bind
+        source: "${CLOUD_TRAIN_SNAPSHOT:-./candidate/input.sqlite}"
+        target: /input/cloud.sqlite
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: "${CLOUD_MODELS_DIR:-./models}"
+        target: /app/models
+        read_only: true
+        bind: {create_host_path: false}
+      - "${CLOUD_TRAIN_OUTPUT:-./candidate/runs}:/exchange"
 
   validator:
     profiles: ["training"]
     build: {context: ., target: runtime}
     command: ["python", "-m", "lab.model_gate", "--candidate", "/exchange/candidate.json", "--baseline", "/app/models/forest.json", "--out", "/exchange/gate_report.json"]
+    cpus: 1
+    mem_limit: 3g
+    memswap_limit: 3g
+    network_mode: none
     volumes:
       - ./candidate:/exchange
-      - ./models:/app/models:ro
+      - "${CLOUD_MODELS_DIR:-./models}:/app/models:ro"
 
-# Intentionally no promote service: promoting a file on PC2 does not deploy it
-# to PC1. Remote distribution needs an approved, integrity-checked workflow.
+# External volume must exist before up; protects the recorded Cloud history from down -v.
+# Never run two receivers against it. Trainer does not mount this volume.
 volumes:
   cloud_state:
+    external: true
+    name: "${CLOUD_STATE_VOLUME:-wf-iot-cloud-state}"

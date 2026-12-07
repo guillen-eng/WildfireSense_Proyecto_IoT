@@ -1,5 +1,13 @@
 # WildfireSense V4 · Edge + Cloud AI con validación de modelos
 
+## Entrega final: empezar aquí (07/12/2026)
+
+La topología de dos ordenadores está validada mediante P1–P10; la sección histórica inferior conserva documentación de etapas anteriores y no representa el estado actual. Consulte [guía de despliegue final](docs/DESPLIEGUE_FINAL.md), [evidencias experimentales](evidencia/LEEME.md) y resultados. El modelo operativo es rf-a288fc78989a. P9: 360000/360000 lecturas durante una hora a 100 msg/s; P10: 47981/47981 durante incendio nominal. Reducción MQTT PUBLISH observada ~88% en ambos escenarios nominales; no generalizar a otros ritmos o incendios. P2 demuestra saturación sostenida a cargas mayores. Datos sintéticos, sin validación de campo.
+
+Configuración final propuesta para verificación: Broker 0.5CPU/64MiB, Edge 0.5CPU/512MiB, Cloud 0.5CPU/128MiB, trainer aislado 1CPU/3GiB. Receptor sin entrenamiento integrado; etiquetas conservadas, entrenamiento manual sobre snapshot y transferencia controlada. Los ensayos P1–P10 corresponden a revisiones archivadas; no afirmar que se repitieron con el nuevo Compose. No borrar históricos ni modificar el modelo activo durante el cierre.
+
+### Histórico de desarrollo (no instrucciones de entrega final)
+
 **Novedades V4 (20/11/2026):** puerta de validación para reentrenamiento (modelo candidato vs modelo desplegado, sin sobrescrituras por defecto); generador de observaciones etiquetadas **solo sintéticas** para demostrar ese circuito; buffer de reordenación **solo experimental y offline**. El motor Edge crítico, el SOS y el archivo `models/forest.json` mantienen la versión probada. Lee `docs/V4_VALIDACION_MODELOS.md` y `docs/V4_REORDENACION.md` antes de desplegar un candidato.
 
 **Estado de la integración (22/11/2026):** V4 dispone de ensayos previos con Docker Desktop y 1.000 clientes MQTT documentados en `resultados/ensayos_docker_20261120.json`; la rama Edge IA está sometida a CI con pruebas de regresión y ensayos de umbrales. La implementación definitiva en los dos portátiles físicos continúa pendiente. No ejecutar `docker compose down -v` si necesitas conservar el histórico.

@@ -14,6 +14,9 @@ x-runtime: &runtime
 services:
   mosquitto:
     image: eclipse-mosquitto:2.0.21
+    cpus: 0.5
+    mem_limit: 64m
+    memswap_limit: 64m
     ports:
       - "${EDGE_MQTT_BIND_IP:?Set EDGE_MQTT_BIND_IP to the Edge LAN IPv4}:1883:1883"
     volumes:
