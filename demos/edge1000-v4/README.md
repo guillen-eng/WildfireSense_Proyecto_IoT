@@ -4,7 +4,7 @@
 
 La topología de dos ordenadores está validada mediante P1–P10; la sección histórica inferior conserva documentación de etapas anteriores y no representa el estado actual. Consulte [guía de despliegue final](docs/DESPLIEGUE_FINAL.md), [evidencias experimentales](evidencia/LEEME.md) y resultados. El modelo operativo es rf-a288fc78989a. P9: 360000/360000 lecturas durante una hora a 100 msg/s; P10: 47981/47981 durante incendio nominal. Reducción MQTT PUBLISH observada ~88% en ambos escenarios nominales; no generalizar a otros ritmos o incendios. P2 demuestra saturación sostenida a cargas mayores. Datos sintéticos, sin validación de campo.
 
-Configuración final propuesta para verificación: Broker 0.5CPU/64MiB, Edge 0.5CPU/512MiB, Cloud 0.5CPU/128MiB, trainer aislado 1CPU/3GiB. Receptor sin entrenamiento integrado; etiquetas conservadas, entrenamiento manual sobre snapshot y transferencia controlada. Los ensayos P1–P10 corresponden a revisiones archivadas; no afirmar que se repitieron con el nuevo Compose. No borrar históricos ni modificar el modelo activo durante el cierre.
+Configuración final aceptada en ambos equipos (véase [aceptación definitiva](docs/FINAL_ACCEPTANCE_20261207.md)): Broker 0.5CPU/64MiB, Edge 0.5CPU/512MiB, Cloud 0.5CPU/128MiB, trainer aislado 1CPU/3GiB. Receptor sin entrenamiento integrado; etiquetas conservadas, entrenamiento manual sobre snapshot y transferencia controlada. Los ensayos P1–P10 corresponden a revisiones archivadas; no afirmar que se repitieron con el nuevo Compose. No borrar históricos ni modificar el modelo activo durante el cierre.
 
 ### Histórico de desarrollo (no instrucciones de entrega final)
 

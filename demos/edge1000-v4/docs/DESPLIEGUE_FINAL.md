@@ -11,7 +11,7 @@ This is the laboratory topology validated during P1–P10, not a certified fire 
 | Cloud | 0.5 | 128 MiB | none |
 | Trainer/validator | 1 | 3 GiB | none |
 
-Broker/Cloud limits reproduce P3e/P9. Edge memory and CPU reproduce previous Compose; no extra swap policy imposed on Edge since it was not established in the experiment. Simulator and host excluded. Training uses a separate container with no network. Model and detector unchanged. See https://docs.docker.com/reference/compose-file/services/#memswap_limit and docs/P9_ENDURANCE_RESULTS_20261207.md. The new final deployment itself needs smoke verification.
+Broker/Cloud limits reproduce P3e/P9. Edge memory and CPU reproduce previous Compose; no extra swap policy imposed on Edge since it was not established in the experiment. Simulator and host excluded. Training uses a separate container with no network. Model and detector unchanged. See https://docs.docker.com/reference/compose-file/services/#memswap_limit and docs/P9_ENDURANCE_RESULTS_20261207.md. The new final deployment passed the two-PC closure checks at revision 1e08f9e; see [final acceptance](FINAL_ACCEPTANCE_20261207.md) for scope and limitations.
 
 ## New installation (do not use these as migration commands on the existing laboratory)
 
