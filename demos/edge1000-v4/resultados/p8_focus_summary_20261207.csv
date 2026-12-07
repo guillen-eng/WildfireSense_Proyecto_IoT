@@ -1,0 +1,13 @@
+scene,seed,center,support_nodes,first_suspicion_s,alarm_nodes,destroyed_nodes,silent_nodes
+single_extended,42,265,49,209.856,37,20,20
+single_extended,43,265,49,205.212,36,20,20
+single_extended,44,265,49,212.762,36,20,20
+dual_fire,42,265,49,209.856,37,20,20
+dual_fire,42,760,49,218.553,35,20,20
+dual_fire,43,265,49,205.212,36,20,20
+dual_fire,43,760,49,205.961,37,20,20
+dual_fire,44,265,49,212.762,36,20,20
+dual_fire,44,760,49,219.675,37,20,20
+large_fire,42,265,225,209.856,47,21,21
+large_fire,43,265,225,205.212,43,21,21
+large_fire,44,265,225,212.762,44,21,21

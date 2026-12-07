@@ -1,0 +1,10 @@
+scene,seed,run_id,expected_foci,foci_with_suspicion,premature,incidents,merged_incidents,incidents_outside_support,accepted,missing_by_destruction,destroyed_nodes,silence_nodes,destroyed_eligible,eligible_silence_detected,silence_other,elapsed_s
+single_extended,42,p8-single_extended-42,1,1,0,1,0,0,178876,1124,20,20,20,20,0,12.251520313991932
+dual_fire,42,p8-dual_fire-42,2,2,0,2,0,0,177751,2249,40,40,40,40,0,12.139848961000098
+large_fire,42,p8-large_fire-42,1,1,0,1,0,0,178870,1130,21,21,21,21,0,12.176262075983686
+single_extended,43,p8-single_extended-43,1,1,0,1,0,0,178878,1122,20,20,20,20,0,12.143631743005244
+dual_fire,43,p8-dual_fire-43,2,2,0,2,0,0,177755,2245,40,40,40,40,0,12.052580060000764
+large_fire,43,p8-large_fire-43,1,1,0,1,0,0,178872,1128,21,21,21,21,0,12.220574086997658
+single_extended,44,p8-single_extended-44,1,1,0,1,0,0,178874,1126,20,20,20,20,0,12.083709514001384
+dual_fire,44,p8-dual_fire-44,2,2,0,2,0,0,177752,2248,40,40,40,40,0,12.059692370006815
+large_fire,44,p8-large_fire-44,1,1,0,1,0,0,178869,1131,21,21,21,21,0,12.138090062013362
