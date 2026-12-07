@@ -1,0 +1,30 @@
+// No external packages. Run from edge1000-v4: node tests/dashboard_views.test.js
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const path=require('node:path');
+const html=fs.readFileSync(path.join(__dirname,'../cloud/dashboard.html'),'utf8');
+const js=html.split('<script>')[1].split('</script>')[0];
+// Syntax check the entire browser script, then load only pure view helpers.
+new vm.Script(js);
+const start=js.indexOf('function buildViews(');
+const end=js.indexOf('function dateText(',start);
+assert(start>=0&&end>start);
+const build=vm.runInNewContext(js.slice(start,end)+';buildViews');
+const make=(id,run,start,nodes)=>({incident_id:id,run_id:run,first_node:nodes[0],first_seen:new Date(start).toISOString(),last_seen:new Date(start+10000).toISOString(),timeline:nodes.map((node,i)=>({node,first_alarm:new Date(start+i*1000).toISOString(),offset_s:i}))});
+const a=make('a','dual',100000,['node_0266','node_0265']);
+const b=make('b','dual',108000,['node_0761','node_0760']);
+const c=make('c','single',100000,['node_0497']);
+const d=make('d','dual',120000,['node_0266','node_0999']);
+const views=build([a,b,c,d]),all=views.find(v=>v.view_key==='run:dual');
+assert.equal(views.length,5);
+assert.equal(all.timeline.length,5);
+assert.equal(all.members.length,3);
+assert.equal(all.timeline.find(s=>s.node==='node_0761').offset_s,8);
+assert.equal(all.timeline.find(s=>s.node==='node_0266').offset_s,0);
+assert.equal(all.firstNodes.length,2);
+assert.equal(all.picks.length,4);
+assert(!views.some(v=>v.view_key==='run:single'));
+assert.equal(build([]).length,0);
+assert.equal(a.timeline[0].offset_s,0);
+console.log('Dashboard view tests OK');
