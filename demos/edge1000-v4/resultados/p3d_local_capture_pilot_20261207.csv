@@ -1,0 +1,3 @@
+scene,run_id,app_sent,app_accepted,pcap_records,filter_received,kernel_dropped,capture_seconds,original_record_bytes,ipv4_bytes,tcp_payload_bytes,sensor_connect,sensor_connack,payload_directional_streams,streams_with_internal_gaps,internal_gap_bytes,decoded_sensor_readings_prefix,decoded_edge_readings_prefix
+normal,ec761a34d13b,48000,48000,117550,144607,26489,143.89399790763855,39008038,36657038,30527702,1000,1000,2096,1005,7360029,1228,750
+fire,2df5f34d0651,47981,47981,110487,146333,34929,223.0855050086975,36358688,34148948,28386408,1000,1000,2156,1005,9801913,1128,909
