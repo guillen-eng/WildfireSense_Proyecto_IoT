@@ -62,7 +62,12 @@ Los resultados corresponden a revisiones y condiciones de ensayo identificadas e
 
 ## 4. Instalación, reproducción y documentación
 
-La implementación vigente está en [demos/edge1000-v4](demos/edge1000-v4/). Los componentes situados fuera de ese directorio corresponden a prototipos históricos.
+La implementación vigente está en [demos/edge1000-v4](demos/edge1000-v4/). Los componentes situados fuera de ese directorio corresponden a prototipos históricos. Para obtener la rama vigente de forma explícita:
+
+```bash
+git clone --branch release/wildfiresense-v4-final --single-branch https://github.com/guillen-eng/WildfireSense_Proyecto_IoT.git
+cd WildfireSense_Proyecto_IoT/demos/edge1000-v4
+```
 
 | Recurso | Contenido |
 |---|---|
@@ -73,6 +78,7 @@ La implementación vigente está en [demos/edge1000-v4](demos/edge1000-v4/). Los
 | [Aceptación final](demos/edge1000-v4/docs/FINAL_ACCEPTANCE_20261207.md) | Recibos de aceptación y alcance |
 | [Evidencias](demos/edge1000-v4/evidencia/LEEME.md) | Registros, procedencia, manifiesto y scripts |
 | [Resultados](demos/edge1000-v4/resultados/) | Tablas y métricas publicadas |
+| [Revisión documental](demos/edge1000-v4/docs/REVISION_DOCUMENTAL.md) | Integridad y alcance de la edición de entrega |
 
 La instalación de referencia requiere Docker con Compose, conexión LAN de confianza entre ambos equipos y SSH para el acceso al dashboard. El modelo exportado permite inferencia sin scikit-learn en el Edge.
 

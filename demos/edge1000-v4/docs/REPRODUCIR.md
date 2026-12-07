@@ -25,7 +25,7 @@ python -m lab.ood_stress --out candidate/repro_ood
 
 Los estudios P4–P8 utilizan sus configuraciones y semillas predefinidas. La opción `--smoke` de los tres primeros ejecuta un subconjunto para comprobación funcional, no reproduce la campaña completa. Los tiempos dependen del hardware. Los resultados publicados se encuentran en [resultados](../resultados/) y [evidencia](../evidencia/LEEME.md).
 
-Para reproducir el estudio ambiental C4 se necesitan los archivos originales de Madrid y el ajuste RESISTO, y las dependencias científicas del entorno de entrenamiento. Véase el [protocolo C4](DATOS_C4_ESTUDIO_CONJUNTO.md). Los datos de origen no están incluidos íntegramente en el repositorio.
+Para reproducir el estudio ambiental C4 se necesitan los archivos originales de Madrid y el ajuste RESISTO, y las dependencias científicas del entorno de entrenamiento, además de pandas 2.2.3 (no incluido en `lab/requirements-train.txt`). Véase el [protocolo C4](DATOS_C4_ESTUDIO_CONJUNTO.md). Los datos de origen no están incluidos íntegramente en el repositorio.
 
 ## Verificación de las evidencias
 

@@ -10,12 +10,13 @@
 | [Contrato Edge–Cloud](CLOUD_CONTRATO_EDGE.md) | Contrato de comunicación |
 | [Evidencias experimentales](../evidencia/LEEME.md) | Índices, procedencia, datos y manifiesto |
 | [Resultados](../resultados/) | Métricas y tablas publicadas |
+| [Revisión documental](REVISION_DOCUMENTAL.md) | Versionado e integridad de la edición de entrega |
 
 ## Estudios y protocolos
 
 | Bloque | Referencias |
 |---|---|
-| C2–C4: fondo ambiental | [Partículas](DATOS_C2_FONDO_EMPIRICO.md), [RESISTO](DATOS_C3_RESISTO.md), [estudio factorial](DATOS_C4_ESTUDIO_CONJUNTO.md) |
+| C2–C4: fondo ambiental | [Partículas](DATOS_C2_FONDO_EMPIRICO.md), [Protocolo RESISTO](DATOS_C3_RESISTO.md), [resultados RESISTO](../resultados/resisto_climate/README.md), [estudio factorial](DATOS_C4_ESTUDIO_CONJUNTO.md) |
 | C5–C6: evidencia y zonas | [Evidencia](CLOUD_C5_ACEPTACION_DOS_PC.md), [zonas](CLOUD_C6_ACEPTACION_DOS_PC.md) |
 | C7: entrenamiento y distribución | [Entrenamiento](CLOUD_C7_REENTRENAMIENTO_20261206.md), [robustez](CLOUD_C7_ROBUSTEZ_20261206.md), [transferencia](CLOUD_C7_ACEPTACION_TRANSFERENCIA.md) |
 | P1: profiling | [Aceptación](P1_ACEPTACION_PROFILING_20261206.md), [perfil de incendio](P2C_PERFIL_INCENDIO_20261206.md) |
