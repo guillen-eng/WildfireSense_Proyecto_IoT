@@ -1,5 +1,7 @@
 # Decisiones de diseño y preguntas para el equipo
 
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
 ## Qué pide la asignatura y dónde se demuestra
 
 | Fuente de Beatriz Soret, página del PDF | Aplicación en esta entrega |

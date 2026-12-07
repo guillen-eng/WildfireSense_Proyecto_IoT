@@ -1,5 +1,7 @@
 # Política B de nodo aislado — WildfireSense Edge AI (fase experimental)
 
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
 **Responsabilidad:** solo Edge + IA. No supone activar un clasificador nuevo en Cloud. La política B fue elegida por el equipo el 22/11/2026 para su *estudio*, **no** para despliegue inmediato.
 
 ## 1. Necesidad e interpretación

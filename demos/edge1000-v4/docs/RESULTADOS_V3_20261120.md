@@ -1,5 +1,7 @@
 # WildfireSense — Mediciones V3 y alcance de verificación (20/11/2026)
 
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
 ## Baseline conservado
 
 La demo offline del modelo `rf-a288fc78989a` permanece inalterada: 1.000 nodos, 47.981 lecturas, 9 preavisos, 9 sospechas corroboradas, 1 SOS y 1 aviso de salud. **La IA entrenada y el detector crítico no han cambiado.**

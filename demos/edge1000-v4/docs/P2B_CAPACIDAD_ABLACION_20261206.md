@@ -1,5 +1,7 @@
 # P2b — Capacidad extendida y ablación de servicios (06/12/2026)
 
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
 Fuente 2.zip, SHA256 fef0e6e66b5e4fa9e3aa4e86dd61740da1a86d8e03e7d4f8b3a08f0f53b32e19, inspeccionado directamente. Seis ensayos completos y un séptimo incompleto (20261206-213334-65bb39-fast_fire-p1-e1-z1, sólo config y edge_before). Código 0959341, 1000 nodos/clientes, seed42, periodo10s, profiling0, cuota configurada 0.5 CPU y 512 MiB, Edge nuevo por ensayo. No inferir el resultado del séptimo a partir de captura del dashboard.
 
 Normal x50/x60: 300000 y 360000 lecturas aceptadas y agregadas, PDR por contadores 1, backlog0, ninguna alarma, sin gaps/evicciones. 4999.86/5999.91 msg/s, CPU media 0.46433758/0.48961527 cores (92.87/97.92% de cuota); p95 sender-to-decision 48.976/54.263ms frente a 2.758ms en x40 anterior. Señales de aproximación al límite; no se ha medido throttling ni probado saturación efectiva. x60 cinco ventanas globales calculadas en Edge y 69 Cloud; no implica desconexión física (política por RTT/disponibilidad). 13 zonales. Máximo RSS59352 KiB. No extrapolar a larga duración ni pérdidas físicas.

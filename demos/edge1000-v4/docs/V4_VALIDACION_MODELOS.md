@@ -1,5 +1,7 @@
 # WildfireSense V4 — Reentrenamiento controlado y validación de candidatos
 
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
 ## Por qué es necesario
 
 La guía de Module 3 (Track A, pp. 3–4) identifica **seis componentes**. El sexto es la IA en Cloud: reentrenar sobre histórico revisado y distribuir nuevas versiones. En V3 ya había `lab.train`, `lab.refresh` y `lab.promote`, pero faltaba impedir que una versión de peor calidad sustituyera el detector desplegado.

@@ -1,5 +1,7 @@
 # Resultados reproducibles — cierre Edge AI (22 noviembre 2026)
 
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
 ## Fuente y alcance
 - GitHub Actions: https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/actions/runs/45045579972
 - Commit de la corrida: `a0b35a8949c3aa72b33430d09b142565cbf2dc31`

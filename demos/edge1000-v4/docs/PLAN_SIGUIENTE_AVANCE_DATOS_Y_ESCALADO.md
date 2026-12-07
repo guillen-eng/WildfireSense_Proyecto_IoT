@@ -1,4 +1,6 @@
 # Próximo avance medible — validar con datos externos, no con más simulación del mismo origen
+
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
 **Registro de propuesta:** 23/11/2026. **Alcance:** Edge AI de WildfireSense, sin tocar el Random Forest V4 `rf-a288fc78989a`, la PR #7 Cloud ni la PR #8 de dos PC.
 
 ## Punto de partida verificable

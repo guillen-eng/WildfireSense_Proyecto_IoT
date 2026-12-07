@@ -1,5 +1,7 @@
 # C3 — Protocolo de fondo meteorológico RESISTO
 
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
 Estado 06/12/2026: **script preparado y probado con fixture sintético; ajuste real pendiente**. El CSV íntegro no está en Dataset.zip y la descarga en el entorno de análisis falló. No se han calculado coeficientes RESISTO definitivos ni se cambia el modelo operativo.
 
 Fuente primaria: IREC / RESISTO, Real-Time Dataset of Fire Sensor Measurements Collected During the Resisto Project, DOI https://doi.org/10.5281/zenodo.14169469, versión 1.0.0, 15/11/2024. CSV 74.8 MB, MD5 publicado 75a9b666692241e847dd084deb5bf22d. Incluye temperatura/humedad, localización y estado de alerta del sensor; no PM ni etiqueta independiente de ignición.
@@ -24,6 +26,6 @@ No son muestras representativas del ciclo completo ni de verano; no ajustar a el
 6. Si cobertura insuficiente o errores altos, declarar limitación y reconsiderar método con datos adicionales. Sólo integrar variante meteorológica en episodes tras revisar resultados. Evaluar luego diseño factorial PM original/empírico x meteorología original/empírica; no unir las fuentes Madrid/RESISTO por timestamp ni afirmar correlación conjunta PM–T/RH real. Mantener RF congelado.
 
 ## Ejecución
-En Linux usar el contenedor training ya construido, montar el script, datos y carpeta de resultados. No instalar paquetes en host ni alterar Sixport ni contenedores operativos. El script necesita NumPy y SciPy (ya incluidos en training). Ejecutar lab/resisto_climate.py CSV --out DIRECTORIO. Salidas: quality.json, climate_fit.json, climate_summary.csv. No subir CSV crudo. Revisar resultados antes de publicar coeficientes.
+En Linux usar el contenedor training ya construido, montar el script, datos y carpeta de resultados. No instalar paquetes en host ni alterar otros servicios independientes del host ni contenedores operativos. El script necesita NumPy y SciPy (ya incluidos en training). Ejecutar lab/resisto_climate.py CSV --out DIRECTORIO. Salidas: quality.json, climate_fit.json, climate_summary.csv. No subir CSV crudo. Revisar resultados antes de publicar coeficientes.
 
 Prueba local ejecutada: fixture de 30 días x 24 horas con T=25+6sin y HR=55−15sin, duplicado equivalente con distinta representación temporal y humedad -1. 722 filas, 719 pares válidos, 1 clave duplicada excluida, 1 fila inválida, corte 22/06/2024, RMSE de ajuste <1e-10 en ambas variables. Rechazo de cobertura insuficiente comprobado. No prueba sobre CSV íntegro. Hash Git del script probado: f4b83d775a5b69c972eb859e6146da2e340592f5.

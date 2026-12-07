@@ -1,5 +1,7 @@
 # Cloud C5 — Captura selectiva de evidencias desde Edge
 
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
 Implementación 06/12/2026, baseline 9e1f59cc18f4620475ee2941f514d0d1b4f7181f. No cambia Engine, Forest, filtros, gates, generador fleet ni Cloud. El receptor de evidence ya está implementado en cloud/app.py y cloud/readings.py; se reutiliza el contrato. No promover rf-52963dad5175. Modelo operativo rf-a288fc78989a.
 
 ## Política y dimensionamiento

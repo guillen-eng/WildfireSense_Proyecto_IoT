@@ -1,5 +1,7 @@
 # WildfireSense — Plan de finalización en tres semanas
 
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
 Fecha de referencia: **viernes 20/11/2026**. Último viernes de las tres semanas: **11/12/2026**. El lunes 23 es un **hito intermedio**, no el cierre de proyecto.
 
 ## Estado real de partida

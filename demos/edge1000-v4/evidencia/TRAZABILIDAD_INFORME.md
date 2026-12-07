@@ -20,6 +20,6 @@ Rutas relativas a `evidencia/`. "Repo" = `demos/edge1000-v4/resultados/` (ya ver
 | Linea base 30-nov (x5..x30) | `historico_20261130/` | `capacidad_20261130_resumen.csv` | solo x5 recomputable (14,7 % de un nucleo) |
 | Fondo ambiental, estudio conjunto, entrenamiento, puerta de modelos | `r2_20261207/data/joint_runs.csv` (720), `training_runs.csv` (1.320), `model_gate.json`, `climate_fit.json` | repo `joint_background/`, `robust_training/` | scripts `lab/joint_background_study.py`, `lab/robust_training_study.py` |
 | Datos Madrid/RESISTO/Smoke (calibracion generador) | `research/results/`, `research/notebooks/` | repo `madrid_reference_*.csv`, `resisto_climate/` | notebooks 00/01 con `Dataset.zip` original |
-| Capturas LAN (bytes de trama vs MQTT) | PCAP no publicados | `r2_20261207/data/packet_capture_summary.csv`; repo `p3c_*.csv` | solo resumen; PCAP en poder de Joan |
+| Capturas LAN (bytes de trama vs MQTT) | PCAP no publicados | `r2_20261207/data/packet_capture_summary.csv`; repo `p3c_*.csv` | solo resumen; PCAP originales conservados por el equipo |
 
-Huecos de trazabilidad: la reconstruccion de `joint_runs.csv`, `training_runs.csv` y de los figures PDF no tiene script en el paquete (se generaron con `lab/*` y herramientas del informe); y los PCAP no son verificables sin el original.
+Huecos de trazabilidad: la reconstruccion de `joint_runs.csv`, `training_runs.csv` y de los gráficos PDF no tiene script en el paquete (se generaron con `lab/*` y herramientas del informe); y los PCAP no son verificables sin el original.

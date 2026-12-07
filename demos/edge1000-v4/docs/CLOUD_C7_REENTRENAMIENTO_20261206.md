@@ -1,6 +1,8 @@
 # C7 — Reentrenamiento real en Cloud aislado (06/12/2026)
 
-Fuente: terminal Linux comunicada por el operador. Imagen wildfiresense-cloud-final:c6, código de intercambio 41c38f5 en repositorio; contenedor efímero sin red, 1 CPU, 3 GiB de RAM. Snapshot consistente SQLite mediante backup; copia separada de forest.json. No cambios a Cloud operativo, Edge ni Sixport.
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
+Fuente: terminal Linux recogida en el registro textual de ejecución. Imagen wildfiresense-cloud-final:c6, código de intercambio 41c38f5 en repositorio; contenedor efímero sin red, 1 CPU, 3 GiB de RAM. Snapshot consistente SQLite mediante backup; copia separada de forest.json. No cambios a Cloud operativo, Edge ni otros servicios independientes del host.
 
 Run f66e501d065c, 5ff7d297fb2f, 5032818f9bae: tres incidentes etiquetados con verdad sintética fuego_rapido, t0_s=50400, alarma_esperada=true. Exportadas 3234 lecturas mediante cloud/labels.py (ventanas seleccionadas por alarmas; no etiquetas independientes de estado por sensor, sesgo de selección y posible pérdida de contexto de filtros). Retrainer.run("manual"), labels_used=3, run_id=1; tiempo total 37.341113905989914 s incluye entrenamiento y ambas evaluaciones, no tiempo fit aislado. No se ha comprobado disparo automático a 10 etiquetas.
 
@@ -8,4 +10,4 @@ Candidato rf-4928704aa2cc, status candidate, approved=true, reasons=[], escenari
 
 Exportación demo Linux confirmada: bundle SHA256 238b2f886dfb030ecab500152c0044429e5165f6e5b4e29e0e3de3ee9b3203b7. Windows demo-forest.json observado con hash original 31fc35607f7dd8b147b6cb0bdcbd86e24484c8b8046f015c71fba614757c4a7b; faltan recibos intermedios de apply/rollback y hash bundle Windows para confirmar el recorrido demo completo. No inferir transferencia íntegra sólo del hash final.
 
-Siguiente: comparar OOD con semillas nuevas emparejadas 2001–2006; probar promoción/transferencia del candidato distinto aprobado exclusivamente en copias aisladas, con verificación de bundle, versión y hash, y rollback en ambas. No instalar candidato en despliegue operativo aun si supera esos ensayos; revisar decisión de aceptación, evaluar sobre fondos empíricos y registrar límites. Conservar report.json, gate y extra JSONL localmente; no publicar datos crudos ni modelos candidatos sin revisión.
+Plan de la fase (histórico): comparar OOD con semillas nuevas emparejadas 2001–2006; probar promoción/transferencia del candidato distinto aprobado exclusivamente en copias aisladas, con verificación de bundle, versión y hash, y rollback en ambas. No instalar candidato en despliegue operativo aun si supera esos ensayos; revisar decisión de aceptación, evaluar sobre fondos empíricos y registrar límites. Conservar report.json, gate y extra JSONL localmente; no publicar datos crudos ni modelos candidatos sin revisión.

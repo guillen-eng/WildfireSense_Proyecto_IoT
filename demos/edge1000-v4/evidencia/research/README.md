@@ -1,10 +1,10 @@
-# WildfireSense — investigación de datos V5 (fase 1)
+# WildfireSense — estudio exploratorio de fuentes ambientales (fase 1)
 
-Auditoría reproducible de `Dataset.zip`. No modifica GitHub, el generador V4 ni el Random Forest. Los notebooks incluyen resultados ejecutados y comentarios en español.
+Análisis reproducible de `Dataset.zip`, independiente del generador V4 y del Random Forest operativo. Los notebooks incluyen resultados ejecutados y comentarios en español.
 
 ## Ejecutar
-1. Descomprimir este paquete. Colocar el `Dataset.zip` original (no incluido por tamaño) junto a la carpeta `WildfireSense_Research` o dentro de ella, sin descomprimirlo.
-2. Desde `WildfireSense_Research`, crear un entorno e instalar dependencias:
+1. Colocar el `Dataset.zip` original (no incluido) en el directorio de trabajo del estudio o en su directorio padre, sin descomprimirlo.
+2. Desde el directorio de trabajo `evidencia/research/`, crear un entorno e instalar dependencias:
 
 ```bash
 python -m venv .venv

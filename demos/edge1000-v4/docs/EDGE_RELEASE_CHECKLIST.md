@@ -1,4 +1,6 @@
 # Checklist final — entrega del módulo Edge + IA (WildfireSense)
+
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
 **Fecha:** 2026-11-22 | **Rama base:** `feature/edge-ai-evidence-freeze` (PR #9, todavía abierta) | **Alcance:** Edge, no Cloud.
 
 ## Decisiones congeladas
@@ -16,7 +18,7 @@
 - [x] Resultados de sensibilidad y robustez sintética, incluidos los fallos, explicados en `docs/AI_THRESHOLDS.md`, `docs/POLITICA_B_NODO_AISLADO.md`, `docs/CIERRE_P0_CONTAMINACION_FONDO.md`.
 
 ## P0: aceptación en el portátil de entrega (pendiente)
-- [x] Clonada rama en **carpeta nueva** `WildfireSense_EDGE_FINAL`, proyecto Compose `wf-edge-final`, sin borrar volúmenes anteriores (ejecución local comunicada por el usuario).
+- [x] Clonada rama en **carpeta nueva** `WildfireSense_EDGE_FINAL`, proyecto Compose `wf-edge-final`, sin borrar volúmenes anteriores (ejecución local comunicada en el registro de ejecución).
 - [x] Build y 64/64 tests unitarios en Docker local, 5,980 s. La ejecución independiente de `config --quiet` no está confirmada por registro.
 - [x] Mosquitto healthy y Edge running sin Cloud; overlay de límites CPU/RAM aplicado en comando Compose (confirmar límites efectivos con `docker inspect`).
 - [ ] Primera repetición **completada** con 1.000 clientes, 6.000/6.000 y PDR 1,0; falta segunda repetición, `docker inspect` de los límites y OOM. Salida local `resultados/prueba_edge_1000.json`.
@@ -39,7 +41,7 @@ docker compose -p wf-edge-final run --rm --no-deps -v "./tests:/app/tests:ro" si
 - [ ] Tabla ML vs. detector por reglas, recuerdo por episodio antes de 5/15/30/60 min, falsas sospechas en normales y estrés, junto con limitaciones del generador compartido.
 - [ ] Explicar 1 cliente publicando 1.000 sensores vs. 1.000 clientes MQTT, y coste de CPU/RAM/latencia.
 - [ ] Evidencia de robustez con pérdida/duplicados/reordenación **solo donde se midió**, y comportamiento de SOS.
-- [ ] Comparación cualitativa Edge vs. Cloud en bytes, RTT y offloading; coordinar con compañero Cloud para medir la topología física.
+- [ ] Comparación cualitativa Edge vs. Cloud en bytes, RTT y offloading; coordinar con el responsable del componente Cloud para medir la topología física.
 - [ ] Revisar PR #9 → PR #6 → PR #1 con el equipo; documentar contribuciones y versión única de entrega.
 - [ ] Informe 8–12 páginas y diapositivas; pruebas sobre dos ordenadores físicos acordadas con la profesora, pero Cloud fuera de esta línea.
 
@@ -50,13 +52,13 @@ Modelo/umbrales congelados, todos los tests verdes, demo de 1.000 clientes y SOS
 
 ## Evidencia local comunicada por el equipo (22/11/2026)
 
-**Procedencia:** salidas de PowerShell pegadas en la conversación y ficheros JSON locales del usuario. No se han subido a GitHub ni revisado los bytes de los archivos; **no presentarlos como nueva ejecución CI**.
+**Procedencia:** salidas de PowerShell pegadas en los registros textuales de ejecución y ficheros JSON locales del equipo. No se han subido a GitHub ni revisado los bytes de los archivos; **no presentarlos como nueva ejecución CI**.
 
 | Ensayo | Lecturas/estado | Latencia y memoria |
 | --- | --- | --- |
 | 1.000 clientes MQTT independientes, normal, 10 s/lectura, 60 s | 6.000/6.000 (PDR 1,0), 1.000 nodos, 0 huecos/rechazos | p95 procesamiento 0,385 ms; p99 0,539 ms; p95 envío→decisión 2,108 ms; p99 23,085 ms; RSS pico Linux Edge 34.084 KiB |
 | `fast_fire` con 1 cliente emitiendo 1.000 nodos × 48 ciclos, speed ×8 | 47.981/47.981, PDR 1,0; 9 preavisos, 9 sospechas con vecino y SOS 1/1; Cloud ausente | p95 procesamiento 0,279 ms, p99 0,463 ms; p95 envío→decisión 10,312 ms, p99 18,549 ms (ventana de 50.000 eventos, **no sólo segunda prueba**); RSS pico 39.720 KiB |
-| B2 experimental en MQTT | 143 lecturas de `node_0804`; preaviso `environmental_risk`, alarma `unconfirmed_fire_risk` (no corroborada), `sos_alert` crítico | Confirmado desde el informe JSON del usuario; restaurado V4 con bandera B2 apagada |
+| B2 experimental en MQTT | 143 lecturas de `node_0804`; preaviso `environmental_risk`, alarma `unconfirmed_fire_risk` (no corroborada), `sos_alert` crítico | Confirmado desde el informe JSON del equipo; restaurado V4 con bandera B2 apagada |
 | Robustez offline, referencia, `fuego_rapido.jsonl` | 40.740 lecturas aceptadas, 0 descartes, primer aviso a 216,46 s | Retraso disponibilidad primer aviso 216,46 s |
 | Robustez offline, 5 % pérdida, 2 % duplicados, jitter 10 s | 2.008 pérdidas simuladas, 742 copias, 34.055 aceptadas, 5.419 rechazadas, 6.675 huecos | Primera sospecha según lectura 233,82 s; disponible a 238,93 s |
 | Misma perturbación + buffer experimental de 15 s | **38.732** aceptadas (exactamente 40.740−2.008), 742 rechazadas, 2.003 huecos | Primera sospecha según lectura 221,46 s; disponible a 237,65 s |

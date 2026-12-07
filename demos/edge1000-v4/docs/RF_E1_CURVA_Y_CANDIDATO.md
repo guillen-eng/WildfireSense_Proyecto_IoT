@@ -1,5 +1,7 @@
 # E1 — Entrenamiento experimental mixto, curva de aprendizaje y rechazo del candidato
 
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
 Ejecutado 06/12/2026 en entorno de análisis, no sobre PC1 ni PC2. Complementa C4. Modelo operativo permanece rf-a288fc78989a, blob 346b4eff673b3c888efad4b3a98b9d0b8427801e. No se modifica la política Edge, no se promueve ni distribuye candidato.
 
 ## Diseño reproducible
@@ -16,7 +18,7 @@ Puerta exploratoria previa (comparación referencia A/D, no pérdida de recall l
 Estrés lab/ood_stress.py semillas nuevas 1901–1906 (seis modos, 12 incendios y 24 negativos por modo/modelo). Alta contaminación común: 0→10/12 detectados posteriores, pero 24→23/24 falsos episodios; alta humedad: 11→0/12 detectados, regresión crítica. Mezcla gruesa y único nodo: 0/12 ambos por comportamiento/gates existentes; sublectura PM2.5 10/12 ambos. No afirmar que todo se debe a RF: gates permanecen fijos, y las perturbaciones son hipotéticas. Mantener V4 como baseline operativo, registrar también sus fallos. El candidato queda exclusivamente para investigación. Si se desarrolla otro, usar nuevos conjuntos de evaluación, condiciones adversariales de desarrollo, y comparar con gates comunes; no reutilizar referencia como test ciego. No ampliar alcance sin revisar tiempo de entrega.
 
 ## Reproducción
-Entorno aislado Python 3.13.5, numpy 2.3.5, pandas 2.2.3, scipy 1.17.0, sklearn 1.8.0. No instalar en host ni alterar Sixport. Desde demos/edge1000-v4:
+Entorno aislado Python 3.13.5, numpy 2.3.5, pandas 2.2.3, scipy 1.17.0, sklearn 1.8.0. No instalar en host ni alterar otros servicios independientes del host. Desde demos/edge1000-v4:
 ```bash
 python -m lab.robust_training_study /ruta/Dataset.zip /ruta/climate_fit.json --out resultados/robust_training
 python -m lab.model_gate --candidate resultados/robust_training/mixed24.json --baseline models/forest.json --out resultados/robust_training/gates/model_gate.json

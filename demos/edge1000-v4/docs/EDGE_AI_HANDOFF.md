@@ -1,5 +1,7 @@
 # WildfireSense — HANDOFF Edge AI (22 noviembre 2026)
 
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
 **Rama:** `feature/edge-ai-evidence-freeze` → [PR #9](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/pull/9), **borrador sin fusionar**. Se basa en `feature/edge1000-v4-integration` → PR #6. `main` no contiene aún este código.
 
 **Límite de responsabilidad:** algoritmo de Edge, inferencia local, política de avisos y evaluación. No sustituir la Cloud de otros compañeros ni fusionar la rama de dos ordenadores (PR #8) sin revisión. La UI Cloud necesita distinguir el nuevo aviso no corroborado: [Issue #10](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/issues/10).

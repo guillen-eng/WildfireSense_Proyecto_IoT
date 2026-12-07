@@ -1,5 +1,7 @@
 # WildfireSense — resultado B1 y preregistro B2 (22/11/2026)
 
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
 ## B1 rechazado con datos sellados
 GitHub Actions: https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/actions/runs/45047919874
 Semillas 601–612 (no usadas para elegir el candidato B1). B1 era 120 s, score >=0.80, PM2.5 rápido - lento >=8 µg/m³ y temperatura rápida - lenta >=0 °C.

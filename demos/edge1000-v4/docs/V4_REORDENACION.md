@@ -1,5 +1,7 @@
 # WildfireSense V4 — Mensajes retrasados y reordenación experimental
 
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
 ## Problema observado en V3
 
 `Engine.evaluate()` exige secuencias y tiempos crecientes por nodo. Rechaza mensajes antiguos y duplicados para proteger la causalidad del filtro y evitar duplicar avisos. Con retardos aleatorios grandes, mensajes legítimos pueden recibirse después de otros más nuevos y perderse para la inferencia.

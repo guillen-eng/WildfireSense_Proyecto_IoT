@@ -1,4 +1,6 @@
 # Cierre del experimento P0 — PM de fondo alto y falsas sospechas
+
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
 **22/11/2026** | Basado en `feature/edge-ai-evidence-freeze` (PR #9) | PR experimental #12 | Issue #11 permanece abierta.
 
 ## 1. Problema real del prototipo, no validación de campo

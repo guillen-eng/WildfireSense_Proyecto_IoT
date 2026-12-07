@@ -1,5 +1,7 @@
 # C4 — Sensibilidad factorial PM y meteorología (06/12/2026)
 
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
 Estudio offline ejecutado en el entorno de análisis, no sobre MQTT ni los portátiles. Modelo V4 congelado rf-a288fc78989a; sin cambios de gates, generador operativo fleet.py, fire_model ni Cloud. Se extiende sólo lab/episodes.py con argumento opcional climate. Los blobs de Engine, Forest, filtros, generador y evaluador se comprobaron contra la release. Se comprobaron 36 streams completos (semillas 101, 201, 1401, seis escenas, con y sin PM empírico): comportamiento previo idéntico. Dos nuevos tests pasan incluso sin dependencias de entrenamiento (python -S). 9 tests de test_edge.py y 7 de test_threshold_policy.py pasan; no es la suite completa de la release.
 
 ## Diseño
@@ -21,7 +23,7 @@ RH = 57.47338152 + 19.70179966 sin(2πh/24) + 13.04298020 cos(2πh/24) + residuo
 Las sospechas anteriores a t0 no cuentan como detección válida. La demora es condicional a los episodios detectados, no un promedio con los no detectados; no interpretar menor mediana post-onset de B/D como mejora. La degradación está asociada sobre todo al cambio de PM. 30 fondos, no 720 ambientes independientes; misma familia sintética, no inferencia de rendimiento real. Es un conjunto exploratorio, no test ciego para futuras decisiones. No autoriza despliegue.
 
 ## Reproducción
-Entorno aislado: Python 3.13.5, numpy 2.3.5, pandas 2.2.3, scipy 1.17.0. No instalar en host ni alterar Sixport. Desde demos/edge1000-v4:
+Entorno aislado: Python 3.13.5, numpy 2.3.5, pandas 2.2.3, scipy 1.17.0. No instalar en host ni alterar otros servicios independientes del host. Desde demos/edge1000-v4:
 ```bash
 python -m lab.joint_background_study /ruta/Dataset.zip /ruta/climate_fit.json --out resultados/joint_background
 python -m unittest discover -s tests -p test_joint_background.py -v

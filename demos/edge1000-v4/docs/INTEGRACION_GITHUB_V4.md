@@ -1,5 +1,7 @@
 # Integración de V4 en el GitHub del equipo
 
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
 GitHub: https://github.com/guillen-eng/WildfireSense_Proyecto_IoT
 
 En la última revisión, `main` estaba orientado a escenarios y documentación y existían varias PR abiertas con la base Edge y ML. **No sobrescribir el árbol de `main` ni fusionar las PR ajenas unilateralmente**.

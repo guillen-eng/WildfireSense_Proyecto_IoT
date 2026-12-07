@@ -1,4 +1,6 @@
 # Auditoría externa de datos — decisión sobre Edge AI V4
+
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
 **Fecha:** 23/11/2026. **NO cambia** el Random Forest `rf-a288fc78989a`, los tópicos MQTT ni el modo de alarmas. Los archivos crudos no se suben al repositorio.
 
 ## Dictamen

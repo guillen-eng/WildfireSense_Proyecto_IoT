@@ -1,6 +1,8 @@
 # C5 — Aceptación física de evidencias Edge–Cloud, 06/12/2026
 
-Fuente: salidas de PowerShell (Windows Edge), curl (Linux Cloud) y captura del dashboard comunicadas por el operador. No son una nueva ejecución del auditor. Conservar los JSON originales en ambos equipos. Código ejecutado: 4dd9a1fde9294fc518cab4ffbfee7b13f8786766. RF rf-a288fc78989a, 1000 clientes/nodos, fast_fire, 120 ciclos, periodo 10 s, speed 20, LAN privada; broker Mosquitto en Windows, Cloud en Linux. Ambos ensayos duraron 60.001 s de envío, 1200 s simulados nominales. No radio de campo.
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
+Fuente: salidas de PowerShell (Windows Edge), curl (Linux Cloud) y captura del dashboard recogidas en registros textuales de ejecución. La evidencia corresponde a los ensayos descritos, no a una repetición independiente. Conservar los JSON originales en ambos equipos. Código ejecutado: 4dd9a1fde9294fc518cab4ffbfee7b13f8786766. RF rf-a288fc78989a, 1000 clientes/nodos, fast_fire, 120 ciclos, periodo 10 s, speed 20, LAN privada; broker Mosquitto en Windows, Cloud en Linux. Ambos ensayos duraron 60.001 s de envío, 1200 s simulados nominales. No radio de campo.
 
 | Métrica | Cloud conectado f66e501d065c seed 42 | Cloud desconectado 5ff7d297fb2f seed 43 |
 |---|---:|---:|
@@ -23,4 +25,4 @@ Tráfico conectado (delta contadores PUBLISH): entrada 46236431 bytes, subida 63
 
 CPU durante intervalo stats_before→stats_after del segundo ensayo: (123.778-94.160)/(1707.871-1646.805)=0.4850 CPU, cerca de cota configurada 0.5. Comparación de latencias exploratoria: ventanas últimas 50000, distintos seeds, segundo ensayo acumula estados y distinta política de agregación/cola; no atribuir causalidad exclusivamente a desconexión o evidencia. Repetir con estados frescos, mismos seeds emparejados, evidencia ON/OFF y cloud ON/OFF; medir CPU throttle, I/O, backlog y tiempos separados antes de afirmar saturación. Historias en RAM no sobreviven a caída Edge. Capacidad de evidencia acotada y no garantiza pérdidas cero en otros escenarios.
 
-Decisión: aceptación funcional C5 (envío, almacenamiento, visualización primer incidente, recuperación por recuentos y ACK). No promover nuevo RF. No cambios de runtime en este registro. Siguiente: resúmenes zonales y después transferencia de modelo, instrumentación, capacidad, pérdidas MQTT y cierre científico.
+Decisión: aceptación funcional C5 (envío, almacenamiento, visualización primer incidente, recuperación por recuentos y ACK). No promover nuevo RF. No cambios de runtime en este registro. Plan de la fase (histórico): resúmenes zonales y después transferencia de modelo, instrumentación, capacidad, pérdidas MQTT y cierre científico.

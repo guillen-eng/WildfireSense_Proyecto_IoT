@@ -1,5 +1,7 @@
 # WildfireSense V3 — cambios de código y uso sin perder lo anterior
 
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
 ## Qué se ha implementado ahora
 
 1. **Cloud: incidentes de incendio agrupados sin borrar alarmas originales.**
@@ -13,7 +15,7 @@
 
 3. **Demostración reproducible**: `python -m lab.incident_demo` vuelve a evaluar los escenarios originales `fuego_lento`/`fuego_rapido` y muestra la reducción de mensajes a agrupaciones espaciales.
 
-4. **Corrección ya validada por el usuario**: simulador MQTT con cierre seguro de Paho, sin `KeyError` por sockets liberados.
+4. **Corrección ya validada en el registro de ejecución**: simulador MQTT con cierre seguro de Paho, sin `KeyError` por sockets liberados.
 
 5. **Tests nuevos**: agrupación por zona, tiempo y run; API HTTP; persistencia y deduplicación; plazos de detección.
 

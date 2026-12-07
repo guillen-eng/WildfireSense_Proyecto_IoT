@@ -1,5 +1,7 @@
 # P3d — Captura interna normal completa (v2, 07/12/2026)
 
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
 Fuente local_normal_v2.pcap SHA256 6aa8b1f452e85531c619c963539660d34e9d7bbecfdb3690bf7a81a6568cdb1e, 50004407 bytes, inspección directa; salida de terminal Windows del operador. Run 945586a30478, normal, seed42, 1000 nodos/clientes,48 ciclos,10s periodo,x8,perfil off, funciones completas, sin pérdidas inyectadas. 48000/48000, 800 msg/s,60s envío, PDR1, backlog0, Cloud true,48000 agregadas, sin sospechas/SOS. CPU media .236479761 cores, RSS52468KiB, p95 procesamiento .272ms, entrega7.544ms. Contador PUBLISH entrada18526300, subida435598 bytes. No se recibió JSON original de este run.
 
 Captura en eth0 del namespace broker, buffer solicitado65536 KiB, sin -U, fichero /tmp interno, docker stop y cp posterior. Linktype1 EN10MB (Ethernet virtual), snaplen262144. tcpdump143398 captured/143406 filter/0 kernel dropped. Archivo143398 registros sin truncación,173.963944s desde 00:32:42.834811 hasta00:35:36.798755 UTC. 47710015 bytes de trama,45702443 IPv4,38229731 TCP payload, todos IPv4. Ventana completa incluye espera previa/posterior, no dividir esos bytes por60s. No equiparar trama virtual a radio/medio físico.

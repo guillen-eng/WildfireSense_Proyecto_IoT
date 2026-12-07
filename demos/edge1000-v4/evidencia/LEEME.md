@@ -1,6 +1,6 @@
 # evidencia/ — paquete de evidencias WildfireSense (07/12/2026)
 
-Base: rama `release/wildfiresense-v4-final` @ `31806bf1f0ce50e3b1208d44fe5fad96ebe789b1`. Solo añade ficheros; no cambia código ni resultados existentes.
+Base: rama `release/wildfiresense-v4-final` @ `31806bf1f0ce50e3b1208d44fe5fad96ebe789b1`. El paquete original añadió evidencias sin modificar el código ni los resultados existentes. Las revisiones editoriales de estos índices se registran en Git; los datos experimentales permanecen intactos.
 Verificar: `cd demos/edge1000-v4/evidencia && sh scripts/verificar_paquete.sh`.
 
 | Carpeta | Contenido | Nivel |
@@ -23,5 +23,5 @@ Verificar: `cd demos/edge1000-v4/evidencia && sh scripts/verificar_paquete.sh`.
 
 ## Reglas de publicacion
 - NO incluidos: PCAP, bases SQLite, ZIP originales, `fuentes_equipo` (guidelines, diapositivas, TFG, correo: privados/docentes), `Dataset.zip`.
-- Cifras transcritas del chat (x10/x20/x30) no son evidencia primaria hasta recuperar los JSON.
-- Versiones: P3e corre con `c39702d`; P3f con `f711b82`; P8 online, P9 y P10 con `297a3db`; R2 mezcla `0959341`, `52162d2` y otros (ver `INDICE_EXPERIMENTOS.csv`, columna `commit`). Declarar en el informe.
+- Las cifras x10/x20/x30 de los registros textuales de ejecución constituyen evidencia secundaria: no se dispone de sus JSON originales.
+- Versiones: P3e corre con `c39702d`; P3f con `f711b82`; P8 online, P9 y P10 con `297a3db`; R2 mezcla `0959341`, `52162d2` y otros (ver `INDICE_EXPERIMENTOS.csv`, columna `commit`). Las comparaciones deben tener en cuenta estas diferencias de revisión.

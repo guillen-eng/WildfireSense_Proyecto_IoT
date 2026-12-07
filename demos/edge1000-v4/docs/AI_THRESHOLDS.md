@@ -1,4 +1,6 @@
 # WildfireSense — Edge AI: fundamento, umbrales y criterio de aceptación
+
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
 **Referencia:** V4 `rf-a288fc78989a` | **Fecha:** 2026-11-22 | **Estado:** propuesta de congelación técnica pendiente de ensayo de sensibilidad
 
 > **No afirmar validación con incendios reales.** La evidencia experimental actual procede de escenarios sintéticos de la misma familia física/generativa, aunque con semillas distintas. Esta nota distingue explícitamente fuentes externas, decisiones de ingeniería y resultados medidos.

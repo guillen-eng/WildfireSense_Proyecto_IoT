@@ -1,8 +1,10 @@
 # Cierre de ingeniería: trazabilidad y evidencia de dos ordenadores (05–06/12/2026)
 
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
 Baseline ejecutado/de referencia: `ffa24eed688407dd1a57a38fdc97ddbc0ff82819` (Linux confirmado por el operador; confirmar SHA Windows antes de etiquetar la release). Modelo `rf-a288fc78989a`, blob Git `346b4eff673b3c888efad4b3a98b9d0b8427801e`. Este commit documenta resultados y metodología, no cambia el detector, sus umbrales, el generador operativo ni main.
 
-## 1. Evidencia funcional comunicada por el operador
+## 1. Evidencia funcional recogida en el registro textual de ejecución
 PC1 Windows (Ethernet, Docker Desktop), PC2 Ubuntu (WiFi, Docker Engine), LAN privada. 1000 clientes MQTT virtuales y broker/Edge en PC1; Cloud en PC2 con imagen target training, volumen SQLite y copia de modelos independiente. Dashboard por túnel SSH. No es una nube pública ni una red radio de 1000 sensores físicos. Compose Edge configura 0.5 CPU y 512 MiB; límites efectivos pendientes de guardar mediante inspect. No publicar IP privadas, datos del TFG ni credenciales.
 
 | Ensayo (run_id) | Enviadas/aceptadas | msg/s | SOS | Preavisos/sospechas nuevos | backlog final |

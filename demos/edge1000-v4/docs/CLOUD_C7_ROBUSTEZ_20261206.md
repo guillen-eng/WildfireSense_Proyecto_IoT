@@ -1,6 +1,8 @@
 # C7 — Evaluación adicional de robustez (06/12/2026)
 
-Fuente: CSV de consola Linux comunicados por el operador; no reejecución del auditor. Imagen wildfiresense-cloud-final:c6, 1 CPU, 3 GiB de RAM, sin red. lab.ood_stress, semillas 2001–2006 compartidas, 6 modos, 12 incendios y 24 negativos por modo, 216 episodios por modelo. Modelos rf-a288fc78989a y rf-4928704aa2cc, sin cambiar política de detección. Pruebas sintéticas de perturbaciones, no validación física. Los modos no son una muestra representativa de una población real.
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
+Fuente: CSV de consola Linux recogidos en registros textuales de ejecución; sin repetición independiente. Imagen wildfiresense-cloud-final:c6, 1 CPU, 3 GiB de RAM, sin red. lab.ood_stress, semillas 2001–2006 compartidas, 6 modos, 12 incendios y 24 negativos por modo, 216 episodios por modelo. Modelos rf-a288fc78989a y rf-4928704aa2cc, sin cambiar política de detección. Pruebas sintéticas de perturbaciones, no validación física. Los modos no son una muestra representativa de una población real.
 
 En baseline ambos 12/12 y 0/24 sospechas negativas, demora media 613.13→628.13 s, preavisos negativos 2→3. Humedad >=97%: 11/12→7/12, 0/24 negativos en ambos; demora media 2165.1→732.56 s sólo entre detectados (subconjuntos distintos, no mejora general). Sesgo PM2.5 ×0.70: ambos 11/12, demora 1232.06→1164.02 s, 0/24 negativos. Fondo +25/+30 ug/m3: ambos 0/12 detecciones válidas, 24/24 negativos con sospechas y 12/12 incendios con sospecha prematura. Mezcla gruesa y sensor aislado: ambos 0/12, 0/24 negativos. En sensor aislado no hay corroboración vecinal y la escalada aislada está desactivada.
 

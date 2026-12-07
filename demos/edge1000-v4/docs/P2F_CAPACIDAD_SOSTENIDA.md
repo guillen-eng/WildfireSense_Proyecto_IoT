@@ -1,6 +1,8 @@
 # P2f — Cierre exploratorio de capacidad sostenida
 
-Fuente: ZIP 20261206-233942-813aec-normal-p0-e1-z1.zip (contiene ambos ensayos, 17 archivos), inspeccionado directamente, y status posterior aportado por operador. Configuración código/lanzador 52162d2787f22c0b512c46b3de61e1213f8378be, 1000 nodos/clientes, normal, seed42, periodo10s, profiling0, evidencias/zonas on, cuota cgroup 50000/100000, RAM configurada 512MiB.
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
+Fuente: ZIP 20261206-233942-813aec-normal-p0-e1-z1.zip (contiene ambos ensayos, 17 archivos), inspeccionado directamente, y status posterior recogido en el registro de ejecución. Configuración código/lanzador 52162d2787f22c0b512c46b3de61e1213f8378be, 1000 nodos/clientes, normal, seed42, periodo10s, profiling0, evidencias/zonas on, cuota cgroup 50000/100000, RAM configurada 512MiB.
 
 x20 run 71390d1a62d2: 600 ciclos,600000/600000, PDR1, 1999.58 msg/s,300.063s envío, exit0, final backlog0,600000 lecturas zonales,61 zonas/138 ventanas globales (51 Cloud,87 Edge). Sin eventos de salud ni send_errors registrados, gaps0. CPU intervalo status 149.084/302.05=.4935739116 cores,98.71% cuota; RSS60968KiB, p95/p99 procesamiento .285/.650ms, entrega272.780/424.776ms. Durante envío status Cloud false, RTT511.181ms; final true RTT95.574ms. Entrada PUBLISH232179763, subida1681454; reducción99.276% del contador PUBLISH, no captura física. Cgroup antes/después envío usage_usec1511686/150755295, nr_periods72/3119, nr_throttled27/2843, throttled_usec1302838/129791958: delta2816/3047 periodos limitados (92.42%),128.48912s throttled; no equivalencia con porcentaje de tiempo de pared.
 

@@ -1,5 +1,7 @@
 # P8 online — Multifocus validation and dashboard deployment (2026-12-07)
 
+> **Historical engineering record.** Status statements and planned checks refer to the revision documented here. For the accepted configuration, see [final deployment](DESPLIEGUE_FINAL.md) and [final acceptance](FINAL_ACCEPTANCE_20261207.md).
+
 ## Evidence and scope
 Operator terminal: 130 regression tests OK in 56.098s; ResourceWarning from unclosed scenario files in lab/scenario_gate.py, nonfatal, cleanup deferred to final audit. Cloud p8 and shared Windows runtime images built successfully from revision 297a3dbee373ece2842b7aae459a8f0b980fa66c. User dashboard screenshot confirms new run/incident identifiers and reception dates; Cloud API output sorted by first reception. Screenshot predates new P8 online runs. Cloud MQTT connected and active Edge model rf-a288fc78989a in final API stats. Pre-deployment inspect confirms existing volume wf-iot-cloud-state and model bind, .5CPU/128MiB/no extra swap. No post-deployment inspect supplied yet; recheck all quotas before P9. Do not infer successful backup creation merely from working dashboard.
 

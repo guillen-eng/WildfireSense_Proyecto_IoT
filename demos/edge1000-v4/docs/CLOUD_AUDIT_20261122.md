@@ -1,5 +1,7 @@
 # Cloud V4: auditoría, alcance y plan de integración (2026-11-22)
 
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
 **Estado:** auditoría estática sobre la rama `feature/edge1000-v4-integration` (PR #6, base SHA `f9c31a2a56394f5375fd6a89243179d09c5acd22`) y primera mejora sobre `feature/cloud-v4-reliability`.
 
 **Regla de colaboración:** no editar `edge/`, `models/forest.json`, `lab/model_gate.py`, los topics MQTT ni formatos compartidos sin acuerdo previo. No modificar `main`; ninguna PR se fusiona automáticamente.

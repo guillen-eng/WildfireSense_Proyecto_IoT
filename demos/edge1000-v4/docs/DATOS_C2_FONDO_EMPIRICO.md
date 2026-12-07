@@ -1,5 +1,7 @@
 # C2 — Piloto de fondo PM empírico (06/12/2026)
 
+> **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
+
 **Resultado experimental offline, NO calibración forestal ni nueva versión operativa.** Baseline `f2a253bc9d59edbba0276ab9a63e02f81f5dec59`. El RF `rf-a288fc78989a` (blob 346b4eff673b3c888efad4b3a98b9d0b8427801e), sus gates, MQTT, fleet y fire_model permanecen intactos. Se añade sólo un argumento opcional a lab/episodes.py. Se verificaron 18 episodios completos (semillas 101, 201 y 1401, seis clases): salida por defecto exactamente igual a la anterior.
 
 ## Objetivo y diseño (ADEMP)
