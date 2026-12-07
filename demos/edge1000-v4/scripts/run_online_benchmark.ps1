@@ -13,6 +13,7 @@ param(
     [ValidateRange(0,1)][double]$LossProbability = 0,
     [ValidateRange(0,1)][double]$LossOutside = 0.05,
     [int]$LossSeed = 1001,
+    [ValidateSet("none","rate128","rate32","delay150")][string]$NetworkCase = "none",
     [string]$OutputRoot = "$HOME\wildfiresense-bench"
 )
 $ErrorActionPreference = "Stop"
@@ -41,13 +42,15 @@ function Save-Cgroup([string]$name) {
 function Save-Json($obj, [string]$path) {
     $obj | ConvertTo-Json -Depth 30 | Set-Content -Encoding UTF8 $path
 }
+$constrained = $NetworkCase -ne "none"
 $beforeRestart = Read-Status
-if ($beforeRestart.backlog -ne 0 -or -not $beforeRestart.cloud_available) {
+if ($beforeRestart.backlog -ne 0 -or (-not $constrained -and -not $beforeRestart.cloud_available)) {
     throw "Cloud must be online and backlog zero before recreating Edge"
 }
 if ($beforeRestart.model -ne "rf-a288fc78989a") { throw "Unexpected model" }
 $tag = (Get-Date -Format "yyyyMMdd-HHmmss") + "-" + [guid]::NewGuid().ToString("N").Substring(0,6)
-$dir = Join-Path $OutputRoot "$tag-$Scene-p$Profiling-e$Evidence-z$Zones"
+$suffix = if ($constrained) { "-net-$NetworkCase" } else { "" }
+$dir = Join-Path $OutputRoot "$tag-$Scene-p$Profiling-e$Evidence-z$Zones$suffix"
 New-Item -ItemType Directory -Force $dir | Out-Null
 $commit = (& git rev-parse HEAD).Trim()
 if ($LASTEXITCODE -ne 0) { throw "Cannot identify git commit" }
@@ -58,7 +61,8 @@ $env:EDGE_ZONE_NODES = "1000"
 Save-Json ([ordered]@{
     commit=$commit; profile=$Profiling; scene=$Scene; cycles=$Cycles;
     speed=$Speed; period=$Period; seed=$Seed; nodes=1000; clients=1000;
-    evidence=$Evidence; zones=$Zones; cloud_expected="online";
+    evidence=$Evidence; zones=$Zones; cloud_expected=$(if($constrained){"variable"}else{"online"});
+    network_case=$NetworkCase; network_emulation_external=$constrained;
     loss_mode=$LossMode; loss_probability=$LossProbability; loss_outside=$LossOutside; loss_seed=$LossSeed
 }) (Join-Path $dir "config.json")
 Write-Host "Results: $dir"
@@ -66,7 +70,7 @@ Invoke-Compose @("up","-d","--no-deps","--force-recreate","edge") | Out-Host
 Start-Sleep -Seconds 8
 $before = Read-Status
 Save-Json $before (Join-Path $dir "edge_before.json")
-if (-not $before.cloud_available -or $before.backlog -ne 0 -or $before.readings -ne 0 -or $before.model -ne "rf-a288fc78989a") {
+if ((-not $constrained -and -not $before.cloud_available) -or $before.backlog -ne 0 -or $before.readings -ne 0 -or $before.model -ne "rf-a288fc78989a") {
     throw "Fresh Edge not ready, backlog not empty, or another publisher is active"
 }
 if ([bool]$before.evidence_enabled -ne [bool]$Evidence -or [bool]$before.zones_enabled -ne [bool]$Zones) {
@@ -112,6 +116,8 @@ $summary = [ordered]@{
     cpu_mean_cores=$(if($elapsed -gt 0){$cpu/$elapsed}else{$null});
     final_peak_rss_kib=$final.peak_rss_kib_linux;
     final_backlog=$final.backlog; final_cloud=$final.cloud_available;
+    final_cloud_rtt_ms=$final.cloud_rtt_ms; network_case=$NetworkCase;
+    final_windows_edge=$final.windows_edge; final_windows_cloud=$final.windows_cloud;
     final_readings=$final.readings; final_zone_readings=$final.zone_readings;
     in_publish_bytes=$final.in_publish_bytes; up_publish_bytes=$final.up_publish_bytes;
     evidence_batches=$final.evidence_batches; evidence_readings=$final.evidence_readings;
@@ -122,8 +128,9 @@ $summary = [ordered]@{
 Save-Json $summary (Join-Path $dir "summary.json")
 $summary | ConvertTo-Json
 if ($result.sent -ne $result.received -or $final.readings -ne $result.sent -or
-    $final.backlog -ne 0 -or -not $final.cloud_available -or
+    (-not $constrained -and ($final.backlog -ne 0 -or -not $final.cloud_available)) -or
     ($Zones -eq 1 -and $final.zone_readings -ne $final.readings)) {
     throw "Acceptance failed; inspect $dir. Do not start another run until resolved."
 }
+if ($constrained) { Write-Host "Constrained endpoint recorded. Restore the link and capture recovery to backlog zero before another run." }
 Write-Host "Experiment captured: $dir"
