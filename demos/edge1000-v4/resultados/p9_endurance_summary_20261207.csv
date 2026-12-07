@@ -1,0 +1,2 @@
+run_id,scene,planned,generated,published,accepted,pdr,send_s,offered_msg_s,edge_cpu_cores,edge_rss_kib,processing_p95_ms,delivery_p95_ms,delivery_p99_ms,in_publish_bytes,up_publish_bytes,reduction_pct,cloud_global_windows,zone_windows,max_sampled_backlog,final_backlog
+bd58e8994523,normal,360000,360000,360000,360000,1,3599.99,100,.079236173726435544,60480,.412,18.504,45.925,139264731,16581285,88.09369401646997,720,720,2,0
