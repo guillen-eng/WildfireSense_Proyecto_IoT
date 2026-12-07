@@ -88,10 +88,12 @@ def run(name,nodes_ids,t_start,t_end,period,truth_fun,desc,expect,extra=None,hoo
 # ------------------------------------------------ fire
 N3=nid(15,15); N4=nid(16,15); N5=nid(15,16); N6=nid(16,16)
 FIRE_NODES=box(N3,3)
-def fire_model(R0,wind,P0,tau,ratio,t0,kind):
-    c0,r0=pos(N3)
+def fire_model(R0,wind,P0,tau,ratio,t0,kind,*,center=N3,half=3):
+    c0,r0=pos(center)
+    if not isinstance(half,int) or half<0 or not (half<=c0<NC-half and half<=r0<NC-half):
+        raise ValueError('Fire support outside grid')
     info={}
-    for i in FIRE_NODES:
+    for i in box(center,half):
         c,r=pos(i); dx=(c-c0)*PITCH; dy=(r-r0)*PITCH; d=math.hypot(dx,dy)
         f=fac(dx,dy); cth=dx/d if d>0 else 1
         tf=t0+d/(R0*f)*60          # R0 en m/min
@@ -111,7 +113,7 @@ def fire_model(R0,wind,P0,tau,ratio,t0,kind):
         if kind=='slow':
             if t>n['tf']: out['dT']=0.8*(1-math.exp(-(t-n['tf'])/1800))
         else:
-            tfT=n['tf']+(60 if i==N3 else 0)
+            tfT=n['tf']+(60 if i==center else 0)
             if t>=tfT:
                 m=(t-tfT)/60
                 if m>3: out['dead']=True

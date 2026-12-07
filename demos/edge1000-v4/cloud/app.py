@@ -298,6 +298,8 @@ class AlertStore:
                 test_only=payload.get("test_only"),
             ))
         incidents = group_suspected_fire(candidates)
+        # Simulated event dates repeat across runs; show recent reception first.
+        incidents.sort(key=lambda i: (i.get('first_received_at') or '', i['last_seen'], i['incident_id']), reverse=True)
         with self.connect() as conn:
             for item in incidents[:limit]:
                 start = rd._ts_ms(item["first_seen"])

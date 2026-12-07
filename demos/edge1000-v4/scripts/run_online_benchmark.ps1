@@ -2,7 +2,7 @@
 # A new Edge process isolates timing windows; existing journal volume is retained.
 param(
     [ValidateSet(0,1)][int]$Profiling = 0,
-    [ValidateSet("normal","fast_fire")][string]$Scene = "normal",
+    [ValidateSet("normal","fast_fire","single_extended","dual_fire","large_fire")][string]$Scene = "normal",
     [ValidateRange(1,100000)][int]$Cycles = 12,
     [ValidateRange(1,1000)][double]$Speed = 2,
     [ValidateRange(1,3600)][double]$Period = 10,

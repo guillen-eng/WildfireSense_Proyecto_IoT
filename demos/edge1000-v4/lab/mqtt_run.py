@@ -243,7 +243,7 @@ if __name__ == "__main__":
     p.add_argument("--period", type=float, default=10)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--speed", type=float, default=8)
-    p.add_argument("--scene", choices=["normal", "fast_fire"], default="fast_fire")
+    p.add_argument("--scene", choices=["normal", "fast_fire", "single_extended", "dual_fire", "large_fire"], default="fast_fire")
     p.add_argument("--file", type=Path)
     p.add_argument("--out", type=Path)
     p.add_argument("--profile", action="store_true", help="Record bounded simulator stage timings")

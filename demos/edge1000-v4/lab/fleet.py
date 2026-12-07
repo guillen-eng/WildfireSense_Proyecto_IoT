@@ -6,9 +6,30 @@ from edge.contract import MEASUREMENTS
 from edge.logic import checked_node, iso
 
 
+STRESS_SCENES = ("single_extended", "dual_fire", "large_fire")
+
+
+def fire_fields(scene):
+    """Disjoint synthetic fire supports, not a physical spread forecast."""
+    first, second = g.nid(8, 8), g.nid(23, 23)
+    if scene not in STRESS_SCENES:
+        raise ValueError("Unknown stress scene")
+    specs = [(first, 7 if scene == "large_fire" else 3)]
+    if scene == "dual_fire":
+        specs.append((second, 3))
+    fields = []
+    for center, half in specs:
+        info, signal = g.fire_model(20, 3, 500, 8.4, .8, g.S(14), "fast",
+                                    center=center, half=half)
+        fields.append((center, info, signal))
+    return fields
+
+
 def fleet(nodes=1000, cycles=48, period=10, seed=42, scene="fast_fire", run="demo"):
     if not 1 <= nodes <= 1024 or cycles < 1 or not 1 <= period <= 3600:
         raise ValueError("Grid supports 1..1024 active nodes; period must be 1..3600 s")
+    if scene in STRESS_SCENES and nodes != 1000:
+        raise ValueError("Spatial stress scenarios require the fixed 1000-node footprint")
     # For small demos, start at the focus and include its closest neighbours.
     ids = (
         sorted(range(1, 1025), key=lambda n: (g.dist(n, g.N3), n))[:nodes]
@@ -24,11 +45,19 @@ def fleet(nodes=1000, cycles=48, period=10, seed=42, scene="fast_fire", run="dem
     phases.sort()
     t0 = g.S(14)
     info, fire = g.fire_model(20, 3, 500, 8.4, 0.8, t0, "fast")
+    stress = {}
+    if scene in STRESS_SCENES:
+        for center, support, signal in fire_fields(scene):
+            for n in support:
+                if n in stress:
+                    raise ValueError("Overlapping fire supports are not modeled")
+                stress[n] = signal
     for k in range(cycles):
         for phase, n, rng, offset, bias in phases:
             elapsed = k * period + phase
             t = t0 - 50 + elapsed
-            val = fire(n, t) if scene == "fast_fire" and n in info else {}
+            val = (stress[n](n, t) if n in stress else
+                   fire(n, t) if scene == "fast_fire" and n in info else {})
             if val.get("dead"):
                 continue
             fine = g.meas_pm(rng, 8 + offset + val.get("pm25_exc", 0))
