@@ -1,0 +1,5 @@
+scope,scene,run_id,window_s,packets,frame_bytes,business_publish_bytes,telemetry_unique,telemetry_publish_bytes,json_bytes,kernel_drops,internal_gaps
+LAN,normal,4aaf6f08869f,80.068,414,388788,304647,,,,not supplied,
+LAN,fire,d9646461da3b,80.397,667,578373,472041,,,,0,
+broker_namespace_v2,normal,945586a30478,173.963944,143398,47710015,435598,48000,18526300,16750300,0,0
+broker_namespace_v2,fire,72eff7dd1d9c,198.535844,143836,47716310,405737,47981,18519257,16743960,not supplied,0

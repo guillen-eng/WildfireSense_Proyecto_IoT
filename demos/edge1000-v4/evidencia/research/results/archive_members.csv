@@ -1,0 +1,66 @@
+archive,member,detail
+2022-01-01_000000.nc,[atributos globales],"{""Title"": ""Global Air Pollution Feature Vector Data from 01-01-2022 000000"", ""References"": ""FIll this in"", ""Conventions"": ""CF-1.8"", ""Author"": ""Liam J Berrisford"", ""History"": ""Created on 2025-07-20T10:41:13.632303"", ""_NCProperties"": ""version=2,netcdf=4.8.1,hdf5=1.12.2""}"
+air quality data.zip,air quality data/Hami-2018-2024.xlsx,119471
+air quality data.zip,air quality data/Aksu-2018-2024.xlsx,120411
+air quality data.zip,air quality data/Hotan-2018-2024.xlsx,120677
+air quality data.zip,air quality data/Kashgar-2018-2024.xlsx,121979
+air quality data.zip,air quality data/Kizilsu-2018-2024.xlsx,119579
+air quality data.zip,air quality data/Korla-2018-2024.xlsx,120020
+air quality data.zip,air quality data/Turpan-2018-2024.xlsx,120020
+Air4Thai_225569.nc,[atributos globales],"{""Title"": ""PM2P5 Data for Monitoring Station Air4Thai_225569"", ""Summary"": ""Hourly pollutant concentration measurements recorded at the Air4Thai_225569 monitoring station and feature vectors, serving as observational reference data for a LightGBM-based air quality prediction model."", ""References"": ""https://doi.org/10.1098/rsos.241288"", ""Conventions"": ""CF-1.8"", ""Author"": ""Liam J Berrisford"", ""History"": ""Created on 2025-07-20T09:47:09.374586"", ""_NCProperties"": ""version=2,netcdf=4.8.1,hdf5=1.12.2""}"
+archive.zip,air_quality_dataset.csv,389669
+archive.zip,readme.md,2171
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010100.nc,7739269
+CN-Reanalysis20240101.tar::CN-Reanalysis2024010100.nc,[atributos globales],"{""_nc3_strict"": ""1"", ""_NCProperties"": ""version=2,netcdf=4.7.3,hdf5=1.8.12,""}"
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010101.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010102.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010103.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010104.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010105.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010106.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010107.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010108.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010109.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010110.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010111.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010112.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010113.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010114.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010115.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010116.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010117.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010118.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010119.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010120.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010121.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010122.nc,7739269
+CN-Reanalysis20240101.tar,CN-Reanalysis2024010123.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010200.nc,7739269
+CN-Reanalysis20240102.tar::CN-Reanalysis2024010200.nc,[atributos globales],"{""_nc3_strict"": ""1"", ""_NCProperties"": ""version=2,netcdf=4.7.3,hdf5=1.8.12,""}"
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010201.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010202.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010203.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010204.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010205.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010206.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010207.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010208.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010209.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010210.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010211.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010212.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010213.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010214.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010215.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010216.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010217.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010218.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010219.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010220.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010221.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010222.nc,7739269
+CN-Reanalysis20240102.tar,CN-Reanalysis2024010223.nc,7739269
+Dhaka EPZ.zip,"Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Data on Air Quality- DEPZ-Published-R1.xlsx",15761
+Dhaka EPZ.zip,"Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Forecasted value dataset.xlsx",13183
+fire-alarm-triggering-analysis-accuracy-100.ipynb,notebook,77 celdas; no ejecutado
+smoke_detection_iot.csv.zip,smoke_detection_iot.csv,5834376

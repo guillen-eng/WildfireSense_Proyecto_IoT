@@ -1,0 +1,271 @@
+file,variable,shape,dtype,units,description
+201200-1-calidad-aire-horario-csv.csv,PROVINCIA,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,MUNICIPIO,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,ESTACION,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,MAGNITUD,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,PUNTO_MUESTREO,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,ANO,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,MES,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,DIA,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H01,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V01,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H02,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V02,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H03,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V03,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H04,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V04,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H05,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V05,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H06,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V06,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H07,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V07,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H08,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V08,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H09,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V09,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H10,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V10,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H11,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V11,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H12,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V12,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H13,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V13,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H14,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V14,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H15,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V15,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H16,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V16,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H17,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V17,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H18,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V18,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H19,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V19,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H20,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V20,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H21,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V21,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H22,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V22,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H23,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V23,,object,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,H24,,int64,ver documentación,muestra de 20 filas
+201200-1-calidad-aire-horario-csv.csv,V24,,object,ver documentación,muestra de 20 filas
+2022-01-01_000000.nc,Timestamp_UTC,"(1,)",int64,days since 2022-01-01 00:00:00,"Time (UTC, hourly)"
+2022-01-01_000000.nc,Latitude,"(683,)",float64,degrees_north,Latitude
+2022-01-01_000000.nc,Longitude,"(1440,)",float64,degrees_east,Longitude
+2022-01-01_000000.nc,Global_Model_Grid_ID,"(1, 683, 1440)",float64,NO DECLARADA,Unique identifier for each global grid cell
+2022-01-01_000000.nc,U_Component_of_Wind_100m,"(1, 683, 1440)",float32,m/s,['East–west wind at 100 m']
+2022-01-01_000000.nc,V_Component_of_Wind_100m,"(1, 683, 1440)",float32,m/s,['North–south wind at 100 m']
+2022-01-01_000000.nc,U_Component_of_Wind_10m,"(1, 683, 1440)",float32,m/s,['East–west wind at 10 m']
+2022-01-01_000000.nc,V_Component_of_Wind_10m,"(1, 683, 1440)",float32,m/s,['North–south wind at 10 m']
+2022-01-01_000000.nc,Dewpoint_Temperature_2m,"(1, 683, 1440)",float32,K,Dewpoint temperature at 2 m
+2022-01-01_000000.nc,Temperature_2m,"(1, 683, 1440)",float32,K,Air temperature at 2 m
+2022-01-01_000000.nc,Boundary_Layer_Height,"(1, 683, 1440)",float32,m,Atmospheric boundary layer height
+2022-01-01_000000.nc,Downward_UV_Radiation_At_Surface,"(1, 683, 1440)",float32,['W/m²'],Downward UV radiation at surface
+2022-01-01_000000.nc,Instantaneous_10m_Wind_Gust,"(1, 683, 1440)",float32,m/s,Instantaneous wind gust at 10 m
+2022-01-01_000000.nc,Surface_Pressure,"(1, 683, 1440)",float32,hPa,Surface atmospheric pressure
+2022-01-01_000000.nc,Total_Column_Rain_Water,"(1, 683, 1440)",float32,['kg/m²'],Total column rain water
+2022-01-01_000000.nc,Sentinel_5P_NO2,"(1, 683, 1440)",float32,['mol/m²'],['Tropospheric NO₂']
+2022-01-01_000000.nc,Sentinel_5P_AAI,"(1, 683, 1440)",float32,NO DECLARADA,Absorbing Aerosol Index
+2022-01-01_000000.nc,Sentinel_5P_CO,"(1, 683, 1440)",float32,['mol/m²'],Total column CO
+2022-01-01_000000.nc,Sentinel_5P_O3,"(1, 683, 1440)",float32,['mol/m²'],['Total column O₃']
+2022-01-01_000000.nc,Anthropogenic_Emissions_Sum_Sectors_CO,"(1, 683, 1440)",float32,kilotonne,Total anthropogenic CO emissions from all sectors
+2022-01-01_000000.nc,Anthropogenic_Emissions_Sum_Sectors_NOX,"(1, 683, 1440)",float32,kilotonne,['Total anthropogenic NOₓ emissions from all sectors']
+2022-01-01_000000.nc,Anthropogenic_Emissions_Sum_Sectors_NMVOCs,"(1, 683, 1440)",float32,kilotonne,Total anthropogenic NMVOCs emissions from all sectors
+2022-01-01_000000.nc,Anthropogenic_Emissions_Sum_Sectors_Other_VOCs,"(1, 683, 1440)",float32,kilotonne,Total anthropogenic Other VOCs emissions from all sectors
+2022-01-01_000000.nc,Anthropogenic_Emissions_Sum_Sectors_SO2,"(1, 683, 1440)",float32,kilotonne,['Total anthropogenic SO₂ emissions from all sectors']
+2022-01-01_000000.nc,Biogenic_Emissions_Biogenic_CO,"(1, 683, 1440)",float32,kilotonne,Total biogenic CO emissions
+2022-01-01_000000.nc,Timestamp_Local,"(1, 683, 1440)",float64,days since 2022-01-01 00:00:00,Local timestamp
+2022-01-01_000000.nc,UTC_Offset,"(1, 683, 1440)",float64,NO DECLARADA,UTC offset in hours
+2022-01-01_000000.nc,Month_Number,"(1, 683, 1440)",float64,NO DECLARADA,Month (1=January to 12=December)
+2022-01-01_000000.nc,Week_Number,"(1, 683, 1440)",float64,NO DECLARADA,['ISO week number (1–53)']
+2022-01-01_000000.nc,Day_of_Week_Number,"(1, 683, 1440)",float64,NO DECLARADA,"Day of week (0=Monday, 6=Sunday)"
+2022-01-01_000000.nc,Hour_Number,"(1, 683, 1440)",float64,NO DECLARADA,['Hour of day (0–23)']
+air quality data.zip::air quality data/Hami-2018-2024.xlsx::Sheet1,date,,datetime64[ns],ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Hami-2018-2024.xlsx::Sheet1,AQI,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Hami-2018-2024.xlsx::Sheet1,PM2.5,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Hami-2018-2024.xlsx::Sheet1,PM10,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Hami-2018-2024.xlsx::Sheet1,NO2,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Hami-2018-2024.xlsx::Sheet1,CO,,float64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Hami-2018-2024.xlsx::Sheet1,SO2,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Hami-2018-2024.xlsx::Sheet1,O3_8h,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Aksu-2018-2024.xlsx::Sheet1,date,,datetime64[ns],ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Aksu-2018-2024.xlsx::Sheet1,AQI,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Aksu-2018-2024.xlsx::Sheet1,PM2.5,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Aksu-2018-2024.xlsx::Sheet1,PM10,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Aksu-2018-2024.xlsx::Sheet1,NO2,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Aksu-2018-2024.xlsx::Sheet1,CO,,float64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Aksu-2018-2024.xlsx::Sheet1,SO2,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Aksu-2018-2024.xlsx::Sheet1,O3_8h,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Hotan-2018-2024.xlsx::Sheet1,date,,datetime64[ns],ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Hotan-2018-2024.xlsx::Sheet1,AQI,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Hotan-2018-2024.xlsx::Sheet1,PM2.5,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Hotan-2018-2024.xlsx::Sheet1,PM10,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Hotan-2018-2024.xlsx::Sheet1,NO2,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Hotan-2018-2024.xlsx::Sheet1,CO,,float64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Hotan-2018-2024.xlsx::Sheet1,SO2,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Hotan-2018-2024.xlsx::Sheet1,O3_8h,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Kashgar-2018-2024.xlsx::Sheet1,date,,datetime64[ns],ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Kashgar-2018-2024.xlsx::Sheet1,AQI,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Kashgar-2018-2024.xlsx::Sheet1,PM2.5,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Kashgar-2018-2024.xlsx::Sheet1,PM10,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Kashgar-2018-2024.xlsx::Sheet1,NO2,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Kashgar-2018-2024.xlsx::Sheet1,CO,,float64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Kashgar-2018-2024.xlsx::Sheet1,SO2,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Kashgar-2018-2024.xlsx::Sheet1,O3_8h,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Kizilsu-2018-2024.xlsx::Sheet1,date,,datetime64[ns],ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Kizilsu-2018-2024.xlsx::Sheet1,AQI,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Kizilsu-2018-2024.xlsx::Sheet1,PM2.5,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Kizilsu-2018-2024.xlsx::Sheet1,PM10,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Kizilsu-2018-2024.xlsx::Sheet1,NO2,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Kizilsu-2018-2024.xlsx::Sheet1,CO,,float64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Kizilsu-2018-2024.xlsx::Sheet1,SO2,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Kizilsu-2018-2024.xlsx::Sheet1,O3_8h,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Korla-2018-2024.xlsx::Sheet1,date,,datetime64[ns],ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Korla-2018-2024.xlsx::Sheet1,AQI,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Korla-2018-2024.xlsx::Sheet1,PM2.5,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Korla-2018-2024.xlsx::Sheet1,PM10,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Korla-2018-2024.xlsx::Sheet1,NO2,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Korla-2018-2024.xlsx::Sheet1,CO,,float64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Korla-2018-2024.xlsx::Sheet1,SO2,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Korla-2018-2024.xlsx::Sheet1,O3_8h,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Turpan-2018-2024.xlsx::Sheet1,date,,datetime64[ns],ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Turpan-2018-2024.xlsx::Sheet1,AQI,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Turpan-2018-2024.xlsx::Sheet1,PM2.5,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Turpan-2018-2024.xlsx::Sheet1,PM10,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Turpan-2018-2024.xlsx::Sheet1,NO2,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Turpan-2018-2024.xlsx::Sheet1,CO,,float64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Turpan-2018-2024.xlsx::Sheet1,SO2,,int64,ver documentación,muestra de 20 filas
+air quality data.zip::air quality data/Turpan-2018-2024.xlsx::Sheet1,O3_8h,,int64,ver documentación,muestra de 20 filas
+Air-Quality-Dataset.xlsx,TIME,,object,ver documentación,muestra de 20 filas
+Air-Quality-Dataset.xlsx,CO2,,int64,ver documentación,muestra de 20 filas
+Air-Quality-Dataset.xlsx,"PM2,5",,float64,ver documentación,muestra de 20 filas
+Air-Quality-Dataset.xlsx,PM10,,float64,ver documentación,muestra de 20 filas
+Air-Quality-Dataset.xlsx,TEMPERATURE,,float64,ver documentación,muestra de 20 filas
+Air-Quality-Dataset.xlsx,HUMIDITY,,float64,ver documentación,muestra de 20 filas
+Air-Quality-Dataset.xlsx,CO2 CATEGORY,,object,ver documentación,muestra de 20 filas
+Air-Quality-Dataset.xlsx,"PM2,5 CATEGORY",,object,ver documentación,muestra de 20 filas
+Air-Quality-Dataset.xlsx,PM10 CATEGORY,,object,ver documentación,muestra de 20 filas
+Air-Quality-Dataset.xlsx,Status,,int64,ver documentación,muestra de 20 filas
+Air4Thai_225569.nc,Timestamp_UTC,"(6971,)",int64,hours since 2022-01-01 00:00:00,Time (UTC)
+Air4Thai_225569.nc,Latitude,"(1,)",float64,degrees_north,Latitude
+Air4Thai_225569.nc,Longitude,"(1,)",float64,degrees_east,Longitude
+Air4Thai_225569.nc,pm2p5_Measurement,"(6971, 1, 1)",float64,['µg/m³'],['Measured PM₂.₅ (particulate matter <2.5\u202fµm) concentration']
+Air4Thai_225569.nc,Timestamp_Local,"(6971, 1, 1)",int64,hours since 2022-01-01 07:00:00,Local timestamp
+Air4Thai_225569.nc,U_Component_of_Wind_100m,"(6971, 1, 1)",float64,m/s,['East–west wind at 100 m']
+Air4Thai_225569.nc,V_Component_of_Wind_100m,"(6971, 1, 1)",float64,m/s,['North–south wind at 100 m']
+Air4Thai_225569.nc,U_Component_of_Wind_10m,"(6971, 1, 1)",float64,m/s,['East–west wind at 10 m']
+Air4Thai_225569.nc,V_Component_of_Wind_10m,"(6971, 1, 1)",float64,m/s,['North–south wind at 10 m']
+Air4Thai_225569.nc,Dewpoint_Temperature_2m,"(6971, 1, 1)",float64,K,Dewpoint temperature at 2 m
+Air4Thai_225569.nc,Temperature_2m,"(6971, 1, 1)",float64,K,Air temperature at 2 m
+Air4Thai_225569.nc,Boundary_Layer_Height,"(6971, 1, 1)",float64,m,Atmospheric boundary layer height
+Air4Thai_225569.nc,Downward_UV_Radiation_At_Surface,"(6971, 1, 1)",float64,['W/m²'],Downward UV radiation at surface
+Air4Thai_225569.nc,Instantaneous_10m_Wind_Gust,"(6971, 1, 1)",float64,m/s,Instantaneous wind gust at 10 m
+Air4Thai_225569.nc,Surface_Pressure,"(6971, 1, 1)",float64,hPa,Surface atmospheric pressure
+Air4Thai_225569.nc,Total_Column_Rain_Water,"(6971, 1, 1)",float64,['kg/m²'],Total column rain water
+Air4Thai_225569.nc,Sentinel_5P_NO2,"(6971, 1, 1)",float64,['mol/m²'],['Tropospheric NO₂']
+Air4Thai_225569.nc,Sentinel_5P_AAI,"(6971, 1, 1)",float64,NO DECLARADA,Absorbing Aerosol Index
+Air4Thai_225569.nc,Sentinel_5P_CO,"(6971, 1, 1)",float64,['mol/m²'],Total column CO
+Air4Thai_225569.nc,Sentinel_5P_O3,"(6971, 1, 1)",float64,['mol/m²'],['Total column O₃']
+Air4Thai_225569.nc,Anthropogenic_Emissions_Sum_Sectors_CO,"(6971, 1, 1)",float64,kilotonne,Total anthropogenic CO emissions from all sectors
+Air4Thai_225569.nc,Anthropogenic_Emissions_Sum_Sectors_NOX,"(6971, 1, 1)",float64,kilotonne,['Total anthropogenic NOₓ emissions from all sectors']
+Air4Thai_225569.nc,Anthropogenic_Emissions_Sum_Sectors_NMVOCs,"(6971, 1, 1)",float64,kilotonne,Total anthropogenic NMVOCs emissions from all sectors
+Air4Thai_225569.nc,Anthropogenic_Emissions_Sum_Sectors_Other_VOCs,"(6971, 1, 1)",float64,kilotonne,Total anthropogenic Other VOCs emissions from all sectors
+Air4Thai_225569.nc,Anthropogenic_Emissions_Sum_Sectors_SO2,"(6971, 1, 1)",float64,kilotonne,['Total anthropogenic SO₂ emissions from all sectors']
+Air4Thai_225569.nc,Biogenic_Emissions_Biogenic_CO,"(6971, 1, 1)",float64,kilotonne,Total biogenic CO emissions
+Air4Thai_225569.nc,Week_Number,"(6971, 1, 1)",float64,NO DECLARADA,['ISO week number (1–53)']
+Air4Thai_225569.nc,Month_Number,"(6971, 1, 1)",float64,NO DECLARADA,Month (1=January to 12=December)
+Air4Thai_225569.nc,Day_of_Week_Number,"(6971, 1, 1)",float64,NO DECLARADA,"Day of week (0=Monday, 6=Sunday)"
+Air4Thai_225569.nc,Hour_Number,"(6971, 1, 1)",float64,NO DECLARADA,['Hour of day (0–23)']
+Air4Thai_225569.nc,Monitoring_Station_ID,"(6971, 1, 1)",object,NO DECLARADA,Unique identifier for each monitoring station
+Air4Thai_225569.nc,UTC_Offset,"(6971, 1, 1)",float64,NO DECLARADA,UTC offset in hours
+Air4Thai_225569.nc,Country,"(6971, 1, 1)",object,NO DECLARADA,Country name of the monitoring station
+Air4Thai_225569.nc,Continent,"(6971, 1, 1)",object,NO DECLARADA,Continent name of the monitoring station
+Air4Thai_225569.nc,Year,"(6971, 1, 1)",int64,NO DECLARADA,Calendar year
+archive.zip::air_quality_dataset.csv,Date,,object,ver documentación,muestra de 20 filas
+archive.zip::air_quality_dataset.csv,City,,object,ver documentación,muestra de 20 filas
+archive.zip::air_quality_dataset.csv,AQI,,int64,ver documentación,muestra de 20 filas
+archive.zip::air_quality_dataset.csv,PM2.5,,float64,ver documentación,muestra de 20 filas
+archive.zip::air_quality_dataset.csv,PM10,,float64,ver documentación,muestra de 20 filas
+archive.zip::air_quality_dataset.csv,Ozone,,float64,ver documentación,muestra de 20 filas
+archive.zip::air_quality_dataset.csv,NO2,,float64,ver documentación,muestra de 20 filas
+archive.zip::air_quality_dataset.csv,CO,,float64,ver documentación,muestra de 20 filas
+archive.zip::air_quality_dataset.csv,SO2,,float64,ver documentación,muestra de 20 filas
+archive.zip::air_quality_dataset.csv,Temperature,,float64,ver documentación,muestra de 20 filas
+archive.zip::air_quality_dataset.csv,Humidity,,float64,ver documentación,muestra de 20 filas
+CN-Reanalysis20240101.tar::CN-Reanalysis2024010100.nc,west-east,"(432,)",>f4,NO DECLARADA,
+CN-Reanalysis20240101.tar::CN-Reanalysis2024010100.nc,south-north,"(339,)",>f4,NO DECLARADA,
+CN-Reanalysis20240101.tar::CN-Reanalysis2024010100.nc,bottom-top,"(1,)",>f4,NO DECLARADA,
+CN-Reanalysis20240101.tar::CN-Reanalysis2024010100.nc,u,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240101.tar::CN-Reanalysis2024010100.nc,v,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240101.tar::CN-Reanalysis2024010100.nc,temp,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240101.tar::CN-Reanalysis2024010100.nc,rh,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240101.tar::CN-Reanalysis2024010100.nc,psfc,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240101.tar::CN-Reanalysis2024010100.nc,pm25,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240101.tar::CN-Reanalysis2024010100.nc,pm10,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240101.tar::CN-Reanalysis2024010100.nc,so2,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240101.tar::CN-Reanalysis2024010100.nc,no2,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240101.tar::CN-Reanalysis2024010100.nc,co,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240101.tar::CN-Reanalysis2024010100.nc,o3,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240101.tar::CN-Reanalysis2024010100.nc,lat2d,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240101.tar::CN-Reanalysis2024010100.nc,lon2d,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240102.tar::CN-Reanalysis2024010200.nc,west-east,"(432,)",>f4,NO DECLARADA,
+CN-Reanalysis20240102.tar::CN-Reanalysis2024010200.nc,south-north,"(339,)",>f4,NO DECLARADA,
+CN-Reanalysis20240102.tar::CN-Reanalysis2024010200.nc,bottom-top,"(1,)",>f4,NO DECLARADA,
+CN-Reanalysis20240102.tar::CN-Reanalysis2024010200.nc,u,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240102.tar::CN-Reanalysis2024010200.nc,v,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240102.tar::CN-Reanalysis2024010200.nc,temp,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240102.tar::CN-Reanalysis2024010200.nc,rh,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240102.tar::CN-Reanalysis2024010200.nc,psfc,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240102.tar::CN-Reanalysis2024010200.nc,pm25,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240102.tar::CN-Reanalysis2024010200.nc,pm10,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240102.tar::CN-Reanalysis2024010200.nc,so2,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240102.tar::CN-Reanalysis2024010200.nc,no2,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240102.tar::CN-Reanalysis2024010200.nc,co,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240102.tar::CN-Reanalysis2024010200.nc,o3,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240102.tar::CN-Reanalysis2024010200.nc,lat2d,"(1, 339, 432)",float32,NO DECLARADA,
+CN-Reanalysis20240102.tar::CN-Reanalysis2024010200.nc,lon2d,"(1, 339, 432)",float32,NO DECLARADA,
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Data on Air Quality- DEPZ-Published-R1.xlsx::Sheet1",Unnamed: 0,,object,ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Data on Air Quality- DEPZ-Published-R1.xlsx::Sheet1",Unnamed: 1,,object,ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Data on Air Quality- DEPZ-Published-R1.xlsx::Sheet1",Unnamed: 2,,object,ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Data on Air Quality- DEPZ-Published-R1.xlsx::Sheet1",Unnamed: 3,,object,ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Data on Air Quality- DEPZ-Published-R1.xlsx::Sheet1",Unnamed: 4,,object,ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Data on Air Quality- DEPZ-Published-R1.xlsx::Sheet1",Unnamed: 5,,object,ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Data on Air Quality- DEPZ-Published-R1.xlsx::Sheet1",Unnamed: 6,,object,ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Data on Air Quality- DEPZ-Published-R1.xlsx::Sheet1",Unnamed: 7,,object,ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Data on Air Quality- DEPZ-Published-R1.xlsx::Sheet1",Unnamed: 8,,float64,ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Data on Air Quality- DEPZ-Published-R1.xlsx::Sheet1",Unnamed: 9,,object,ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Data on Air Quality- DEPZ-Published-R1.xlsx::Sheet1",Unnamed: 10,,object,ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Data on Air Quality- DEPZ-Published-R1.xlsx::Sheet1",Unnamed: 11,,object,ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Data on Air Quality- DEPZ-Published-R1.xlsx::Sheet1",Unnamed: 12,,object,ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Data on Air Quality- DEPZ-Published-R1.xlsx::Sheet1",Unnamed: 13,,object,ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Forecasted value dataset.xlsx::Sheet1",Month,,datetime64[ns],ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Forecasted value dataset.xlsx::Sheet1",PM2.5,,float64,ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Forecasted value dataset.xlsx::Sheet1", PM10,,float64,ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Forecasted value dataset.xlsx::Sheet1",CO,,float64,ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Forecasted value dataset.xlsx::Sheet1",Unnamed: 4,,float64,ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Forecasted value dataset.xlsx::Sheet1",> print(accuracy_ARIMA),,object,ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Forecasted value dataset.xlsx::Sheet1",Unnamed: 6,,float64,ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Forecasted value dataset.xlsx::Sheet1",Unnamed: 7,,float64,ver documentación,muestra de 20 filas
+"Dhaka EPZ.zip::Dhaka EPZ/Dhaka EPZ air pollution PM2.5, PM10, and CO measurements and predictions/Forecasted value dataset.xlsx::Sheet1",PM2.5.1,,object,ver documentación,muestra de 20 filas
+smoke_detection_iot.csv.zip::smoke_detection_iot.csv,Unnamed: 0,,int64,ver documentación,muestra de 20 filas
+smoke_detection_iot.csv.zip::smoke_detection_iot.csv,UTC,,int64,ver documentación,muestra de 20 filas
+smoke_detection_iot.csv.zip::smoke_detection_iot.csv,Temperature[C],,float64,ver documentación,muestra de 20 filas
+smoke_detection_iot.csv.zip::smoke_detection_iot.csv,Humidity[%],,float64,ver documentación,muestra de 20 filas
+smoke_detection_iot.csv.zip::smoke_detection_iot.csv,TVOC[ppb],,int64,ver documentación,muestra de 20 filas
+smoke_detection_iot.csv.zip::smoke_detection_iot.csv,eCO2[ppm],,int64,ver documentación,muestra de 20 filas
+smoke_detection_iot.csv.zip::smoke_detection_iot.csv,Raw H2,,int64,ver documentación,muestra de 20 filas
+smoke_detection_iot.csv.zip::smoke_detection_iot.csv,Raw Ethanol,,int64,ver documentación,muestra de 20 filas
+smoke_detection_iot.csv.zip::smoke_detection_iot.csv,Pressure[hPa],,float64,ver documentación,muestra de 20 filas
+smoke_detection_iot.csv.zip::smoke_detection_iot.csv,PM1.0,,float64,ver documentación,muestra de 20 filas
+smoke_detection_iot.csv.zip::smoke_detection_iot.csv,PM2.5,,float64,ver documentación,muestra de 20 filas
+smoke_detection_iot.csv.zip::smoke_detection_iot.csv,NC0.5,,float64,ver documentación,muestra de 20 filas
+smoke_detection_iot.csv.zip::smoke_detection_iot.csv,NC1.0,,float64,ver documentación,muestra de 20 filas
+smoke_detection_iot.csv.zip::smoke_detection_iot.csv,NC2.5,,float64,ver documentación,muestra de 20 filas
+smoke_detection_iot.csv.zip::smoke_detection_iot.csv,CNT,,int64,ver documentación,muestra de 20 filas
+smoke_detection_iot.csv.zip::smoke_detection_iot.csv,Fire Alarm,,int64,ver documentación,muestra de 20 filas

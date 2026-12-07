@@ -1,0 +1,12 @@
+source,file,kind,role,reference,verification_pending
+Madrid,201200-1-calidad-aire-horario-csv.csv,observaciones horarias,fondo PM exterior urbano,https://datos.madrid.es/dataset/201200-0-calidad-aire-horario/information,portal oficial identificado; conservar licencia y versión
+China reanalysis,CN-Reanalysis20240101.tar; CN-Reanalysis20240102.tar,reanálisis,dependencias regionales,,"producto, unidades y versión exacta pendientes"
+Excel aire,Air-Quality-Dataset.xlsx,origen no confirmado,exploratorio únicamente,,"unidades, lugar, sensor y Status pendientes"
+Smoke,smoke_detection_iot.csv.zip,experimento de sensores,dinámica de humo parcial,https://www.kaggle.com/datasets/deepcontractor/smoke-detection-dataset,verificar protocolo y significado de Fire Alarm
+Air4Thai,Air4Thai_225569.nc,PM observada + variables auxiliares,relaciones meteorológicas,https://doi.org/10.1098/rsos.241288,referencia incluida en metadatos
+China ciudades,air quality data.zip,series diarias,estrés por contaminación,https://zenodo.org/records/19723860,"verificar calidad, ceros, unidades y licencia"
+Global feature vector,2022-01-01_000000.nc,variables auxiliares de rejilla,reservar,,un solo instante; no PM superficial
+Dhaka,Dhaka EPZ.zip,observaciones y predicciones separadas,contexto industrial,https://pmc.ncbi.nlm.nih.gov/articles/PMC11225025/,frecuencia insuficiente para detección rápida
+USA,archive.zip,trazabilidad insuficiente,no calibrar,,fuentes por registro no confirmadas
+RESISTO,NO INCLUIDO,observaciones forestales,temperatura y humedad,https://doi.org/10.5281/zenodo.14169469,descargar original y reservar holdout
+Brindisi,NO INCLUIDO,observaciones interiores,dinámica a alta frecuencia,https://doi.org/10.17632/bv2hvm4pmz.1,descargar original; no extrapolar sin validar

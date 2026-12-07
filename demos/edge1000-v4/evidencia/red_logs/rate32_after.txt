@@ -1,0 +1,21 @@
+2026-12-07T15:05:08.796Z
+pid=53385 host_peer=veth5d3a7ae host_index=22 cloud_index=2
+HOST -> CLOUD
+qdisc netem 7a1: root refcnt 9 limit 1000 rate 32Kbit seed 2375779250001947067
+ Sent 441179 bytes 369 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 62824b 19p requeues 0
+CLOUD -> HOST
+qdisc netem 7a1: root refcnt 9 limit 1000 rate 32Kbit seed 3102439000416985057
+ Sent 15810 bytes 153 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 534b 1p requeues 0
+After clear
+2026-12-07T15:05:08.811Z
+pid=53385 host_peer=veth5d3a7ae host_index=22 cloud_index=2
+HOST -> CLOUD
+qdisc noqueue 0: root refcnt 2 
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+CLOUD -> HOST
+qdisc noqueue 0: root refcnt 2 
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0

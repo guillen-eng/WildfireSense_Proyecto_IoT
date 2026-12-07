@@ -1,0 +1,20 @@
+﻿{
+    "commit":  "f711b826f60e609fc022fa45d2d34d9081701be3",
+    "profile":  0,
+    "scene":  "fast_fire",
+    "cycles":  48,
+    "speed":  8,
+    "period":  10,
+    "seed":  42,
+    "nodes":  1000,
+    "clients":  1000,
+    "evidence":  1,
+    "zones":  1,
+    "cloud_expected":  "variable",
+    "network_case":  "rate128",
+    "network_emulation_external":  true,
+    "loss_mode":  "none",
+    "loss_probability":  0,
+    "loss_outside":  0.05,
+    "loss_seed":  1001
+}

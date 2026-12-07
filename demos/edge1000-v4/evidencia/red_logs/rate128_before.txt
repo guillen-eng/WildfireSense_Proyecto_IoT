@@ -1,0 +1,11 @@
+Applying rate128 (per direction), limit 1000 packets
+2026-12-07T15:00:50.919Z
+pid=53385 host_peer=veth5d3a7ae host_index=22 cloud_index=2
+HOST -> CLOUD
+qdisc netem 7a1: root refcnt 9 limit 1000 rate 128Kbit seed 4021241043712106326
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+CLOUD -> HOST
+qdisc netem 7a1: root refcnt 9 limit 1000 rate 128Kbit seed 17596694413069413444
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0

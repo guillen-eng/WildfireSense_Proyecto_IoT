@@ -1,0 +1,6 @@
+run_id,incident_groups,distinct_first_alarm_times,pre_ignition,first_post_ignition_s,first_alarm_s,status
+2df90086ffd2,1,9,False,192.562,192.562,incident_records_available
+f6f627b14689,1,9,False,202.562,202.562,incident_records_available
+f4a5d52089b6,1,6,False,367.116,367.116,incident_records_available
+464f40b05584,1,3,False,347.116,347.116,incident_records_available
+27246b482568,1,9,False,192.562,192.562,incident_records_available

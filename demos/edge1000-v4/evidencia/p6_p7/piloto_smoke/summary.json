@@ -1,0 +1,290 @@
+{
+  "model": "rf-a288fc78989a",
+  "model_sha256": "31fc35607f7dd8b147b6cb0bdcbd86e24484c8b8046f015c71fba614757c4a7b",
+  "geometry_seeds": [
+    2401
+  ],
+  "fault_seeds": [
+    2501
+  ],
+  "geometry_cells": 14,
+  "fault_cells": 42,
+  "geometry": {
+    "coverage_1000": {
+      "fire_episodes": 1,
+      "negative_episodes": 1,
+      "detected_post": 1,
+      "premature_fire_episodes": 0,
+      "clean_detected": 1,
+      "clean_recall": 1.0,
+      "false_positive_episodes": 0,
+      "median_clean_delay_s": 211.99033117294312,
+      "mean_clean_delay_s": 211.99033117294312,
+      "readings": 95981,
+      "median_episode_cpu_us_per_reading": 33.9063675424517,
+      "clean_detected_by_s": {
+        "300": 1,
+        "900": 1,
+        "1800": 1
+      }
+    },
+    "coverage_400": {
+      "fire_episodes": 1,
+      "negative_episodes": 1,
+      "detected_post": 1,
+      "premature_fire_episodes": 0,
+      "clean_detected": 1,
+      "clean_recall": 1.0,
+      "false_positive_episodes": 0,
+      "median_clean_delay_s": 211.99033117294312,
+      "mean_clean_delay_s": 211.99033117294312,
+      "readings": 38381,
+      "median_episode_cpu_us_per_reading": 33.65417947832219,
+      "clean_detected_by_s": {
+        "300": 1,
+        "900": 1,
+        "1800": 1
+      }
+    },
+    "coverage_49": {
+      "fire_episodes": 1,
+      "negative_episodes": 1,
+      "detected_post": 1,
+      "premature_fire_episodes": 0,
+      "clean_detected": 1,
+      "clean_recall": 1.0,
+      "false_positive_episodes": 0,
+      "median_clean_delay_s": 211.99033117294312,
+      "mean_clean_delay_s": 211.99033117294312,
+      "readings": 4685,
+      "median_episode_cpu_us_per_reading": 33.80045185919417,
+      "clean_detected_by_s": {
+        "300": 1,
+        "900": 1,
+        "1800": 1
+      }
+    },
+    "coverage_9": {
+      "fire_episodes": 1,
+      "negative_episodes": 1,
+      "detected_post": 1,
+      "premature_fire_episodes": 0,
+      "clean_detected": 1,
+      "clean_recall": 1.0,
+      "false_positive_episodes": 0,
+      "median_clean_delay_s": 211.99033117294312,
+      "mean_clean_delay_s": 211.99033117294312,
+      "readings": 845,
+      "median_episode_cpu_us_per_reading": 37.20305071294054,
+      "clean_detected_by_s": {
+        "300": 1,
+        "900": 1,
+        "1800": 1
+      }
+    },
+    "footprint_400": {
+      "fire_episodes": 1,
+      "negative_episodes": 1,
+      "detected_post": 0,
+      "premature_fire_episodes": 0,
+      "clean_detected": 0,
+      "clean_recall": 0.0,
+      "false_positive_episodes": 0,
+      "median_clean_delay_s": null,
+      "mean_clean_delay_s": null,
+      "readings": 38381,
+      "median_episode_cpu_us_per_reading": 33.634655560192485,
+      "clean_detected_by_s": {
+        "300": 0,
+        "900": 0,
+        "1800": 0
+      }
+    },
+    "footprint_49": {
+      "fire_episodes": 1,
+      "negative_episodes": 1,
+      "detected_post": 0,
+      "premature_fire_episodes": 0,
+      "clean_detected": 0,
+      "clean_recall": 0.0,
+      "false_positive_episodes": 0,
+      "median_clean_delay_s": null,
+      "mean_clean_delay_s": null,
+      "readings": 4685,
+      "median_episode_cpu_us_per_reading": 33.53534067312094,
+      "clean_detected_by_s": {
+        "300": 0,
+        "900": 0,
+        "1800": 0
+      }
+    },
+    "footprint_9": {
+      "fire_episodes": 1,
+      "negative_episodes": 1,
+      "detected_post": 0,
+      "premature_fire_episodes": 0,
+      "clean_detected": 0,
+      "clean_recall": 0.0,
+      "false_positive_episodes": 0,
+      "median_clean_delay_s": null,
+      "mean_clean_delay_s": null,
+      "readings": 845,
+      "median_episode_cpu_us_per_reading": 34.947439271141604,
+      "clean_detected_by_s": {
+        "300": 0,
+        "900": 0,
+        "1800": 0
+      }
+    }
+  },
+  "faults": {
+    "baseline": {
+      "fire_episodes": 2,
+      "negative_episodes": 4,
+      "detected_post": 2,
+      "premature_fire_episodes": 0,
+      "clean_detected": 2,
+      "clean_recall": 1.0,
+      "false_positive_episodes": 0,
+      "median_clean_delay_s": 601.2239716053009,
+      "mean_clean_delay_s": 601.2239716053009,
+      "readings": 17614,
+      "median_episode_cpu_us_per_reading": 36.30300560606061,
+      "clean_detected_by_s": {
+        "300": 1,
+        "900": 1,
+        "1800": 2
+      },
+      "changed_readings": 0,
+      "targets_suspect": 0,
+      "other_nodes_suspect": 0
+    },
+    "freeze": {
+      "fire_episodes": 2,
+      "negative_episodes": 4,
+      "detected_post": 2,
+      "premature_fire_episodes": 0,
+      "clean_detected": 2,
+      "clean_recall": 1.0,
+      "false_positive_episodes": 0,
+      "median_clean_delay_s": 651.4895652532578,
+      "mean_clean_delay_s": 651.4895652532578,
+      "readings": 17614,
+      "median_episode_cpu_us_per_reading": 35.79397424242424,
+      "clean_detected_by_s": {
+        "300": 1,
+        "900": 1,
+        "1800": 2
+      },
+      "changed_readings": 354,
+      "targets_suspect": 12,
+      "other_nodes_suspect": 0
+    },
+    "noise": {
+      "fire_episodes": 2,
+      "negative_episodes": 4,
+      "detected_post": 2,
+      "premature_fire_episodes": 0,
+      "clean_detected": 2,
+      "clean_recall": 1.0,
+      "false_positive_episodes": 0,
+      "median_clean_delay_s": 330.55673801898956,
+      "mean_clean_delay_s": 330.55673801898956,
+      "readings": 17614,
+      "median_episode_cpu_us_per_reading": 36.17005681818182,
+      "clean_detected_by_s": {
+        "300": 1,
+        "900": 2,
+        "1800": 2
+      },
+      "changed_readings": 684,
+      "targets_suspect": 12,
+      "other_nodes_suspect": 0
+    },
+    "bias": {
+      "fire_episodes": 2,
+      "negative_episodes": 4,
+      "detected_post": 2,
+      "premature_fire_episodes": 0,
+      "clean_detected": 2,
+      "clean_recall": 1.0,
+      "false_positive_episodes": 4,
+      "median_clean_delay_s": 46.54471778869629,
+      "mean_clean_delay_s": 46.54471778869629,
+      "readings": 17614,
+      "median_episode_cpu_us_per_reading": 36.39698046161797,
+      "clean_detected_by_s": {
+        "300": 2,
+        "900": 2,
+        "1800": 2
+      },
+      "changed_readings": 684,
+      "targets_suspect": 0,
+      "other_nodes_suspect": 0
+    },
+    "drift": {
+      "fire_episodes": 2,
+      "negative_episodes": 4,
+      "detected_post": 2,
+      "premature_fire_episodes": 0,
+      "clean_detected": 2,
+      "clean_recall": 1.0,
+      "false_positive_episodes": 3,
+      "median_clean_delay_s": 241.2239716053009,
+      "mean_clean_delay_s": 241.2239716053009,
+      "readings": 17614,
+      "median_episode_cpu_us_per_reading": 35.926847424242425,
+      "clean_detected_by_s": {
+        "300": 1,
+        "900": 2,
+        "1800": 2
+      },
+      "changed_readings": 680,
+      "targets_suspect": 0,
+      "other_nodes_suspect": 0
+    },
+    "spikes": {
+      "fire_episodes": 2,
+      "negative_episodes": 4,
+      "detected_post": 2,
+      "premature_fire_episodes": 0,
+      "clean_detected": 2,
+      "clean_recall": 1.0,
+      "false_positive_episodes": 1,
+      "median_clean_delay_s": 140.23599183559418,
+      "mean_clean_delay_s": 140.23599183559418,
+      "readings": 17614,
+      "median_episode_cpu_us_per_reading": 35.85202666666667,
+      "clean_detected_by_s": {
+        "300": 2,
+        "900": 2,
+        "1800": 2
+      },
+      "changed_readings": 44,
+      "targets_suspect": 0,
+      "other_nodes_suspect": 0
+    },
+    "saturation": {
+      "fire_episodes": 2,
+      "negative_episodes": 4,
+      "detected_post": 2,
+      "premature_fire_episodes": 0,
+      "clean_detected": 2,
+      "clean_recall": 1.0,
+      "false_positive_episodes": 0,
+      "median_clean_delay_s": 601.2239716053009,
+      "mean_clean_delay_s": 601.2239716053009,
+      "readings": 17614,
+      "median_episode_cpu_us_per_reading": 35.83496409090909,
+      "clean_detected_by_s": {
+        "300": 1,
+        "900": 1,
+        "1800": 2
+      },
+      "changed_readings": 71,
+      "targets_suspect": 0,
+      "other_nodes_suspect": 0
+    }
+  },
+  "elapsed_s": 12.002847480005585
+}

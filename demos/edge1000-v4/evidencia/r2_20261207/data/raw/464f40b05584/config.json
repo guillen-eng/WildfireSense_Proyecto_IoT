@@ -1,0 +1,18 @@
+﻿{
+    "commit":  "c39702db339b42e34dab67837676bb5d76b9a0b9",
+    "profile":  0,
+    "scene":  "fast_fire",
+    "cycles":  48,
+    "speed":  8,
+    "period":  10,
+    "seed":  42,
+    "nodes":  1000,
+    "clients":  1000,
+    "evidence":  1,
+    "zones":  1,
+    "cloud_expected":  "online",
+    "loss_mode":  "origin",
+    "loss_probability":  1,
+    "loss_outside":  0.05,
+    "loss_seed":  1001
+}

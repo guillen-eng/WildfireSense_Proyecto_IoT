@@ -1,0 +1,14 @@
+﻿{
+    "commit":  "095934121174afc626beba5c53422b3973d652e7",
+    "profile":  0,
+    "scene":  "fast_fire",
+    "cycles":  120,
+    "speed":  20,
+    "period":  10,
+    "seed":  42,
+    "nodes":  1000,
+    "clients":  1000,
+    "evidence":  0,
+    "zones":  1,
+    "cloud_expected":  "online"
+}

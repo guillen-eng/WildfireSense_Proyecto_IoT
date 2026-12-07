@@ -1,0 +1,31 @@
+{
+  "input_messages": 40740,
+  "dropped": 0,
+  "duplicated": 0,
+  "delivered_messages": 40740,
+  "accepted_readings": 40740,
+  "rejected_order_or_duplicate": 0,
+  "sequence_gaps": 0,
+  "node_states": 49,
+  "decisions": {
+    "environmental_risk": 41,
+    "suspected_fire": 41,
+    "node_health": 30
+  },
+  "first_suspected_fire_timestamp": 1784124216.465,
+  "first_sos_timestamp": null,
+  "first_suspected_fire_available_timestamp": 1784124216.465,
+  "first_sos_available_timestamp": null,
+  "reorder": null,
+  "settings": {
+    "loss": 0.0,
+    "duplicates": 0.0,
+    "jitter_s": 0.0,
+    "reorder_window_s": 0,
+    "seed": 42
+  },
+  "suspected_fire_delay_s": 216.46,
+  "first_alarm_available_delay_s": 216.46,
+  "source_file": "data/scenarios/fuego_rapido.jsonl",
+  "scope": "Impairment offline de aplicacion; no prueba RF ni MQTT real"
+}

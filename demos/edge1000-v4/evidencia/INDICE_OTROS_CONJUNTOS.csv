@@ -1,0 +1,9 @@
+campana,nivel,ruta,contenido
+P4/P5,primario,p4_p5/episodes.csv,"1260 evaluaciones (pareado RF/reglas, muestreo)"
+P6/P7,primario,p6_p7/geometry.csv + faults.csv,84 geometria + 504 corrupcion
+P8 offline,primario,p8_offline/*.json,9 ensayos (3 escenarios x 3 semillas)
+P9 recursos,primario,p9/resources.tsv + status.jsonl,serie 1 h
+Red P3f,primario,red_logs/ + p3e_p3f/,NetEm rate/delay
+30-nov,secundario salvo x5,historico_20261130/,x5 crudo; x10/x20/x30 transcritos
+EDGE_FINAL antiguo,secundario,historico_edge_final_antiguo/,17 JSON distintos de los del repo
+Investigacion datos,primario,research/,notebooks + results sin Dataset.zip

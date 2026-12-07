@@ -1,0 +1,31 @@
+{
+  "scope": "MQTT E2E of synthetic B2 event and independent SOS; Cloud not required",
+  "seed": 301,
+  "scenario": "fast_fire",
+  "node": "node_0804",
+  "run_id": "b2-mqtt-e2e-9d1bae52ac4b",
+  "ignition_timestamp": "2026-07-15T14:00:00.000+00:00",
+  "sensor_readings_published": 143,
+  "events": [
+    {
+      "event_id": "f6f6117fcc1a60fa90486a3e3c01e535",
+      "decision": "environmental_risk",
+      "priority": "advisory",
+      "confirmation": null
+    },
+    {
+      "event_id": "5e295ffb3c92b24fdff79188dfe6e45d",
+      "decision": "unconfirmed_fire_risk",
+      "priority": "high",
+      "confirmation": "unconfirmed"
+    },
+    {
+      "event_id": "dfe29ed1c0aaca8a0d547e9455942d78",
+      "decision": "sos_alert",
+      "priority": "critical",
+      "confirmation": null
+    }
+  ],
+  "model": "rf-a288fc78989a",
+  "warning": "Reproduces a designed synthetic event; no field accuracy claim"
+}

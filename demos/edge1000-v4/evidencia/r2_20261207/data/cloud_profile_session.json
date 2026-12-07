@@ -1,0 +1,105 @@
+{
+  "schema": "cloud-profile-v1",
+  "session": "0b3aac521b004b848caf1837ab013498",
+  "cpu_s": 83.266136,
+  "counters": {},
+  "elapsed_s": 6250.035,
+  "sample_limit": 2048,
+  "max_runs": 4,
+  "overflow_calls": 0,
+  "report_errors": 0,
+  "quantile_scope": "last samples per stage/run; totals all recorded calls",
+  "runs": {},
+  "service": {
+    "cloud_ack_publish": {
+      "count": 1657,
+      "sample_count": 1657,
+      "total_ms": 206.065059,
+      "mean_ms": 0.12436,
+      "max_ms": 0.264389,
+      "p50_ms": 0.122701,
+      "p95_ms": 0.217638,
+      "p99_ms": 0.238313
+    },
+    "cloud_alert": {
+      "count": 350,
+      "sample_count": 350,
+      "total_ms": 3917.417936,
+      "mean_ms": 11.192623,
+      "max_ms": 26.468933,
+      "p50_ms": 8.484612,
+      "p95_ms": 21.971188,
+      "p99_ms": 23.562897
+    },
+    "cloud_callback_alert": {
+      "count": 350,
+      "sample_count": 350,
+      "total_ms": 4142.055541,
+      "mean_ms": 11.834444,
+      "max_ms": 26.728371,
+      "p50_ms": 9.247189,
+      "p95_ms": 22.831666,
+      "p99_ms": 24.471554
+    },
+    "cloud_callback_control": {
+      "count": 5688,
+      "sample_count": 2048,
+      "total_ms": 1047.434287,
+      "mean_ms": 0.184148,
+      "max_ms": 0.438775,
+      "p50_ms": 0.18976,
+      "p95_ms": 0.280868,
+      "p99_ms": 0.329317
+    },
+    "cloud_callback_evidence": {
+      "count": 639,
+      "sample_count": 639,
+      "total_ms": 5325.77674,
+      "mean_ms": 8.334549,
+      "max_ms": 24.95528,
+      "p50_ms": 7.75828,
+      "p95_ms": 15.405688,
+      "p99_ms": 24.008632
+    },
+    "cloud_callback_summary": {
+      "count": 668,
+      "sample_count": 668,
+      "total_ms": 11661.997103,
+      "mean_ms": 17.458079,
+      "max_ms": 35.13718,
+      "p50_ms": 20.260401,
+      "p95_ms": 28.239208,
+      "p99_ms": 31.311748
+    },
+    "cloud_evidence": {
+      "count": 639,
+      "sample_count": 639,
+      "total_ms": 5064.602068,
+      "mean_ms": 7.925825,
+      "max_ms": 24.423754,
+      "p50_ms": 7.296732,
+      "p95_ms": 14.988413,
+      "p99_ms": 23.556005
+    },
+    "cloud_summary": {
+      "count": 668,
+      "sample_count": 668,
+      "total_ms": 11466.247812,
+      "mean_ms": 17.165042,
+      "max_ms": 34.786944,
+      "p50_ms": 19.948854,
+      "p95_ms": 27.855423,
+      "p99_ms": 30.91545
+    },
+    "report_write": {
+      "count": 570,
+      "sample_count": 570,
+      "total_ms": 2221.032929,
+      "mean_ms": 3.896549,
+      "max_ms": 9.211663,
+      "p50_ms": 3.797913,
+      "p95_ms": 5.779926,
+      "p99_ms": 8.755843
+    }
+  }
+}

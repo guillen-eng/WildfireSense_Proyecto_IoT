@@ -1,0 +1,14 @@
+parameter,v4_value,exploratory_candidate,source,method,unit,limitation,status
+pm25_background,8.0,8.0,Madrid,"mediana horaria, exploratoria",µg/m³,urbano; pendiente rural y split,exploratory_not_approved
+pm10_background,16.0,16.0,Madrid,"mediana horaria, exploratoria",µg/m³,urbano; pendiente rural y split,exploratory_not_approved
+fine_fraction,0.5,0.5,Madrid,mediana de cocientes de parejas,1,incluye discrepancias instrumentales; ver sensibilidad,exploratory_not_approved
+temperature_center,18.0,,RESISTO,regresión armónica propuesta,°C,original no incluido,pending
+temperature_amplitude,8.0,,RESISTO,regresión armónica propuesta,°C,original no incluido,pending
+humidity_center,70.0,,RESISTO,regresión armónica propuesta,%,original no incluido,pending
+humidity_amplitude,25.0,,RESISTO,regresión armónica propuesta,puntos porcentuales,original no incluido,pending
+pm_noise_sd_low,4.0,,calibración instrumental,mediciones repetidas propuestas,µg/m³,no confundir variación ambiental con ruido,pending
+smoke_tau_slow,98.5,,experimentos combustión,ajuste de perfiles propuesto,min,no calibrado,pending
+smoke_tau_fast,8.4,,experimentos combustión,ajuste de perfiles propuesto,min,no calibrado,pending
+pm25_peak_slow,150.0,,experimentos combustión,ajuste de perfiles propuesto,µg/m³,no calibrado,pending
+pm25_peak_fast,500.0,,experimentos combustión,ajuste de perfiles propuesto,µg/m³,no calibrado,pending
+spatial_pitch,126.0,,diseño experimental,análisis sensibilidad,m,"parámetro geométrico, no observación",pending

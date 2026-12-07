@@ -1,0 +1,5 @@
+run_id,speed,offered_msg_s,pdr,edge_cpu_pct_core,rss_mib,evictions,fuente
+cd8773d50b1b,5,493.0,1.0,14.7,39.7,,soak_x5.json (crudo)
+5c56ac69fadc,10,976,1.0,22.5,44.6,,transcrito de la sesion de chat; JSON crudo solo en disco de Joan
+a6e70ea1a8fc,20,1936,1.0,32.2,49.5,,transcrito de la sesion de chat; JSON crudo solo en disco de Joan
+dd94322b2ca2,30,2887,1.0,37.0,50.1,904,transcrito de la sesion de chat; JSON crudo solo en disco de Joan

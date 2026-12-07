@@ -1,0 +1,13 @@
+{
+  "model": "rf-a288fc78989a",
+  "model_sha256": "31fc35607f7dd8b147b6cb0bdcbd86e24484c8b8046f015c71fba614757c4a7b",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "cycles": 180,
+  "period_s": 10,
+  "start_relative_to_ignition_s": -50,
+  "scene_count": 9
+}

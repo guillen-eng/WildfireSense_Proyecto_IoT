@@ -1,0 +1,11 @@
+﻿usage_usec 19987691
+user_usec 18159700
+system_usec 1827990
+nice_usec 0
+nr_periods 844
+nr_throttled 77
+throttled_usec 2845674
+nr_bursts 0
+burst_usec 0
+CPU_MAX
+50000 100000

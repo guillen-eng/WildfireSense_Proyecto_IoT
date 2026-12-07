@@ -1,0 +1,320 @@
+{
+  "incidents": [
+    {
+      "incident_id": "de6c28461fdcdd9e35d5",
+      "timeline": [
+        {
+          "node": "node_0497",
+          "first_alarm": "2026-07-15T14:03:22.562000+00:00",
+          "offset_s": 0.0
+        },
+        {
+          "node": "node_0496",
+          "first_alarm": "2026-07-15T14:03:26.486000+00:00",
+          "offset_s": 3.9
+        },
+        {
+          "node": "node_0529",
+          "first_alarm": "2026-07-15T14:04:39.053000+00:00",
+          "offset_s": 76.5
+        },
+        {
+          "node": "node_0465",
+          "first_alarm": "2026-07-15T14:05:22.355000+00:00",
+          "offset_s": 119.8
+        },
+        {
+          "node": "node_0498",
+          "first_alarm": "2026-07-15T14:05:50.388000+00:00",
+          "offset_s": 147.8
+        },
+        {
+          "node": "node_0464",
+          "first_alarm": "2026-07-15T14:05:57.900000+00:00",
+          "offset_s": 155.3
+        },
+        {
+          "node": "node_0466",
+          "first_alarm": "2026-07-15T14:06:07.116000+00:00",
+          "offset_s": 164.6
+        },
+        {
+          "node": "node_0528",
+          "first_alarm": "2026-07-15T14:06:20.055000+00:00",
+          "offset_s": 177.5
+        },
+        {
+          "node": "node_0530",
+          "first_alarm": "2026-07-15T14:07:07.551000+00:00",
+          "offset_s": 225.0
+        }
+      ],
+      "duration_s": 225.0,
+      "run_id": "f6f627b14689",
+      "first_seen": "2026-07-15T14:03:22.562000+00:00",
+      "last_seen": "2026-07-15T14:07:07.551000+00:00",
+      "first_node": "node_0497",
+      "alert_count": 9,
+      "node_count": 9,
+      "nodes": [
+        "node_0464",
+        "node_0465",
+        "node_0466",
+        "node_0496",
+        "node_0497",
+        "node_0498",
+        "node_0528",
+        "node_0529",
+        "node_0530"
+      ],
+      "nodes_truncated": false,
+      "max_fire_score": 0.981,
+      "test_only": true,
+      "peak_pm25": 210.3,
+      "label": null
+    },
+    {
+      "incident_id": "2fba05caac1a37d64f99",
+      "timeline": [
+        {
+          "node": "node_0466",
+          "first_alarm": "2026-07-15T14:06:07.116000+00:00",
+          "offset_s": 0.0
+        },
+        {
+          "node": "node_0465",
+          "first_alarm": "2026-07-15T14:06:32.355000+00:00",
+          "offset_s": 25.2
+        },
+        {
+          "node": "node_0498",
+          "first_alarm": "2026-07-15T14:06:40.388000+00:00",
+          "offset_s": 33.3
+        },
+        {
+          "node": "node_0497",
+          "first_alarm": "2026-07-15T14:06:42.562000+00:00",
+          "offset_s": 35.4
+        },
+        {
+          "node": "node_0529",
+          "first_alarm": "2026-07-15T14:06:49.053000+00:00",
+          "offset_s": 41.9
+        },
+        {
+          "node": "node_0464",
+          "first_alarm": "2026-07-15T14:06:57.900000+00:00",
+          "offset_s": 50.8
+        }
+      ],
+      "duration_s": 50.8,
+      "run_id": "f4a5d52089b6",
+      "first_seen": "2026-07-15T14:06:07.116000+00:00",
+      "last_seen": "2026-07-15T14:06:57.900000+00:00",
+      "first_node": "node_0466",
+      "alert_count": 6,
+      "node_count": 6,
+      "nodes": [
+        "node_0464",
+        "node_0465",
+        "node_0466",
+        "node_0497",
+        "node_0498",
+        "node_0529"
+      ],
+      "nodes_truncated": false,
+      "max_fire_score": 0.994,
+      "test_only": true,
+      "peak_pm25": 210.3,
+      "label": null
+    },
+    {
+      "incident_id": "03d37f56c2f54f3c8201",
+      "timeline": [
+        {
+          "node": "node_0497",
+          "first_alarm": "2026-07-15T14:03:12.562000+00:00",
+          "offset_s": 0.0
+        },
+        {
+          "node": "node_0496",
+          "first_alarm": "2026-07-15T14:03:26.486000+00:00",
+          "offset_s": 13.9
+        },
+        {
+          "node": "node_0529",
+          "first_alarm": "2026-07-15T14:04:29.053000+00:00",
+          "offset_s": 76.5
+        },
+        {
+          "node": "node_0465",
+          "first_alarm": "2026-07-15T14:04:42.355000+00:00",
+          "offset_s": 89.8
+        },
+        {
+          "node": "node_0498",
+          "first_alarm": "2026-07-15T14:05:40.388000+00:00",
+          "offset_s": 147.8
+        },
+        {
+          "node": "node_0466",
+          "first_alarm": "2026-07-15T14:05:47.116000+00:00",
+          "offset_s": 154.6
+        },
+        {
+          "node": "node_0464",
+          "first_alarm": "2026-07-15T14:05:57.900000+00:00",
+          "offset_s": 165.3
+        },
+        {
+          "node": "node_0530",
+          "first_alarm": "2026-07-15T14:06:17.551000+00:00",
+          "offset_s": 185.0
+        },
+        {
+          "node": "node_0528",
+          "first_alarm": "2026-07-15T14:06:20.055000+00:00",
+          "offset_s": 187.5
+        }
+      ],
+      "duration_s": 187.5,
+      "run_id": "27246b482568",
+      "first_seen": "2026-07-15T14:03:12.562000+00:00",
+      "last_seen": "2026-07-15T14:06:20.055000+00:00",
+      "first_node": "node_0497",
+      "alert_count": 9,
+      "node_count": 9,
+      "nodes": [
+        "node_0464",
+        "node_0465",
+        "node_0466",
+        "node_0496",
+        "node_0497",
+        "node_0498",
+        "node_0528",
+        "node_0529",
+        "node_0530"
+      ],
+      "nodes_truncated": false,
+      "max_fire_score": 0.981,
+      "test_only": true,
+      "peak_pm25": 210.3,
+      "label": null
+    },
+    {
+      "incident_id": "dc1cd857355106491c54",
+      "timeline": [
+        {
+          "node": "node_0497",
+          "first_alarm": "2026-07-15T14:03:12.562000+00:00",
+          "offset_s": 0.0
+        },
+        {
+          "node": "node_0496",
+          "first_alarm": "2026-07-15T14:03:16.486000+00:00",
+          "offset_s": 3.9
+        },
+        {
+          "node": "node_0529",
+          "first_alarm": "2026-07-15T14:04:29.053000+00:00",
+          "offset_s": 76.5
+        },
+        {
+          "node": "node_0465",
+          "first_alarm": "2026-07-15T14:04:42.355000+00:00",
+          "offset_s": 89.8
+        },
+        {
+          "node": "node_0498",
+          "first_alarm": "2026-07-15T14:05:40.388000+00:00",
+          "offset_s": 147.8
+        },
+        {
+          "node": "node_0466",
+          "first_alarm": "2026-07-15T14:05:47.116000+00:00",
+          "offset_s": 154.6
+        },
+        {
+          "node": "node_0464",
+          "first_alarm": "2026-07-15T14:05:57.900000+00:00",
+          "offset_s": 165.3
+        },
+        {
+          "node": "node_0528",
+          "first_alarm": "2026-07-15T14:06:10.055000+00:00",
+          "offset_s": 177.5
+        },
+        {
+          "node": "node_0530",
+          "first_alarm": "2026-07-15T14:06:17.551000+00:00",
+          "offset_s": 185.0
+        }
+      ],
+      "duration_s": 185.0,
+      "run_id": "2df90086ffd2",
+      "first_seen": "2026-07-15T14:03:12.562000+00:00",
+      "last_seen": "2026-07-15T14:06:17.551000+00:00",
+      "first_node": "node_0497",
+      "alert_count": 9,
+      "node_count": 9,
+      "nodes": [
+        "node_0464",
+        "node_0465",
+        "node_0466",
+        "node_0496",
+        "node_0497",
+        "node_0498",
+        "node_0528",
+        "node_0529",
+        "node_0530"
+      ],
+      "nodes_truncated": false,
+      "max_fire_score": 0.9769,
+      "test_only": true,
+      "peak_pm25": 264.1,
+      "label": null
+    },
+    {
+      "incident_id": "75b49ab02a38c0e0e7dc",
+      "timeline": [
+        {
+          "node": "node_0466",
+          "first_alarm": "2026-07-15T14:05:47.116000+00:00",
+          "offset_s": 0.0
+        },
+        {
+          "node": "node_0498",
+          "first_alarm": "2026-07-15T14:05:50.388000+00:00",
+          "offset_s": 3.3
+        },
+        {
+          "node": "node_0530",
+          "first_alarm": "2026-07-15T14:06:17.551000+00:00",
+          "offset_s": 30.4
+        }
+      ],
+      "duration_s": 30.4,
+      "run_id": "464f40b05584",
+      "first_seen": "2026-07-15T14:05:47.116000+00:00",
+      "last_seen": "2026-07-15T14:06:17.551000+00:00",
+      "first_node": "node_0466",
+      "alert_count": 3,
+      "node_count": 3,
+      "nodes": [
+        "node_0466",
+        "node_0498",
+        "node_0530"
+      ],
+      "nodes_truncated": false,
+      "max_fire_score": 0.9187,
+      "test_only": true,
+      "peak_pm25": 41.8,
+      "label": null
+    }
+  ],
+  "grouping_note": "Agrupacion experimental por run_id, ocho celdas vecinas y 30 minutos; no equivale a incendios reales",
+  "original_total_incidents": 15,
+  "original_suspected_fire_events": 294,
+  "source_sha256": "64fd170676cde0669cb9cc6c1215bd165b437cbec45caf904f2c8d540d60e6f9",
+  "selection": "Five P3 run IDs only; original counts retained for provenance."
+}
