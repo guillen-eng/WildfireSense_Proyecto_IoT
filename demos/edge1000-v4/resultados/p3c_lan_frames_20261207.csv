@@ -1,0 +1,5 @@
+scene,run_id,window_s,direction,packets,frame_bytes,ip_bytes,tcp_payload_bytes,frame_kbit_s
+normal,4aaf6f08869f,80.068,PC1_to_PC2,209,370270,367344,356476,36.996
+normal,4aaf6f08869f,80.068,PC2_to_PC1,205,18518,15648,4964,1.850
+fire,d9646461da3b,80.397,PC1_to_PC2,351,546953,542039,523787,54.425
+fire,d9646461da3b,80.397,PC2_to_PC1,316,31420,26996,10564,3.126

@@ -1,0 +1,13 @@
+scene,direction,topic,publish_count,unique_event_ids,mqtt_publish_bytes,json_payload_bytes
+normal,PC1_to_PC2,wildfiresense/cloud/analysis,26,26,304647,303724
+normal,PC1_to_PC2,wildfiresense/edge/status,40,,45985,44785
+normal,PC1_to_PC2,wildfiresense/edge/ping,40,,2840,1760
+normal,PC2_to_PC1,wildfiresense/cloud/ack,26,26,1976,1222
+normal,PC2_to_PC1,wildfiresense/cloud/pong,40,,2880,1760
+fire,PC1_to_PC2,wildfiresense/cloud/analysis,30,26,390686,389619
+fire,PC1_to_PC2,wildfiresense/edge/alerts,21,19,11463,10791
+fire,PC1_to_PC2,wildfiresense/edge/evidence,45,45,69892,68362
+fire,PC1_to_PC2,wildfiresense/edge/status,40,,48518,47318
+fire,PC1_to_PC2,wildfiresense/edge/ping,40,,2840,1760
+fire,PC2_to_PC1,wildfiresense/cloud/ack,96,90,7296,4512
+fire,PC2_to_PC1,wildfiresense/cloud/pong,40,,2880,1760
