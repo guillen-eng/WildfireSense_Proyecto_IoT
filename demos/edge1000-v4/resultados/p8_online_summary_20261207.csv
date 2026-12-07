@@ -1,0 +1,3 @@
+scene,run_id,planned,generated,published,accepted,pdr,missing_by_destruction,send_s,offered_msg_s,edge_cpu_cores,edge_rss_kib,processing_p95_ms,delivery_p95_ms,health_events,suspected_events,unique_alarm_nodes,cloud_incidents,evidence_batches,evidence_rows,zone_windows,cloud_global_windows,in_publish_bytes,up_publish_bytes,final_backlog
+dual_fire,bce9d643934d,180000,177751,177751,177751,1,2249,225,790.01,0.25473991249392319,58764,0.286,9.807,40,75,72,2,1295,8660,46,46,68716079,2699545,0
+large_fire,27d4e0c1dd1b,180000,178870,178870,178870,1,1130,225,794.98,0.25675365390559457,58616,0.288,9.306,21,51,47,1,818,5794,46,45,69148092,2156856,0
