@@ -121,7 +121,7 @@ def training_rows(conn, incidents):
             first = rd._ts_ms(step["first_alarm"])
             lo = first if label == "correct" else first - MARGIN_MS
             for r in conn.execute(
-                "SELECT * FROM readings WHERE run_id=? AND node_id=? ORDER BY ts_ms, seq",
+                "SELECT * FROM training_evidence WHERE run_id=? AND node_id=? ORDER BY ts_ms, seq",
                 (run, step["node"]),
             ):
                 t = r["ts_ms"]

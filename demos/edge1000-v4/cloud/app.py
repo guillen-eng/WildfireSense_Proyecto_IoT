@@ -13,6 +13,7 @@ from edge.profiling import Profiler
 from .incidents import group_suspected_fire
 from . import readings as rd
 from . import labels as lb
+from .scheduler_view import read_status
 import hashlib
 from contextlib import contextmanager
 import json
@@ -449,6 +450,8 @@ def build_handler(store: AlertStore, status: BrokerStatus, retrainer=None):
                             or int(raw_limit) == 0):
                         return self.json_error(400, "limit debe ser entero de 1 a 200")
                     data = store.incidents(min(int(raw_limit), 200))
+                elif uri.path == "/api/scheduler":
+                    data = read_status()
                 elif uri.path == "/api/models":
                     if retrainer is None:
                         return self.json_error(404, "reentrenamiento no activo")

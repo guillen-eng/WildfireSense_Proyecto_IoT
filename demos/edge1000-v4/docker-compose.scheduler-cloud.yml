@@ -1,0 +1,60 @@
+# Dedicated Cloud deployment. Keep the legacy receiver and its volume separate.
+name: wf-repro-cloud
+services:
+  cloud:
+    build: {context: ., target: runtime}
+    image: wildfiresense-cloud-ai:status-repro
+    container_name: wf-iot-cloud-repro
+    command: ["python", "-m", "cloud.app"]
+    environment:
+      MQTT_HOST: "${EDGE_MQTT_HOST:?Set EDGE_MQTT_HOST to PC1 LAN IPv4}"
+      MQTT_PORT: "${EDGE_MQTT_PORT:-18883}"
+      CLOUD_DB_PATH: /app/state/cloud.sqlite
+      HTTP_PORT: "8080"
+      CLOUD_PROFILE: "${CLOUD_PROFILE:-1}"
+      CLOUD_RETRAIN: "0"
+      CLOUD_SCHEDULER_STATUS_DIR: /app/scheduler-status
+    network_mode: bridge
+    ports:
+      - "127.0.0.1:${CLOUD_HTTP_PORT:-8091}:8080"
+    cpus: 0.5
+    mem_limit: 128m
+    memswap_limit: 128m
+    volumes:
+      - cloud_state:/app/state
+      - type: bind
+        source: "${CLOUD_MODELS_DIR:?Set CLOUD_MODELS_DIR to the separate frozen model directory}"
+        target: /app/models
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: /var/lib/wildfiresense-cloud-status
+        target: /app/scheduler-status
+        read_only: true
+        bind: {create_host_path: false}
+    restart: unless-stopped
+  trainer:
+    profiles: ["training"]
+    build: {context: ., target: training}
+    image: wildfiresense-cloud-ai:trainer-archive-repro
+    command: ["python", "-m", "lab.isolated_retrain", "--db", "/input/cloud.sqlite", "--baseline", "/app/models/forest.json", "--out-root", "/exchange"]
+    cpus: 1
+    mem_limit: 3g
+    memswap_limit: 3g
+    network_mode: none
+    volumes:
+      - type: bind
+        source: "${CLOUD_TRAIN_SNAPSHOT:-./candidate/input.sqlite}"
+        target: /input/cloud.sqlite
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: "${CLOUD_MODELS_DIR:?Set CLOUD_MODELS_DIR to the separate frozen model directory}"
+        target: /app/models
+        read_only: true
+        bind: {create_host_path: false}
+      - "${CLOUD_TRAIN_OUTPUT:-./candidate/runs}:/exchange"
+volumes:
+  cloud_state:
+    external: true
+    name: "${CLOUD_STATE_VOLUME:-wf-repro-cloud-state}"

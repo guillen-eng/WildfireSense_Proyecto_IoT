@@ -84,6 +84,12 @@ def grid_position(node):
 def create_tables(conn):
     for statement in SCHEMA:
         conn.execute(statement)
+    # Same immutable identity and columns as readings, no time-based deletion.
+    # Backfill evidence still present at migration; earlier deletions cannot be recovered.
+    conn.execute(SCHEMA[0].replace("EXISTS readings (", "EXISTS training_evidence (", 1))
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_training_evidence_node "
+                 "ON training_evidence(run_id,node_id,ts_ms)")
+    conn.execute("INSERT OR IGNORE INTO training_evidence SELECT * FROM readings")
     if conn.execute("SELECT COUNT(*) FROM nodes").fetchone()[0] != GRID_NODES:
         for n in range(1, GRID_NODES + 1):
             name = f"node_{n:04d}"
@@ -198,6 +204,13 @@ def ingest_batch(conn, payload, window_s=WINDOW_S):
                VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
             row,
         ).rowcount
+    # Same transaction as operational ingestion: never acknowledge data before
+    # its archive write. The original dedup identity applies to both tables.
+    conn.executemany(
+        """INSERT OR IGNORE INTO training_evidence
+           (run_id,node_id,boot_id,seq,ts_ms,kind,pm25,pm10,temperature,humidity,batch_id)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?)""", rows,
+    )
     if rows:
         conn.execute(
             "DELETE FROM readings WHERE run_id=? AND ts_ms < "
