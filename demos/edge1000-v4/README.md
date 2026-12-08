@@ -2,6 +2,8 @@
 
 Implementación de referencia para el proyecto académico WildfireSense. La revisión técnica aceptada se identifica mediante la etiqueta [wildfiresense-v4-final](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/tree/wildfiresense-v4-final).
 
+**Instalación vigente con Cloud AI:** [CLOUD_AI_SCHEDULER.md](docs/CLOUD_AI_SCHEDULER.md). El commit `a071eb31e71f4e7d906903483aa6740571eac356` consolida el archivo de evidencias, el planificador y el dashboard. Véase [aceptación Cloud AI](docs/CLOUD_AI_ACCEPTANCE_20261208.md). La etiqueta técnica anterior permanece como referencia de los experimentos históricos.
+
 ## Componentes
 
 | Directorio | Responsabilidad |
@@ -12,6 +14,7 @@ Implementación de referencia para el proyecto académico WildfireSense. La revi
 | `models/` | Modelo de referencia exportado en JSON |
 | `data/scenarios/` | Generador y escenarios sintéticos |
 | `tests/` | Suite de regresión y pruebas de la interfaz |
+| `ops/scheduler/` | Planificador host, publicación de estado, generador systemd y pruebas |
 | `scripts/` | Automatización de ensayos y emulación de restricciones del enlace |
 | `resultados/`, `evidencia/` | Tablas, registros e índices de trazabilidad |
 | `docs/` | Documentación técnica y registros históricos |
@@ -30,14 +33,14 @@ El modelo operativo es `rf-a288fc78989a`. El receptor Cloud utiliza `CLOUD_RETRA
 ## Instalación y demostración
 
 1. Clonar la rama de entrega o la etiqueta técnica en ambos ordenadores. Situarse en este directorio.
-2. Seguir la [guía de despliegue definitivo](docs/DESPLIEGUE_FINAL.md) para arrancar los servicios en la LAN. Las instrucciones de instalación nueva no son instrucciones de migración de un entorno con datos existentes.
+2. Para la entrega con Cloud AI seguir la [guía dedicada del planificador](docs/CLOUD_AI_SCHEDULER.md). El [despliegue técnico anterior](docs/DESPLIEGUE_FINAL.md) queda como referencia histórica. Las instrucciones de instalación nueva no son instrucciones de migración de un entorno con datos existentes.
 3. Acceder al dashboard a través del túnel SSH documentado.
 4. Ejecutar una prueba nominal desde PC1 cuando ambos servicios estén disponibles.
 
 Ejemplo para una instalación nueva ya configurada, en PowerShell (PC1):
 
 ```powershell
-docker compose -p wf-final-edge -f docker-compose.two-pc-edge.yml run --rm --no-deps simulator python -m lab.mqtt_run --scene normal --nodes 1000 --clients 1 --cycles 2 --period 10 --speed 1 --seed 42
+docker compose -f docker-compose.scheduler-edge.yml run --rm --no-deps simulator python -m lab.mqtt_run --scene normal --nodes 1000 --clients 1 --cycles 2 --period 10 --speed 1 --seed 42
 ```
 
 La prueba genera 2000 lecturas de 1000 nodos virtuales con un único cliente MQTT. Permite verificar la integración, no la escalabilidad con 1000 conexiones independientes. Para ensayos de flota, véanse los protocolos e índices de evidencias. No utilizar `docker compose down -v` sobre una instalación cuyos datos deban conservarse.
@@ -53,6 +56,8 @@ El archivo `models/forest.json` contiene el modelo congelado. SHA-256:
 ## Documentación y resultados
 
 - [Índice técnico](docs/INDEX.md).
+- [Cloud AI: instalación y política](docs/CLOUD_AI_SCHEDULER.md).
+- [Cloud AI: aceptación](docs/CLOUD_AI_ACCEPTANCE_20261208.md).
 - [Aceptación física definitiva](docs/FINAL_ACCEPTANCE_20261207.md).
 - [Reproducción independiente y límites de la evaluación](docs/INDEPENDENT_REPRODUCTION_20261208.md).
 - [Índice de evidencias y procedencia](evidencia/LEEME.md).
