@@ -54,6 +54,7 @@ El archivo `models/forest.json` contiene el modelo congelado. SHA-256:
 
 - [Índice técnico](docs/INDEX.md).
 - [Aceptación física definitiva](docs/FINAL_ACCEPTANCE_20261207.md).
+- [Reproducción independiente y límites de la evaluación](docs/INDEPENDENT_REPRODUCTION_20261208.md).
 - [Índice de evidencias y procedencia](evidencia/LEEME.md).
 - [Índice experimental CSV](evidencia/INDICE_EXPERIMENTOS.csv).
 - [Resultados publicados](resultados/).

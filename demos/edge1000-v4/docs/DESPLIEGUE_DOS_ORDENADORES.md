@@ -2,7 +2,7 @@
 
 > **Registro histórico de ingeniería.** Los estados y las verificaciones previstas corresponden a la revisión documentada. La configuración vigente y su aceptación se recogen en [despliegue definitivo](DESPLIEGUE_FINAL.md) y [aceptación final](FINAL_ACCEPTANCE_20261207.md).
 
-**Estado:** propuesta de despliegue, todavía NO probada con los dos portátiles físicos. Rama `feature/two-pc-edge-cloud-topology` creada desde V4 (PR #6). No sustituye a `docker-compose.yml` de la demo de un solo ordenador.
+**Estado histórico al redactarse:** propuesta anterior a las pruebas físicas. El despliegue posterior fue aceptado en ambos ordenadores; véase [aceptación final](FINAL_ACCEPTANCE_20261207.md). Rama `feature/two-pc-edge-cloud-topology` creada desde V4 (PR #6). No sustituye a `docker-compose.yml` de la demo de un solo ordenador.
 
 ## 1. Alcance y justificación
 

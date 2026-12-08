@@ -6,6 +6,7 @@
 |---|---|
 | [Despliegue final](DESPLIEGUE_FINAL.md) | Topología, servicios, límites, persistencia y entrenamiento aislado |
 | [Reproducción](REPRODUCIR.md) | Pruebas y evaluación reproducible |
+| [Independent reproduction](INDEPENDENT_REPRODUCTION_20261208.md) | Resultados de la auditoría independiente y límites |
 | [Aceptación final](FINAL_ACCEPTANCE_20261207.md) | Cierre físico en ambos ordenadores |
 | [Contrato Edge–Cloud](CLOUD_CONTRATO_EDGE.md) | Contrato de comunicación |
 | [Evidencias experimentales](../evidencia/LEEME.md) | Índices, procedencia, datos y manifiesto |

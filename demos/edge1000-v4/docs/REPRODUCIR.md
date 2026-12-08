@@ -12,7 +12,21 @@ python -m unittest discover -s tests -v
 node tests/dashboard_views.test.js
 ```
 
-La suite Python requiere el cliente MQTT incluido en el repositorio. La prueba de interfaz requiere Node.js. La ejecución de referencia de 132 pruebas se registró en el cierre de la revisión `1e08f9e`; el log original de esa ejecución no forma parte del recibo publicado. El resultado de una nueva ejecución debe registrarse de forma independiente.
+La suite Python requiere el cliente MQTT incluido en el repositorio. La prueba de interfaz requiere Node.js. La ejecución de referencia de 132 pruebas se registró en el cierre de `1e08f9e`. Una auditoría independiente posterior de `79ae554` informó de 132 pruebas superadas y de la prueba JavaScript correcta (Python 3.13.18, Node 22.23.4). El log original de aceptación no se ha recuperado; véase [reproducción independiente](INDEPENDENT_REPRODUCTION_20261208.md).
+
+## Entrenamiento original reproducible
+
+En un entorno virtual independiente, instalar las dependencias científicas (requiere acceso a PyPI). No escribir sobre `models/forest.json`.
+
+```bash
+python -m pip install -r lab/requirements-train.txt
+OUT=$(mktemp -d)
+python -m lab.train --output "$OUT/forest.json"
+sha256sum "$OUT/forest.json" models/forest.json
+python -m lab.evaluate --out "$OUT/evaluation"
+```
+
+La auditoría independiente informó de igualdad exacta del SHA-256 del RF y de accuracy 0,7945750 y macro-F1 0,7707051. La suite de regresión por sí sola no comprueba el entrenamiento. La reproducción experimental no demuestra validez de campo. Las versiones de las dependencias se especifican en el archivo de requisitos; la imagen de base Docker utiliza una etiqueta, por lo que su digest debe registrarse en nuevas ejecuciones.
 
 ## Evaluaciones offline
 
@@ -41,6 +55,34 @@ El procedimiento comprueba el manifiesto y reconstruye las tablas seleccionadas.
 ## Integración y entrenamiento
 
 Para el despliegue de dos ordenadores, la prueba MQTT, el snapshot de SQLite y el entrenamiento aislado se utiliza exclusivamente la [guía de despliegue definitivo](DESPLIEGUE_FINAL.md). Los modelos candidatos no se activan automáticamente.
+
+## Independent one-host integration check (fresh Linux host only)
+
+This is a proposed reproduction of the two-service topology on a single physical host, not a replacement for the two-PC validation. It has not yet been executed by the independent auditor. Use a disposable machine/VM with a Docker daemon, Compose, available ports 1883 and 8090, and a trusted private network. Do not execute this section on either existing laboratory PC. The Cloud service uses a fixed container name, so verify that no existing WildfireSense receiver or state volume belongs to this host before proceeding. Never delete or reuse existing data.
+
+```bash
+# From demos/edge1000-v4 in a fresh clone
+docker ps -a --filter name=wf-iot-cloud
+docker volume ls
+# Stop here if wf-iot-cloud exists or the selected ports are occupied.
+export EDGE_MQTT_BIND_IP="<fresh host LAN IPv4>"
+export EDGE_MQTT_HOST="$EDGE_MQTT_BIND_IP"
+export CLOUD_MODELS_DIR="$(mktemp -d)"
+cp models/forest.json "$CLOUD_MODELS_DIR/forest.json"
+export CLOUD_STATE_VOLUME="wf-repro-$(date +%s)-$"
+docker volume create "$CLOUD_STATE_VOLUME"
+docker compose -p wf-repro-edge -f docker-compose.two-pc-edge.yml config --quiet
+docker compose -p wf-repro-cloud -f docker-compose.two-pc-cloud.yml config --quiet
+docker compose -p wf-repro-edge -f docker-compose.two-pc-edge.yml up -d --build mosquitto edge
+docker compose -p wf-repro-cloud -f docker-compose.two-pc-cloud.yml up -d --build cloud
+curl -fsS http://127.0.0.1:8090/api/health
+docker compose -p wf-repro-edge -f docker-compose.two-pc-edge.yml run --rm --no-deps simulator \
+  python -m lab.mqtt_run --scene normal --nodes 1000 --clients 1 --cycles 2 --period 10 --speed 1 --seed 42
+docker compose -p wf-repro-edge -f docker-compose.two-pc-edge.yml ps
+docker compose -p wf-repro-cloud -f docker-compose.two-pc-cloud.yml ps
+```
+
+Record the commit, OS, Python and Docker versions, container quotas, simulator receipt, Edge status, dashboard run ID and final backlog. Acceptance: 2,000 published/accepted readings, no new fire suspicion in the normal scenario, Cloud available at the end, backlog zero and baseline SHA-256 unchanged. Inspect the receipt rather than assuming success from a zero exit status. This one-client smoke does not demonstrate 1,000 independent connections. Keep the evidence and stop only these disposable Compose projects after the check (without `-v`). The external volume is retained.
 
 ## Alcance
 
