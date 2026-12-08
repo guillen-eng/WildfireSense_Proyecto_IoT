@@ -1,41 +1,39 @@
-# Contrato Edge -> Cloud (Cloud final)
+# Contrato de comunicación vigente (V4 + Cloud AI)
 
-Todo es sintético. El Cloud no decide en tiempo real: guarda, agrupa incidentes, etiqueta, reentrena y valida.
+Referencia de código: a071eb3. Los mensajes son sintéticos. MQTT 3.1.1 sobre TCP; el broker no ejecuta la lógica de selección.
 
-## Mensajes que el Cloud acepta (MQTT, QoS 1)
-| Topic | Contenido | ACK |
-|---|---|---|
-| `wildfiresense/edge/alerts` | Alertas (sin cambios) | `cloud/ack` `{"event_id"}` |
-| `wildfiresense/cloud/analysis` | Resumen por zona (ver abajo). El formato antiguo sin `zone` sigue válido | `cloud/ack` `{"event_id"}` |
-| `wildfiresense/edge/evidence` | Lecturas crudas de los nodos de un incidente (10 min antes y después) | `cloud/ack` `{"event_id": "<batch_id>"}` |
-| `wildfiresense/edge/status`, `edge/ping` | Sin cambios | `cloud/pong` |
+## Topics y responsabilidades
 
-### Resumen por zona (`cloud/analysis`)
-Zona = bloque 4x4 de la rejilla 32x32: `z_{y//4}_{x//4}` con `idx = N-1`, `x = idx % 32`, `y = idx // 32`.
-```json
-{"event_id":"...","generated_at":"...","computed_by":"edge",
- "zone":"z_3_3","from_ts":1784124000000,"to_ts":1784124060000,
- "n":120,"mean_pm25":12.4,"max_pm25":48.0,"max_node_id":"node_0496"}
-```
-Con `computed_by:"cloud"` se envía `samples: [{"node_id":..,"pm25":..}]` (1..512) y el Cloud calcula.
+| Topic (prefijo wildfiresense/) | Publica → suscribe | QoS |
+|---|---|---:|
+| readings/+ | Simulator → Edge | 0 |
+| events/sos | Simulator → Edge | 1 |
+| edge/alerts | Edge → Cloud | 1 |
+| edge/health | Edge → observadores locales; no suscripción Cloud | 1 |
+| cloud/analysis | Edge → Cloud | 1 |
+| edge/evidence | Edge → Cloud | 1 |
+| edge/status | Edge → Cloud/simulador | 0 |
+| edge/status/request | Simulator → Edge | 0 |
+| edge/ping | Edge → Cloud | 0 |
+| cloud/pong | Cloud → Edge | 0 |
+| cloud/ack | Cloud → Edge | 1 |
 
-### Evidencia (`edge/evidence`)
-```json
-{"batch_id":"unico","run_id":"...","readings":[
- {"id":496,"ts":1784124000000,"seq":12,"boot_id":"a3f1c2d4","kind":"periodic",
-  "values":{"PM2.5":9.4,"PM10":17.8,"temperature":24.1,"humidity":58.3}}]}
-```
-- `id`: entero o `node_0496`. `ts`: ms o ISO. Máximo 1 MiB y 5000 lecturas por mensaje.
-- Deduplicación por `(run_id, node, boot_id, seq)`; reenviar un lote es seguro.
+Telemetría v1: [ejemplo](telemetria_v1.json), validada por [edge/contract.py](../edge/contract.py); incluye run_id, node_id, seq, timestamp ISO con zona horaria, timebase, type y measurements (pm25_ug_m3, pm10_ug_m3, air_temperature_c, relative_humidity_pct). La verdad/etiqueta no se admite en la lectura. El formato raw de escenarios se adapta para reproducción.
 
-## API HTTP
-`GET /api/stats|alerts|incidents|readings|nodes|zones|models` · `POST /api/labels|truth|retrain|models/promote|models/rollback`.
-- `incidents` incluye `timeline` (orden y segundos de alarma por nodo), `duration_s`, `peak_pm25` y `label`.
+## Agregación: dos contratos distintos
 
-## Etiquetas y reentrenamiento
-- Fuentes de etiqueta: verdad del escenario (`POST /api/truth`) o corrección manual (`POST /api/labels`). Nunca la salida del Edge. La manual prevalece.
-- A las N etiquetas nuevas (por defecto 10, `RETRAIN_TRIGGER_LABELS`) se exporta el JSONL revisado, se ejecuta `lab.train --extra` y `lab.model_gate`.
-- Solo un candidato aprobado se puede promover. `rollback` restaura el modelo anterior.
-- El Edge debe recargar `models/forest.json` tras promover o volver atrás.
-- Además del gate sintético, el candidato debe pasar los 9 escenarios de `data/scenarios` (`lab/scenario_gate.py`): no puede fallar ninguno que el modelo desplegado supere.
-- Verificado de punta a punta: entrenamiento real con 42 039 filas exportadas por el Cloud en 29 s; el candidato fue rechazado por el gate (macro-F1, exactitud y retardo) y el modelo activo no cambió.
+**Global:** cada décima lectura aceptada aporta PM2.5. Ventana de 5 s reales o 512 muestras. Edge envía un objeto con event_id, generated_at, computed_by=cloud y samples (lista de números, 1..512) si el enlace cumple RTT ≤250 ms y pong ≤6 s; de lo contrario envía computed_by=edge, n, mean_pm25 y max_pm25. Los paquetes usan el mismo topic. Cloud conserva el modo de cálculo. No es el offloading de RF.
+
+**Zonal:** [edge/zones.py](../edge/zones.py) produce schema=zones-v1, run_id, computed_by=edge, from_ts/to_ts (segundos de tiempo de lectura), expected_nodes y zones (64 objetos). El emisor añade event_id y generated_at. Cada objeto contiene zone, n, reporting_nodes, expected_nodes, suspect_nodes, alarm_nodes y min/mean/max para pm25, pm10, temperature, humidity. Una zona vacía tiene estadísticas null. La rejilla es 32×32, bloques 4×4, identificador z_y_x. Cloud valida la ventana completa y conserva zonas vacías. El antiguo formato de zona única permanece aceptado por compatibilidad, pero no es el contrato activo.
+
+## Evidencia y fiabilidad
+
+[edge/evidence.py](../edge/evidence.py) selecciona lecturas próximas a sospecha corroborada, riesgo aislado experimental o SOS, de los nodos implicados. Ventana ±600 s simulados, historia máxima 64 por clave, 128 capturas y lotes limitados; journal máximo 256 lotes de evidencia pendientes. No se garantiza capturar toda la ventana ante presión de recursos. El lote tiene event_id, batch_id, run_id, readings; ejemplo histórico del formato compatible: id, ts, seq, boot_id, kind y values (PM2.5, PM10, temperature, humidity). Consultar el emisor y parser actuales para variantes exactas. Cloud acepta hasta 1 MiB y 5.000 lecturas por lote y deduplica por (run_id,node,boot_id,seq).
+
+ACK de aplicación: `{"event_id":"identificador"}` después de almacenar o verificar duplicado. Conflictos/errores no equivalen a aceptación. QoS1 MQTT por sí solo no garantiza persistencia. El journal conserva críticos/resúmenes y reintenta; las evidencias opcionales pueden perderse al alcanzar su límite. Salud queda confirmada localmente. La tabla readings tiene retención móvil de seis horas por ejecución; training_evidence conserva copia persistente antes del borrado de visualización.
+
+## API y aprendizaje
+
+GET /api/health, /api/stats, /api/summaries, /api/alerts, /api/incidents, /api/readings, /api/nodes, /api/zones y /api/scheduler. El último presenta estado de solo lectura del planificador, no liveness. POST /api/labels y /api/truth permiten revisión explícita; prevalece la etiqueta manual. La predicción no es ground truth.
+
+En la instalación actual CLOUD_RETRAIN=0. Los endpoints heredados /api/models y POST /api/retrain, /api/models/promote, /api/models/rollback no son mecanismos operativos activos. El scheduler Linux genera un snapshot consistente, aplica la política de elegibilidad, inicia un trainer sin red y conserva el candidato/gate. La activación es un procedimiento de mantenimiento independiente, no una actualización MQTT automática. Ver [guía](CLOUD_AI_SCHEDULER.md) y [aceptación](CLOUD_AI_ACCEPTANCE_20261208.md).

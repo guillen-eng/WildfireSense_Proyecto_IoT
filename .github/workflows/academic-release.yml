@@ -1,0 +1,53 @@
+name: Academic release verification
+on:
+  push:
+    branches:
+      - release/wildfiresense-academic-rc1
+      - release/wildfiresense-v4-final
+  pull_request:
+    branches:
+      - release/wildfiresense-v4-final
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: demos/edge1000-v4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install runtime and training dependencies
+        run: |
+          python -m pip install --no-index -r requirements.txt
+          python -m pip install -r lab/requirements-train.txt
+      - name: Validate frozen forest and evidence
+        run: |
+          echo "31fc35607f7dd8b147b6cb0bdcbd86e24484c8b8046f015c71fba614757c4a7b  models/forest.json" | sha256sum -c -
+          cd evidencia
+          sh scripts/verificar_paquete.sh
+      - name: Regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Host scheduler tests
+        run: PYTHONPATH="$PWD" python -m unittest discover -s ops/scheduler -v
+      - name: Dashboard tests
+        run: node tests/dashboard_views.test.js
+      - name: Validate exact release Compose syntax
+        env:
+          EDGE_MQTT_BIND_IP: 192.0.2.10
+          EDGE_MQTT_HOST: 192.0.2.10
+          EDGE_MQTT_PORT: "18883"
+          CLOUD_STATE_VOLUME: wf-repro-ci-config
+        run: |
+          export CLOUD_MODELS_DIR="$PWD/models"
+          docker compose -f docker-compose.scheduler-edge.yml --profile demo config --quiet
+          docker compose -f docker-compose.scheduler-cloud.yml --profile training config --quiet
+          docker compose -f docker-compose.scheduler-edge.yml --profile demo config --services
+          docker compose -f docker-compose.scheduler-cloud.yml --profile training config --services
+      - name: Check Markdown links and Python syntax
+        run: python scripts/check_release_docs.py

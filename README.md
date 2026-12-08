@@ -1,104 +1,84 @@
 # WildfireSense
 
-**Detección temprana de anomalías compatibles con incendios mediante IoT e inteligencia distribuida Edge–Cloud**
+**Detección temprana de anomalías compatibles con incendios mediante IoT e inteligencia distribuida Edge–Cloud.**
 
-Proyecto académico de la asignatura IoT y V2X · Universidad de Málaga · Curso 2026/2027.
+Universidad de Málaga · IoT y V2X · Curso 2026/2027  
+Joan Alejandro Guillen Muñoz · Lola Ruiz Verdugo · Abel Tamsamani Molina · Yousuf Harkaoui Ftili
 
-Equipo: Joan, Lola, Abel y Yousuf.
+> Prototipo académico evaluado con simulación. No constituye un sistema certificado de protección forestal ni una validación con incendios reales.
 
-**Entrada de entrega:** [implementación vigente](demos/edge1000-v4/) · [instalación Edge–Cloud con planificador](demos/edge1000-v4/docs/CLOUD_AI_SCHEDULER.md) · [aceptación Cloud AI](demos/edge1000-v4/docs/CLOUD_AI_ACCEPTANCE_20261208.md).
+## Empieza aquí
 
-El código consolidado de Cloud AI se publicó en `a071eb31e71f4e7d906903483aa6740571eac356`. La etiqueta técnica anterior conserva la referencia de los experimentos P1–P10; no identifica por sí sola el planificador posterior.
+| Objetivo | Documento |
+|---|---|
+| Entender el sistema y los flujos | [Arquitectura y decisiones](demos/edge1000-v4/docs/ARCHITECTURE.md) |
+| Instalar en dos ordenadores | [Guía Edge–Cloud con planificador](demos/edge1000-v4/docs/CLOUD_AI_SCHEDULER.md) |
+| Reproducir pruebas y experimentos | [Reproducción](demos/edge1000-v4/docs/REPRODUCIR.md) |
+| Interpretar y defender resultados | [Resultados y defensa](demos/edge1000-v4/docs/DEFENSA_Y_RESULTADOS.md) |
+| Comprobar la aceptación | [7 de diciembre](demos/edge1000-v4/docs/FINAL_ACCEPTANCE_20261207.md) · [8 de diciembre](demos/edge1000-v4/docs/CLOUD_AI_ACCEPTANCE_20261208.md) |
+| Navegar por toda la documentación | [Índice técnico](demos/edge1000-v4/docs/INDEX.md) · [Evidencias](demos/edge1000-v4/evidencia/LEEME.md) |
 
-## 1. Objetivo y alcance
-
-WildfireSense permite estudiar la viabilidad de una arquitectura IoT distribuida para monitorizar variables ambientales y emitir avisos tempranos de riesgo. El objetivo principal es evaluar la asignación del procesamiento entre Edge y Cloud bajo restricciones de comunicación y recursos computacionales, manteniendo la decisión crítica cerca de los sensores.
-
-La implementación V4 se ha evaluado con datos sintéticos, fondos ambientales derivados de mediciones y una topología de dos ordenadores físicos. El sistema es un prototipo de laboratorio, no un dispositivo certificado ni un sistema de protección forestal validado en campo.
-
-## 2. Arquitectura
+## 1. Arquitectura
 
 ```mermaid
 flowchart LR
-  subgraph PC1["PC1 · Windows"]
-    S["Simulador de sensores"] --> B["Broker MQTT"]
-    B --> E["Edge AI · Random Forest"]
-    E --> J["SQLite · cola persistente"]
-    E --> B
-  end
-  subgraph PC2["PC2 · Linux"]
-    C["Receptor Cloud"] --> D["SQLite · histórico"]
-    D --> V["Dashboard"]
-    Q["systemd · comprobación periódica"] --> T["Entrenamiento aislado"]
-    D -. "Snapshot · archivo de evidencias" .-> T
-    Q --> H["Estado de solo lectura"] --> V
-  end
-  B <-->|"MQTT LAN · ACK de aplicación"| C
-  T -. "Transferencia verificada y manual" .-> E
+  S["1 · Fuente: sensores virtuales"] -->|"Telemetría / SOS"| B["2 · Broker MQTT"]
+  B -->|"Lecturas y SOS"| E["3 · Servicio Edge"]
+  E -->|"Alertas, agregados, evidencia"| B
+  E <-->|"Características / decisión"| I["4 · IA Edge: RF"]
+  B -->|"Datos seleccionados / ping"| C["5 · Cloud: SQLite y dashboard"]
+  C -->|"ACK / pong"| B
+  C -->|"Snapshot y etiquetas"| T["6 · IA Cloud: scheduler y trainer"]
+  T -->|"Estado de comprobación"| C
+  T -.->|"Bundle aprobado; transferencia manual"| I
 ```
 
-- Telemetría: PM2,5, PM10, temperatura y humedad relativa.
-- Edge: clasificación, filtros causales, persistencia, corroboración espacial y estado de salud de nodos. SOS independiente.
-- Cloud: almacenamiento de alertas, evidencias seleccionadas y agregados, visualización espacial y temporal.
-- Adaptación: la disponibilidad del enlace condiciona la ubicación de las agregaciones globales; la inferencia de incendios permanece en Edge.
-- Entrenamiento: archivo persistente de evidencias, etiquetado verificado, comprobación periódica por systemd y ejecución aislada sobre una copia de SQLite. La política operativa exige diez etiquetas nuevas o modificadas, dos clases efectivas y seis horas desde el último entrenamiento completado. No existe promoción automática. La transferencia y el rollback son procedimientos controlados independientes.
+El broker encamina mensajes por suscripciones MQTT; **Edge decide qué datos publica**. La IA de incendios, persistencia, corroboración espacial y SOS no dependen de la disponibilidad de Cloud. La única tarea desplazable es el cálculo global sobre una muestra de PM2.5. La agregación zonal de las cuatro variables permanece en Edge. Cloud recibe datos seleccionados, mantiene el histórico y permite revisar incidentes; un planificador Linux puede iniciar entrenamiento aislado, sin promoción automática.
 
-| Componente | Cuota CPU (núcleos lógicos) | RAM |
-|---|---:|---:|
-| Broker MQTT | 0,5 | 64 MiB |
-| Edge | 0,5 | 512 MiB |
-| Cloud | 0,5 | 128 MiB |
-| Entrenamiento aislado | 1 | 3 GiB |
+## 2. Configuración de referencia
 
-Las cuotas del sistema operativo no equivalen a procesadores físicos dedicados. El simulador y el host quedan fuera de estos presupuestos. Broker, Cloud y trainer no tienen swap adicional; Edge conserva la política de swap de los ensayos.
+| Servicio | Equipo | Cuota CPU (núcleos lógicos) | RAM |
+|---|---|---:|---:|
+| Mosquitto 2.0.21 | PC1 Windows | 0,5 | 64 MiB |
+| Edge / Random Forest | PC1 Windows | 0,5 | 512 MiB |
+| Receptor Cloud | PC2 Linux | 0,5 | 128 MiB |
+| Trainer aislado | PC2 Linux | 1 | 3 GiB |
+
+Sensor virtual: PM2.5, PM10, temperatura y humedad relativa; 1.000 posiciones activas de una rejilla 32×32. Periodo nominal 10 s → 100 lecturas/s si todos los nodos están activos. Las cuotas no incluyen los hosts ni el simulador. Edge conserva hasta 512 MiB de swap adicional observado; los demás servicios indicados no tienen swap adicional. El entrenador no tiene red.
 
 ## 3. Resultados principales
 
-| Estudio | Resultado observado |
-|---|---|
-| P9: funcionamiento nominal, 1 h | 360 000/360 000 lecturas aceptadas; 1000 clientes; 100 mensajes/s |
-| P10: incendio nominal | 47 981/47 981 lecturas aceptadas; nueve sospechas corroboradas; backlog final cero |
-| Reducción de bytes MQTT PUBLISH | 88,09 % (normal nominal) y 87,79 % (incendio nominal) |
-| P2: capacidad sostenida | 1999,58 mensajes/s durante 300 s, CPU próxima a la cuota; degradación a 3000 mensajes/s |
-| P4: RF frente a reglas, mismos umbrales V4 | 60/60 incendios detectados en ambos; 0/120 frente a 34/120 episodios negativos con sospechas |
-| P8: multifoco | 12/12 focos detectados offline en nueve ensayos; dos incidentes separados en la demostración dual online |
-| Aceptación final | Reinstalación V4 en dos ordenadores, persistencia de nueve tablas SQLite y migración de 413 evidencias sin alterar su contenido |
-| Cloud AI C7 (offline) | 3.234 filas exportadas, entrenamiento automático de unos 38 s, candidato reproducido por SHA-256, 9/9 escenarios de validación |
-| Concurrencia Edge–Cloud | 19 observaciones con entrenador activo: +3.661 lecturas en Edge y +7 ventanas globales y +7 zonales en Cloud |
-| Regresión | 137 pruebas del repositorio superadas en Linux; pruebas del planificador e integración documentadas por separado |
+| Ensayo | Resultado | Interpretación |
+|---|---|---|
+| P9 normal, una hora | 360.000/360.000 aceptadas; 1.000 clientes; p95 entrega 18,50 ms | Estabilidad nominal en laboratorio |
+| P10 incendio nominal | 47.981/47.981; 9 sospechas, 1 SOS; p95 entrega 14,58 ms | 19 lecturas previstas no generadas por destrucción virtual |
+| Reducción MQTT PUBLISH | P9 88,09%; P10 87,79% | Bytes PUBLISH, no energía ni tráfico total |
+| P2 carga sostenida | 1.999,58 mensajes/s durante 300 s; p95 272,78 ms | Recepción completa, fuera del objetivo de 100 ms; a x30 PDR 41,35% |
+| P4 RF / reglas | 60/60 ambos; FP 0/120 vs 34/120; TTD 595,67 vs 581,11 s | Ventaja de especificidad sintética, no de rapidez |
+| P8 multifoco | 12/12 focos offline; dos incidentes separados online dual | Agrupación bajo geometrías ensayadas |
+| 8 dic. reinstalación | 2.000/2.000 normal y 47.981/47.981 incendio; 413 evidencias migradas intactas | Mismos dos equipos, entorno separado |
+| C7 automático offline | 3 etiquetas, 3.234 filas; candidato rf-fea9148293b0, 9/9 escenarios | Mecanismo demostrado; no promoción |
+| Concurrencia | +3.661 lecturas Edge y +7 ventanas globales y zonales en 36,3 s; 19 observaciones | Recepción observada durante entrenamiento, no equivalencia de latencias |
 
-Los resultados corresponden a revisiones y condiciones de ensayo identificadas en el índice experimental. PDR se refiere a recepción de aplicación condicionada a la publicación cuando existe omisión intencionada. La reducción PUBLISH no representa todos los bytes del enlace. No se generaliza la capacidad máxima ni el rendimiento de detección fuera de los escenarios ensayados.
+Los denominadores, revisiones y límites se detallan en [resultados y defensa](demos/edge1000-v4/docs/DEFENSA_Y_RESULTADOS.md). El PDR de aplicación es aceptadas/publicadas, no aceptadas/planificadas cuando hay omisión o destrucción. Los resultados P1–P10 no se sustituyen por las pruebas de aceptación posteriores.
 
-## 4. Instalación, reproducción y documentación
-
-La implementación vigente está en [demos/edge1000-v4](demos/edge1000-v4/). Los directorios raíz `benchmark/`, `cloud/`, `data/`, `edge/`, `loadlab/`, `mosquitto/`, `scenario/`, `shadow/`, `simulator/`, `docs/`, los Compose de la raíz y los scripts asociados se conservan como material histórico. No son las instrucciones de instalación vigentes; se mantienen en sus rutas originales para preservar referencias. Para obtener la rama vigente de forma explícita:
+## 4. Reproducción
 
 ```bash
-git clone --branch release/wildfiresense-v4-final --single-branch https://github.com/guillen-eng/WildfireSense_Proyecto_IoT.git
+git clone --branch release/wildfiresense-academic-rc1 https://github.com/guillen-eng/WildfireSense_Proyecto_IoT.git
 cd WildfireSense_Proyecto_IoT/demos/edge1000-v4
 ```
 
-| Recurso | Contenido |
-|---|---|
-| [Guía de la implementación](demos/edge1000-v4/README.md) | Componentes, instalación y prueba de integración |
-| [Instalación vigente con planificador](demos/edge1000-v4/docs/CLOUD_AI_SCHEDULER.md) | Configuración dedicada, Compose reutilizables, systemd y monitorización |
-| [Aceptación Cloud AI](demos/edge1000-v4/docs/CLOUD_AI_ACCEPTANCE_20261208.md) | Resultados de migración, C7, concurrencia y política operativa |
-| [Despliegue técnico previo](demos/edge1000-v4/docs/DESPLIEGUE_FINAL.md) | Configuración de referencia para P1–P10, restricciones y persistencia |
-| [Reproducción](demos/edge1000-v4/docs/REPRODUCIR.md) | Pruebas y estudios offline independientes |
-| [Índice técnico](demos/edge1000-v4/docs/INDEX.md) | Contratos, decisiones, protocolos y resultados |
-| [Aceptación final](demos/edge1000-v4/docs/FINAL_ACCEPTANCE_20261207.md) | Recibos de aceptación y alcance |
-| [Evidencias](demos/edge1000-v4/evidencia/LEEME.md) | Registros, procedencia, manifiesto y scripts |
-| [Resultados](demos/edge1000-v4/resultados/) | Tablas y métricas publicadas |
-| [Revisión documental](demos/edge1000-v4/docs/REVISION_DOCUMENTAL.md) | Integridad y alcance de la edición de entrega |
+La instalación vigente utiliza los Compose `docker-compose.scheduler-edge.yml` y `docker-compose.scheduler-cloud.yml`. Los Compose anteriores conservan la referencia de la campaña y de estudios experimentales; no mezclar sus volúmenes o nombres de servicios.
 
-La instalación de referencia requiere Docker con Compose, conexión LAN de confianza entre ambos equipos y SSH para el acceso al dashboard. El modelo exportado permite inferencia sin scikit-learn en el Edge.
+La versión operativa validada es el RF `rf-a288fc78989a`, SHA-256 `31fc35607f7dd8b147b6cb0bdcbd86e24484c8b8046f015c71fba614757c4a7b`. La revisión de código consolidado es `a071eb31e71f4e7d906903483aa6740571eac356`. La etiqueta técnica anterior [wildfiresense-v4-final](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/tree/wildfiresense-v4-final) identifica la aceptación original, no el scheduler posterior. Los prototipos retirados del árbol académico se conservan íntegros en [la revisión histórica](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/tree/fa8ad009e24119eadd52be01c35e85820dc062ea); no se ha reescrito el historial.
 
-## 5. Limitaciones
+## 5. Límites y estado de entrega
 
-La validación se basa en escenarios sintéticos y no constituye una evaluación sobre incendios reales. El cambio de distribución de las partículas ambientales y los fallos correlacionados de sensores producen falsas alarmas; la corroboración espacial depende de la geometría y cobertura. Los ensayos de pérdida y NetEm no reproducen un canal radio real. No se ha medido el consumo energético físico. El MQTT de laboratorio no utiliza TLS ni autenticación de clientes y no debe exponerse a Internet. El archivo de evidencias no tiene límite de capacidad y conserva el sesgo de selección del detector. No se ha demostrado una campaña positiva con diez etiquetas operativas multiclase: la prueba automática positiva fue C7 offline. Los Compose reutilizables se derivan de la instalación aceptada; falta su aceptación integral desde un clon final. El candidato no se promueve automáticamente.
+- El entrenamiento positivo periódico se demostró sobre una copia C7 de una sola clase; la política operativa requiere diez etiquetas nuevas/modificadas y dos clases efectivas, con seis horas de separación entre ciclos completados. Con una etiqueta el scheduler correctamente no entrena.
+- Cambio de distribución, sensores correlacionados y cobertura limitada pueden producir falsas sospechas o ausencia de detección. La selección de evidencia introduce sesgo; el archivo persistente no tiene un límite global de tamaño.
+- MQTT anónimo y sin TLS y API local: solo laboratorio LAN de confianza; dashboard por túnel SSH. No exposición pública.
+- La aceptación física utilizó variantes locales equivalentes. Las nuevas plantillas requieren comprobación exacta; [Actions](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/actions) muestra los resultados reales de CI, no una garantía previa.
+- Los permisos de redistribución de fuentes externas deben respetarse: [notas de procedencia](demos/edge1000-v4/docs/THIRD_PARTY.md). Las contribuciones y el uso de IA generativa deben confirmarse por los autores.
 
-## 6. Versionado y trazabilidad académica
-
-La etiqueta [wildfiresense-v4-final](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/tree/wildfiresense-v4-final) identifica la revisión técnica aceptada. Las revisiones documentales posteriores no modifican el modelo ni los resultados archivados. La consolidación Cloud AI añade el ciclo de aprendizaje sin sustituir el RF operativo. Las etapas anteriores se conservan para facilitar la comparación y la reproducción.
-
-La memoria académica y su anexo recogen la metodología, referencias y contribuciones. Durante el desarrollo se utilizaron herramientas de IA generativa como apoyo al trabajo técnico y documental; la declaración académica y la atribución de contribuciones deben ajustarse a las normas de la asignatura y a la participación efectiva de cada integrante.
+La memoria académica R6 y su anexo se entregan por separado. Esta rama es una candidata de cierre documental; su promoción como rama predeterminada requiere aceptación del equipo y de las comprobaciones pendientes.

@@ -1,20 +1,9 @@
-# Guía de colaboración y mantenimiento
+# Colaboración, mantenimiento y entrega
 
-El punto de entrada para la evaluación académica es el [README principal](README.md). La implementación de referencia se encuentra en [demos/edge1000-v4](demos/edge1000-v4/).
+La entrada académica es [README.md](README.md). La guía vigente está en [CLOUD_AI_SCHEDULER.md](demos/edge1000-v4/docs/CLOUD_AI_SCHEDULER.md); los ensayos y los comandos de comprobación se encuentran en [REPRODUCIR.md](demos/edge1000-v4/docs/REPRODUCIR.md).
 
-## Control de versiones
-
-- La etiqueta `wildfiresense-v4-final` conserva la revisión técnica aceptada.
-- La rama `release/wildfiresense-v4-final` contiene la documentación de la implementación V4.
-- Las revisiones históricas se conservan en Git. Los cambios funcionales posteriores requieren una justificación, pruebas de regresión y una nueva revisión identificable.
-- Las contribuciones se registran mediante commits descriptivos. No se sobrescriben resultados archivados ni se reutilizan etiquetas publicadas.
-
-## Reproducción y datos
-
-Los procedimientos vigentes se encuentran en [despliegue final](demos/edge1000-v4/docs/DESPLIEGUE_FINAL.md) y [reproducción](demos/edge1000-v4/docs/REPRODUCIR.md). Los datos de cada ensayo deben asociarse a su configuración, revisión Git y run ID. Las evidencias primarias y secundarias se identifican en el [índice experimental](demos/edge1000-v4/evidencia/LEEME.md).
-
-Los modelos candidatos se validan y transfieren en entornos independientes antes de una eventual activación controlada. Las bases de datos, credenciales, capturas de red originales y materiales de acceso restringido se conservan fuera del repositorio público.
-
-## Autoría
-
-La memoria de entrega recoge las contribuciones reales de los integrantes y el uso de herramientas de apoyo, de acuerdo con las normas académicas. Los resultados deben distinguir mediciones, inferencias, hipótesis y limitaciones.
+- La rama candidata `release/wildfiresense-academic-rc1` depura la presentación sin modificar el detector, modelo ni evidencia histórica. La rama operativa se conserva hasta aceptar las pruebas y la documentación.
+- La etiqueta técnica anterior no se mueve. [Archivo histórico completo](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/tree/fa8ad009e24119eadd52be01c35e85820dc062ea) y sus ramas permiten reproducir los prototipos retirados del árbol de entrega.
+- Cada nueva ejecución registra commit, configuración, run ID, versión/hash del modelo, hardware, métricas y límites. No sobrescribir evidencias ni reutilizar resultados como si pertenecieran a otra versión.
+- Mantener snapshots SQLite, credenciales, logs privados y capturas originales fuera del repositorio público. No borrar volúmenes ni promover candidatos automáticamente.
+- Las contribuciones individuales y la declaración de uso de IA se confirman por los autores; el mapa de defensa propone preparación, no atribuye trabajo.

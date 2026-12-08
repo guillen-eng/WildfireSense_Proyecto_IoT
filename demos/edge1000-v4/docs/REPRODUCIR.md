@@ -10,9 +10,10 @@ source .venv/bin/activate
 python -m pip install --no-index -r requirements.txt
 python -m unittest discover -s tests -v
 node tests/dashboard_views.test.js
+PYTHONPATH="$PWD" python -m unittest discover -s ops/scheduler -v
 ```
 
-La suite Python requiere el cliente MQTT incluido en el repositorio. La prueba de interfaz requiere Node.js. La ejecución de referencia de 132 pruebas se registró en el cierre de `1e08f9e`. Una auditoría independiente posterior de `79ae554` informó de 132 pruebas superadas y de la prueba JavaScript correcta (Python 3.13.18, Node 22.23.4). El log original de aceptación no se ha recuperado; véase [reproducción independiente](INDEPENDENT_REPRODUCTION_20261208.md).
+La aceptación de 8 de diciembre registró 137 tests del repositorio; el paquete portable de host tiene 31 tests ejecutados separadamente. No se suma una suite anterior a una posterior. La suite Python requiere el cliente MQTT incluido en el repositorio. La prueba de interfaz requiere Node.js. La ejecución de referencia de 132 pruebas se registró en el cierre de `1e08f9e`. Una auditoría independiente posterior de `79ae554` informó de 132 pruebas superadas y de la prueba JavaScript correcta (Python 3.13.18, Node 22.23.4). El log original de aceptación no se ha recuperado; véase [reproducción independiente](INDEPENDENT_REPRODUCTION_20261208.md).
 
 ## Entrenamiento original reproducible
 
@@ -52,40 +53,22 @@ sh scripts/verificar_paquete.sh
 
 El procedimiento comprueba el manifiesto y reconstruye las tablas seleccionadas. No reejecuta todos los ensayos físicos ni verifica las capturas PCAP que no están publicadas. El [índice de experimentos](../evidencia/INDICE_EXPERIMENTOS.csv) identifica las revisiones ejecutadas.
 
-## Integración y entrenamiento
+## Integración y entrenamiento actuales
 
-Para el despliegue de dos ordenadores, la prueba MQTT, el snapshot de SQLite y el entrenamiento aislado se utiliza exclusivamente la [guía de despliegue definitivo](DESPLIEGUE_FINAL.md). Los modelos candidatos no se activan automáticamente.
-
-## Independent one-host integration check (fresh Linux host only)
-
-This is a proposed reproduction of the two-service topology on a single physical host, not a replacement for the two-PC validation. It has not yet been executed by the independent auditor. Use a disposable machine/VM with a Docker daemon, Compose, available ports 1883 and 8090, and a trusted private network. Do not execute this section on either existing laboratory PC. The Cloud service uses a fixed container name, so verify that no existing WildfireSense receiver or state volume belongs to this host before proceeding. Never delete or reuse existing data.
+Para una instalación nueva y dedicada, seguir [CLOUD_AI_SCHEDULER.md](CLOUD_AI_SCHEDULER.md). Para una instalación existente, conservar sus nombres, volúmenes, imágenes y unidades hasta una migración planificada. No lanzar un segundo receptor contra el mismo volumen. La validación Compose no arranca contenedores.
 
 ```bash
-# From demos/edge1000-v4 in a fresh clone
-docker ps -a --filter name=wf-iot-cloud
-docker volume ls
-# Stop here if wf-iot-cloud exists or the selected ports are occupied.
-export EDGE_MQTT_BIND_IP="<fresh host LAN IPv4>"
+export EDGE_MQTT_BIND_IP=192.0.2.10
 export EDGE_MQTT_HOST="$EDGE_MQTT_BIND_IP"
-export CLOUD_MODELS_DIR="$(mktemp -d)"
-cp models/forest.json "$CLOUD_MODELS_DIR/forest.json"
-export CLOUD_STATE_VOLUME="wf-repro-$(date +%s)-$"
-docker volume create "$CLOUD_STATE_VOLUME"
-docker compose -p wf-repro-edge -f docker-compose.two-pc-edge.yml config --quiet
-docker compose -p wf-repro-cloud -f docker-compose.two-pc-cloud.yml config --quiet
-docker compose -p wf-repro-edge -f docker-compose.two-pc-edge.yml up -d --build mosquitto edge
-docker compose -p wf-repro-cloud -f docker-compose.two-pc-cloud.yml up -d --build cloud
-curl -fsS http://127.0.0.1:8090/api/health
-docker compose -p wf-repro-edge -f docker-compose.two-pc-edge.yml run --rm --no-deps simulator \
-  python -m lab.mqtt_run --scene normal --nodes 1000 --clients 1 --cycles 2 --period 10 --speed 1 --seed 42
-docker compose -p wf-repro-edge -f docker-compose.two-pc-edge.yml ps
-docker compose -p wf-repro-cloud -f docker-compose.two-pc-cloud.yml ps
+export EDGE_MQTT_PORT=18883
+export CLOUD_MODELS_DIR="$PWD/models"
+export CLOUD_STATE_VOLUME=wf-repro-config-check
+docker compose -f docker-compose.scheduler-edge.yml --profile demo config --quiet
+docker compose -f docker-compose.scheduler-cloud.yml --profile training config --quiet
 ```
 
-Record the commit, OS, Python and Docker versions, container quotas, simulator receipt, Edge status, dashboard run ID and final backlog. Acceptance: 2,000 published/accepted readings, no new fire suspicion in the normal scenario, Cloud available at the end, backlog zero and baseline SHA-256 unchanged. Inspect the receipt rather than assuming success from a zero exit status. This one-client smoke does not demonstrate 1,000 independent connections. Keep the evidence and stop only these disposable Compose projects after the check (without `-v`). The external volume is retained.
+La dirección reservada 192.0.2.10 sirve solo para validar la sintaxis. No ejecutar up con ella. Para una prueba nueva en VM/CI usar su IP real, servicios y volúmenes desechables independientes. La prueba de una máquina no es una aceptación física de dos máquinas. La [referencia P1–P10](DESPLIEGUE_FINAL.md) y el [procedimiento antiguo fijado](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/blob/fa8ad009e24119eadd52be01c35e85820dc062ea/demos/edge1000-v4/docs/REPRODUCIR.md) se conservan por trazabilidad; no seguirlos para sustituir el scheduler actual.
 
 ## Alcance
 
-La clasificación se realiza sobre seis clases y ocho características causales. La corroboración de incendios depende de persistencia y vecindad; el preaviso no equivale a sospecha corroborada. Los retardos de detección se calculan respecto al instante de ignición sintético, mientras que las latencias de procesamiento y entrega se miden en tiempo de ejecución. Las métricas se interpretan con sus denominadores y escenarios correspondientes.
-
-La [versión técnica archivada](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/blob/wildfiresense-v4-final/demos/edge1000-v4/docs/REPRODUCIR.md) conserva los procedimientos experimentales anteriores, incluidos los correspondientes a Compose de un equipo.
+Seis clases y ocho características causales. Preaviso no equivale a sospecha corroborada. TTD se mide desde la ignición sintética; procesamiento/entrega en tiempo de ejecución. Los resultados negativos, fallos y límites son parte de la evidencia. La aceptación del 8 de diciembre corresponde al mismo laboratorio con instalación separada, no a otra infraestructura. No promover modelos por superar únicamente una puerta sintética.

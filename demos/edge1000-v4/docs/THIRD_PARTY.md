@@ -1,0 +1,7 @@
+# Procedencia, dependencias y reutilización
+
+- El generador y los escenarios publicados son simulaciones. Los datos horarios de calidad del aire del Ayuntamiento de Madrid tienen licencia CC BY 4.0 según su ficha: [fuente](https://datos.madrid.es/dataset/201200-0-calidad-aire-horario). Atribuir fuente, indicar transformaciones y consultar condiciones.
+- RESISTO: [registro Zenodo](https://doi.org/10.5281/zenodo.14169469). La licencia de redistribución concreta no quedó confirmada en la revisión; acceso público no equivale a autorización de redistribución. El ajuste y registros derivados existentes se mantienen sin cambios para no alterar su manifiesto. Antes de publicación académica definitiva, confirmar términos con el titular o limitar acceso según corresponda. Retirar un archivo del árbol no lo elimina del historial público.
+- Paho MQTT 2.1.0: licencia dual EPL-2.0/BSD-3-Clause; distribución vendorizada en [vendor](../vendor/). Conservar avisos incluidos en el wheel; [proyecto](https://pypi.org/project/paho-mqtt/2.1.0/). El manifiesto de evidencias no cubre toda dependencia.
+- Dependencias científicas: versiones en [requisitos de entrenamiento](../lab/requirements-train.txt); se descargan, no se incorporan datasets completos ni binarios adicionales a esta entrega.
+- No se publica una licencia global que pretenda relicenciar datos, materiales de terceros o contribuciones sin autorización. La memoria debe atribuir referencias y registrar el uso de herramientas de IA conforme a instrucciones docentes.

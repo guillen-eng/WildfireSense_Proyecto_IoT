@@ -29,9 +29,14 @@ export CLOUD_HTTP_PORT=8091
 export CLOUD_STATE_VOLUME=wf-repro-cloud-state
 export CLOUD_MODELS_DIR="$HOME/wildfiresense-repro-models"
 mkdir -p "$CLOUD_MODELS_DIR"
-cp -n models/forest.json "$CLOUD_MODELS_DIR/forest.json"
+# Copy only if the independent model does not already exist.
+test -e "$CLOUD_MODELS_DIR/forest.json" || cp models/forest.json "$CLOUD_MODELS_DIR/forest.json"
 sha256sum "$CLOUD_MODELS_DIR/forest.json"
 sudo install -d -m 755 /var/lib/wildfiresense-cloud-status
+# STOP if this volume or the named REPRO receiver already belongs to an existing deployment.
+sudo docker volume ls --filter name="$CLOUD_STATE_VOLUME"
+sudo docker ps -a --filter name=wf-iot-cloud-repro
+# Only on the fresh dedicated installation:
 sudo docker volume create "$CLOUD_STATE_VOLUME"
 wf() {
   sudo --preserve-env=EDGE_MQTT_HOST,EDGE_MQTT_PORT,CLOUD_HTTP_PORT,CLOUD_STATE_VOLUME,CLOUD_MODELS_DIR \
@@ -52,7 +57,7 @@ sudo docker run --rm --network none --mount "type=bind,source=$REPO,target=/app,
 PYTHONPATH="$REPO" python3 -m unittest discover -s ops/scheduler -v
 ```
 
-Expected: at least 137 repository tests and 31 host tests for this revision. Generate units without installing anything, review them, and install only on the fresh dedicated deployment. The unit runs as root to access the local Docker daemon; keep the installed scripts root-owned and never mount the Docker socket into the receiver. Verify that no other scheduler is using the same state directory or receiver.
+Reference counts: 137 repository tests reported on Linux and 31 host-package tests executed separately in the analysis environment. Record the actual fresh test counts and failures rather than accepting a count alone. Generate units without installing anything, review them, and install only on the fresh dedicated deployment. The unit runs as root to access the local Docker daemon; keep the installed scripts root-owned and never mount the Docker socket into the receiver. Verify that no other scheduler is using the same state directory or receiver.
 
 ```bash
 UNIT_DIR=$(mktemp -d)

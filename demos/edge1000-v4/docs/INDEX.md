@@ -1,37 +1,113 @@
-# Índice de documentación técnica
+# Índice técnico completo
 
-## Referencia vigente
+La lectura principal describe la configuración vigente; los registros fechados conservan su propio contexto y no son instrucciones para modificar la instalación actual. Las pruebas fallidas se conservan como evidencia negativa. Todos los documentos de este directorio están indexados abajo.
 
-| Documento | Descripción |
-|---|---|
-| [Instalación vigente con planificador](CLOUD_AI_SCHEDULER.md) | Despliegue dedicado, systemd, archivo de evidencias y dashboard |
-| [Aceptación Cloud AI](CLOUD_AI_ACCEPTANCE_20261208.md) | Registro del 8 de diciembre: migración, entrenamiento C7 y concurrencia |
-| [Despliegue técnico previo](DESPLIEGUE_FINAL.md) | Topología y restricciones de referencia de las campañas anteriores |
-| [Reproducción](REPRODUCIR.md) | Pruebas y evaluación reproducible |
-| [Independent reproduction](INDEPENDENT_REPRODUCTION_20261208.md) | Resultados de la auditoría independiente y límites |
-| [Aceptación final](FINAL_ACCEPTANCE_20261207.md) | Cierre físico en ambos ordenadores |
-| [Contrato Edge–Cloud](CLOUD_CONTRATO_EDGE.md) | Contrato de comunicación |
-| [Evidencias experimentales](../evidencia/LEEME.md) | Índices, procedencia, datos y manifiesto |
-| [Resultados](../resultados/) | Métricas y tablas publicadas |
-| [Revisión documental](REVISION_DOCUMENTAL.md) | Versionado e integridad de la edición de entrega |
+## Lectura principal
 
-## Estudios y protocolos
+- [ARCHITECTURE.md](ARCHITECTURE.md)
+- [CLOUD_CONTRATO_EDGE.md](CLOUD_CONTRATO_EDGE.md)
+- [CLOUD_AI_SCHEDULER.md](CLOUD_AI_SCHEDULER.md)
+- [REPRODUCIR.md](REPRODUCIR.md)
+- [DEFENSA_Y_RESULTADOS.md](DEFENSA_Y_RESULTADOS.md)
+- [THIRD_PARTY.md](THIRD_PARTY.md)
+- [CLOUD_AI_ACCEPTANCE_20261208.md](CLOUD_AI_ACCEPTANCE_20261208.md)
+- [FINAL_ACCEPTANCE_20261207.md](FINAL_ACCEPTANCE_20261207.md)
+- [INDEPENDENT_REPRODUCTION_20261208.md](INDEPENDENT_REPRODUCTION_20261208.md)
+- [DESPLIEGUE_FINAL.md](DESPLIEGUE_FINAL.md)
+- [REVISION_DOCUMENTAL.md](REVISION_DOCUMENTAL.md)
 
-| Bloque | Referencias |
-|---|---|
-| C2–C4: fondo ambiental | [Partículas](DATOS_C2_FONDO_EMPIRICO.md), [Protocolo RESISTO](DATOS_C3_RESISTO.md), [resultados RESISTO](../resultados/resisto_climate/README.md), [estudio factorial](DATOS_C4_ESTUDIO_CONJUNTO.md) |
-| C5–C6: evidencia y zonas | [Evidencia](CLOUD_C5_ACEPTACION_DOS_PC.md), [zonas](CLOUD_C6_ACEPTACION_DOS_PC.md) |
-| C7: entrenamiento y distribución | [Entrenamiento](CLOUD_C7_REENTRENAMIENTO_20261206.md), [robustez](CLOUD_C7_ROBUSTEZ_20261206.md), [transferencia](CLOUD_C7_ACEPTACION_TRANSFERENCIA.md) |
-| P1: profiling | [Aceptación](P1_ACEPTACION_PROFILING_20261206.md), [perfil de incendio](P2C_PERFIL_INCENDIO_20261206.md) |
-| P2: capacidad | [Carga breve](P2_CAPACIDAD_NORMAL_20261206.md), [fallo sostenido](P2D_FALLO_SOSTENIDO_20261206.md), [capacidad sostenida](P2F_CAPACIDAD_SOSTENIDA.md) |
-| P3: comunicación y recursos | [Pérdidas](P3A_ACEPTACION_PERDIDAS_20261207.md), [TTD](P3B_TTD_CONTROL_ESPACIAL.md), [capturas](P3D_CAPTURA_INTERNA_FIRE_V2_CIERRE.md), [cuotas](P3E_RECURSOS_RESTRINGIDOS_20261207.md), [NetEm](P3F_NETWORK_STATUS_20261207.md) |
-| P4–P5: comparación y frecuencia | [Protocolo](P4_PAIRED_DETECTOR_PROTOCOL_20261207.md), [resultados](P4_P5_RESULTS_20261207.md) |
-| P6–P7: geometría y corrupción | [Protocolo](P6_P7_SPATIAL_FAULT_PROTOCOL_20261207.md), [resultados](P6_P7_RESULTS_P8_PROTOCOL_20261207.md) |
-| P8: multifoco | [Offline](P8_MULTI_FIRE_RESULTS_20261207.md), [online](P8_ONLINE_RESULTS_P9_PROTOCOL_20261207.md) |
-| P9–P10: ensayos nominales | [Estabilidad](P9_ENDURANCE_RESULTS_20261207.md), [incendio nominal](P10_NOMINAL_FIRE_RESULTS_20261207.md) |
+## P1–P10: protocolos y resultados
 
-## Interpretación del historial
+- [P10_NOMINAL_FIRE_RESULTS_20261207.md](P10_NOMINAL_FIRE_RESULTS_20261207.md)
+- [P1A_PROFILING_EDGE.md](P1A_PROFILING_EDGE.md)
+- [P1B_PROFILING_DISTRIBUIDO.md](P1B_PROFILING_DISTRIBUIDO.md)
+- [P1_ACEPTACION_PROFILING_20261206.md](P1_ACEPTACION_PROFILING_20261206.md)
+- [P2A_CAPTURA_ENSAYOS.md](P2A_CAPTURA_ENSAYOS.md)
+- [P2B_CAPACIDAD_ABLACION_20261206.md](P2B_CAPACIDAD_ABLACION_20261206.md)
+- [P2C_PERFIL_INCENDIO_20261206.md](P2C_PERFIL_INCENDIO_20261206.md)
+- [P2D_FALLO_SOSTENIDO_20261206.md](P2D_FALLO_SOSTENIDO_20261206.md)
+- [P2E_RECUPERACION_20261206.md](P2E_RECUPERACION_20261206.md)
+- [P2E_VERIFICACION_RECUPERACION.md](P2E_VERIFICACION_RECUPERACION.md)
+- [P2F_CAPACIDAD_SOSTENIDA.md](P2F_CAPACIDAD_SOSTENIDA.md)
+- [P2_CAPACIDAD_NORMAL_20261206.md](P2_CAPACIDAD_NORMAL_20261206.md)
+- [P3A_ACEPTACION_PERDIDAS_20261207.md](P3A_ACEPTACION_PERDIDAS_20261207.md)
+- [P3A_PERDIDAS_MQTT.md](P3A_PERDIDAS_MQTT.md)
+- [P3B_TTD_CONTROL_ESPACIAL.md](P3B_TTD_CONTROL_ESPACIAL.md)
+- [P3C_CAPTURAS_LAN_20261207.md](P3C_CAPTURAS_LAN_20261207.md)
+- [P3D_CAPTURA_INTERNA_FIRE_V2_CIERRE.md](P3D_CAPTURA_INTERNA_FIRE_V2_CIERRE.md)
+- [P3D_CAPTURA_INTERNA_NORMAL_V2.md](P3D_CAPTURA_INTERNA_NORMAL_V2.md)
+- [P3D_CAPTURA_INTERNA_PILOTO.md](P3D_CAPTURA_INTERNA_PILOTO.md)
+- [P3E_CGROUP_PRECHECK_20261207.md](P3E_CGROUP_PRECHECK_20261207.md)
+- [P3E_RECURSOS_BASELINE_20261207.md](P3E_RECURSOS_BASELINE_20261207.md)
+- [P3E_RECURSOS_RESTRINGIDOS_20261207.md](P3E_RECURSOS_RESTRINGIDOS_20261207.md)
+- [P3F_NETWORK_PROTOCOL_20261207.md](P3F_NETWORK_PROTOCOL_20261207.md)
+- [P3F_NETWORK_STATUS_20261207.md](P3F_NETWORK_STATUS_20261207.md)
+- [P4_P5_RESULTS_20261207.md](P4_P5_RESULTS_20261207.md)
+- [P4_PAIRED_DETECTOR_PROTOCOL_20261207.md](P4_PAIRED_DETECTOR_PROTOCOL_20261207.md)
+- [P6_P7_RESULTS_P8_PROTOCOL_20261207.md](P6_P7_RESULTS_P8_PROTOCOL_20261207.md)
+- [P6_P7_SPATIAL_FAULT_PROTOCOL_20261207.md](P6_P7_SPATIAL_FAULT_PROTOCOL_20261207.md)
+- [P8_MULTI_FIRE_RESULTS_20261207.md](P8_MULTI_FIRE_RESULTS_20261207.md)
+- [P8_ONLINE_RESULTS_P9_PROTOCOL_20261207.md](P8_ONLINE_RESULTS_P9_PROTOCOL_20261207.md)
+- [P9_ENDURANCE_RESULTS_20261207.md](P9_ENDURANCE_RESULTS_20261207.md)
 
-Los documentos fechados y los protocolos de fases anteriores se conservan como registros contemporáneos de las decisiones, resultados y limitaciones de cada etapa. Una tarea descrita como pendiente en un registro histórico no representa necesariamente una tarea pendiente en la versión final. Los despliegues históricos de un solo ordenador, las políticas alternativas y los candidatos experimentales no forman parte de la configuración operativa aceptada.
+## Cloud, agregación y ciclo de modelos
 
-La aceptación final se realizó sobre la revisión `1e08f9e`; la etiqueta técnica `wildfiresense-v4-final` incorpora la documentación de cierre sin cambios de runtime. La consolidación del código Cloud AI se publicó posteriormente en `a071eb31e71f4e7d906903483aa6740571eac356`. El recibo de aceptación describe el estado local en el momento de la prueba; su referencia a cambios todavía no publicados es histórica. Para conocer el estado vigente se utilizan los documentos de la primera sección.
+- [CLOUD_C5_ACEPTACION_DOS_PC.md](CLOUD_C5_ACEPTACION_DOS_PC.md)
+- [CLOUD_C5_EVIDENCIAS.md](CLOUD_C5_EVIDENCIAS.md)
+- [CLOUD_C6_ACEPTACION_DOS_PC.md](CLOUD_C6_ACEPTACION_DOS_PC.md)
+- [CLOUD_C6_ZONAS.md](CLOUD_C6_ZONAS.md)
+- [CLOUD_C7_ACEPTACION_TRANSFERENCIA.md](CLOUD_C7_ACEPTACION_TRANSFERENCIA.md)
+- [CLOUD_C7_REENTRENAMIENTO_20261206.md](CLOUD_C7_REENTRENAMIENTO_20261206.md)
+- [CLOUD_C7_ROBUSTEZ_20261206.md](CLOUD_C7_ROBUSTEZ_20261206.md)
+- [CLOUD_C7_TRANSFERENCIA.md](CLOUD_C7_TRANSFERENCIA.md)
+- [DASHBOARD_MULTIFOCUS_VIEW.md](DASHBOARD_MULTIFOCUS_VIEW.md)
+
+## Datos, escenarios y sensibilidad ambiental
+
+- [CIERRE_P0_CONTAMINACION_FONDO.md](CIERRE_P0_CONTAMINACION_FONDO.md)
+- [DATOS_C2_FONDO_EMPIRICO.md](DATOS_C2_FONDO_EMPIRICO.md)
+- [DATOS_C3_RESISTO.md](DATOS_C3_RESISTO.md)
+- [DATOS_C4_ESTUDIO_CONJUNTO.md](DATOS_C4_ESTUDIO_CONJUNTO.md)
+- [EDGE_DATOS_EXTERNOS_AUDITORIA.md](EDGE_DATOS_EXTERNOS_AUDITORIA.md)
+- [Escenarios_equipo.docx](Escenarios_equipo.docx)
+
+## Edge, RF, decisiones y alternativas experimentales
+
+- [AI_THRESHOLDS.md](AI_THRESHOLDS.md)
+- [DECISIONES.md](DECISIONES.md)
+- [POLITICA_B_NODO_AISLADO.md](POLITICA_B_NODO_AISLADO.md)
+- [POLITICA_B_SELLADO_Y_B2.md](POLITICA_B_SELLADO_Y_B2.md)
+- [RESULTADOS_EDGE_AI_20261122.md](RESULTADOS_EDGE_AI_20261122.md)
+- [RF_E1_CURVA_Y_CANDIDATO.md](RF_E1_CURVA_Y_CANDIDATO.md)
+- [V4_REORDENACION.md](V4_REORDENACION.md)
+- [V4_VALIDACION_MODELOS.md](V4_VALIDACION_MODELOS.md)
+
+## Otros registros y ejemplos
+
+- [CONSTRAINTS_AUDIT_20261207.md](CONSTRAINTS_AUDIT_20261207.md)
+- [FINAL_CONFIG_AUDIT.md](FINAL_CONFIG_AUDIT.md)
+- [RESULTADOS_V3_20261120.md](RESULTADOS_V3_20261120.md)
+- [telemetria_v1.json](telemetria_v1.json)
+
+## Adenda de aceptación
+
+- [Recibo estructurado 8 dic.](acceptance_20261208.json): transcripción de observaciones; no sustituye logs originales.
+
+## Evidencias y antecedentes
+
+- [Índice de evidencias](../evidencia/LEEME.md) y [experimentos](../evidencia/INDICE_EXPERIMENTOS.csv).
+- [Resultados derivados](../resultados/).
+- [Árbol histórico completo](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/tree/fa8ad009e24119eadd52be01c35e85820dc062ea) y [rama de archivo](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/tree/archive/pre-academic-cleanup-20261208).
+
+Documentos retirados de la lectura de entrega (conservados en la revisión histórica):
+
+- [CIERRE_INGENIERIA_20261206.md](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/blob/fa8ad009e24119eadd52be01c35e85820dc062ea/demos/edge1000-v4/docs/CIERRE_INGENIERIA_20261206.md)
+- [CLOUD_AUDIT_20261122.md](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/blob/fa8ad009e24119eadd52be01c35e85820dc062ea/demos/edge1000-v4/docs/CLOUD_AUDIT_20261122.md)
+- [DESPLIEGUE_DOS_ORDENADORES.md](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/blob/fa8ad009e24119eadd52be01c35e85820dc062ea/demos/edge1000-v4/docs/DESPLIEGUE_DOS_ORDENADORES.md)
+- [EDGE_AI_HANDOFF.md](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/blob/fa8ad009e24119eadd52be01c35e85820dc062ea/demos/edge1000-v4/docs/EDGE_AI_HANDOFF.md)
+- [EDGE_RELEASE_CHECKLIST.md](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/blob/fa8ad009e24119eadd52be01c35e85820dc062ea/demos/edge1000-v4/docs/EDGE_RELEASE_CHECKLIST.md)
+- [INTEGRACION_GITHUB_V4.md](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/blob/fa8ad009e24119eadd52be01c35e85820dc062ea/demos/edge1000-v4/docs/INTEGRACION_GITHUB_V4.md)
+- [INTEGRACION_V3.md](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/blob/fa8ad009e24119eadd52be01c35e85820dc062ea/demos/edge1000-v4/docs/INTEGRACION_V3.md)
+- [Informe_WildfireSense_Edge.pdf](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/blob/fa8ad009e24119eadd52be01c35e85820dc062ea/demos/edge1000-v4/docs/Informe_WildfireSense_Edge.pdf)
+- [PLAN_SIGUIENTE_AVANCE_DATOS_Y_ESCALADO.md](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/blob/fa8ad009e24119eadd52be01c35e85820dc062ea/demos/edge1000-v4/docs/PLAN_SIGUIENTE_AVANCE_DATOS_Y_ESCALADO.md)
+- [ROADMAP_TRES_SEMANAS.md](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/blob/fa8ad009e24119eadd52be01c35e85820dc062ea/demos/edge1000-v4/docs/ROADMAP_TRES_SEMANAS.md)

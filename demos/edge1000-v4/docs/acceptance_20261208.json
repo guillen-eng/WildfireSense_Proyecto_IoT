@@ -1,0 +1,78 @@
+{
+  "scope": "Transcription of operator acceptance records, 2026-12-08; not raw logs or new experimental data",
+  "code": "a071eb31e71f4e7d906903483aa6740571eac356",
+  "baseline": {
+    "version": "rf-a288fc78989a",
+    "sha256": "31fc35607f7dd8b147b6cb0bdcbd86e24484c8b8046f015c71fba614757c4a7b"
+  },
+  "normal": {
+    "nodes": 1000,
+    "clients": 1,
+    "published": 2000,
+    "accepted": 2000
+  },
+  "fire": {
+    "run": "ceca1265de65",
+    "nodes": 1000,
+    "clients": 1000,
+    "published": 47981,
+    "accepted": 47981,
+    "suspected_fire": 9,
+    "sos": 1,
+    "evidence_rows": 413
+  },
+  "archive": {
+    "integrity": "ok",
+    "original_tables_unchanged": 9,
+    "rows": 413,
+    "sorted_row_sha256": "728a9a4ffef7aa673f3d2920b61f23020180e217020b00c2939c89624a345b05"
+  },
+  "operational": {
+    "new_labels": 1,
+    "classes": 1,
+    "exported_rows": 99,
+    "min_new": 10,
+    "min_classes": 2,
+    "cooldown_s": 21600,
+    "interval_after_completion_s": 900,
+    "action": "skipped_insufficient",
+    "promotion": false
+  },
+  "c7": {
+    "source_snapshot_sha256": "53add41d16ff0b6ed5cdfb2fe5bc2ab0e5dd6a8f805268b85d94850a90c4f22b",
+    "labels": 3,
+    "classes": [
+      "fast_fire"
+    ],
+    "exported_rows": 3234,
+    "candidate": "rf-fea9148293b0",
+    "candidate_sha256": "15bcd205ee80e35a3a3f43a75aae1ee84c132b928260b8b941a24ea74ff17838",
+    "scenario_gate": [
+      9,
+      9
+    ],
+    "promotion": false
+  },
+  "concurrent": {
+    "samples": 19,
+    "readings_before": 51040,
+    "readings_after": 54701,
+    "global_before": 105,
+    "global_after": 112,
+    "zonal_before": 105,
+    "zonal_after": 112,
+    "seconds": 36.3
+  },
+  "regression": {
+    "linux_repository": 137,
+    "seconds": 57.026,
+    "host_package_local": 31
+  },
+  "limitations": [
+    "Same two physical hosts",
+    "No positive operational multiclass campaign",
+    "No field validation",
+    "No new raw data published",
+    "No proof of identical concurrent latency"
+  ]
+}

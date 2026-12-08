@@ -1,6 +1,6 @@
 # WildfireSense — Cloud AI acceptance record
 
-Date: 2026-12-08 (CET). Scope: independent two-PC REPRO installation. Evidence from operator terminal outputs and dashboard screenshot, not independent remote access by the author of this record. Base source commit: `9f0e29edb1845af1817c2892d0c80002c12c8020`; local archive/dashboard changes are not yet published as a final commit.
+Date: 2026-12-08 (CET). Scope: separate two-PC REPRO installation (same physical laboratory). Evidence from operator terminal outputs and dashboard screenshot, not independent remote access by the author of this record. Base source commit: `9f0e29edb1845af1817c2892d0c80002c12c8020`; local archive/dashboard/scheduler changes were subsequently consolidated in a071eb31e71f4e7d906903483aa6740571eac356.
 
 ## Acceptance results
 
@@ -44,3 +44,7 @@ The host scheduler checks every 15 minutes after the preceding service finishes,
 
 
 Raw terminal records, screenshots, SQLite snapshots and candidate artifacts are retained separately in the acceptance evidence bundle and on the two test hosts. This summary is not a substitute for these artifacts or for the P1–P10 evidence. The portable release templates must be checked before declaring a fresh final-revision installation reproducible.
+
+## Editorial clarification for academic closure
+
+The acceptance results above are operator-reported observations, not a new experiment on the academic branch. The historical C7 candidate rf-4928704aa2cc and its OOD study are distinct from rf-fea9148293b0. The portable package separately passed 31 host tests in the analysis environment; the precise GitHub CI and fresh exact-template results must be recorded independently. No change to the original P1–P10 manifest is required for this later acceptance. See [architecture](ARCHITECTURE.md), [defence](DEFENSA_Y_RESULTADOS.md) and [reproduction](REPRODUCIR.md).
