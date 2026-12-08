@@ -50,3 +50,7 @@ Gate C7 (36 episodios, 104.915 observaciones): accuracy 81,3573→81,8710%; macr
 Todos deben comprender la arquitectura completa. La distribución es una sugerencia de estudio, no una declaración de contribuciones efectivas.
 
 **Demostración:** mostrar servicios y hashes sin reiniciar; normal corto; fast_fire a tasa nominal si el tiempo lo permite (480 s simulados/reales a velocidad 1); explicar incidencia y etiquetas sin modificarlas; mostrar estado del timer y recibo C7 ya registrado; explicar los ensayos de pérdida mediante resultados archivados. No forzar un candidato ni provocar una desconexión del acceso SSH durante la presentación.
+
+## Comprobación de instalación limpia adicional
+
+[CI de cierre](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/actions/runs/48165693883) concluyó ambos trabajos con éxito. La prueba de un runner Linux aceptó 2.000/2.000 lecturas normales de 1.000 clientes, almacenó agregados y comprobó el estado skipped_no_new de una invocación del scheduler. No mide la latencia Windows–Linux ni sustituye la campaña de incendios. Ver [recibo](CI_ACCEPTANCE_20261208.md).

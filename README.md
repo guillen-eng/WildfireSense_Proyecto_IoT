@@ -65,7 +65,7 @@ Los denominadores, revisiones y límites se detallan en [resultados y defensa](d
 ## 4. Reproducción
 
 ```bash
-git clone --branch release/wildfiresense-academic-rc1 https://github.com/guillen-eng/WildfireSense_Proyecto_IoT.git
+git clone --branch release/wildfiresense-v4-final https://github.com/guillen-eng/WildfireSense_Proyecto_IoT.git
 cd WildfireSense_Proyecto_IoT/demos/edge1000-v4
 ```
 
@@ -73,12 +73,16 @@ La instalación vigente utiliza los Compose `docker-compose.scheduler-edge.yml` 
 
 La versión operativa validada es el RF `rf-a288fc78989a`, SHA-256 `31fc35607f7dd8b147b6cb0bdcbd86e24484c8b8046f015c71fba614757c4a7b`. La revisión de código consolidado es `a071eb31e71f4e7d906903483aa6740571eac356`. La etiqueta técnica anterior [wildfiresense-v4-final](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/tree/wildfiresense-v4-final) identifica la aceptación original, no el scheduler posterior. Los prototipos retirados del árbol académico se conservan íntegros en [la revisión histórica](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/tree/fa8ad009e24119eadd52be01c35e85820dc062ea); no se ha reescrito el historial.
 
-## 5. Límites y estado de entrega
+## 5. Validación de la entrega técnica
+
+[Recibo de CI](demos/edge1000-v4/docs/CI_ACCEPTANCE_20261208.md): 137 tests del repositorio y 31 del planificador, JavaScript, 408 hashes de evidencia, reconstrucción de tres tablas, 254 enlaces relativos y 96 fuentes Python en la revisión probada. Ambos trabajos CI concluyeron con éxito. La prueba de arranque verificó también la política operativa sin etiquetas nuevas. Los resultados se vinculan al commit probado, no a futuros cambios.
+
+## 6. Límites y estado de entrega
 
 - El entrenamiento positivo periódico se demostró sobre una copia C7 de una sola clase; la política operativa requiere diez etiquetas nuevas/modificadas y dos clases efectivas, con seis horas de separación entre ciclos completados. Con una etiqueta el scheduler correctamente no entrena.
 - Cambio de distribución, sensores correlacionados y cobertura limitada pueden producir falsas sospechas o ausencia de detección. La selección de evidencia introduce sesgo; el archivo persistente no tiene un límite global de tamaño.
 - MQTT anónimo y sin TLS y API local: solo laboratorio LAN de confianza; dashboard por túnel SSH. No exposición pública.
-- La aceptación física utilizó variantes locales equivalentes. Las nuevas plantillas requieren comprobación exacta; [Actions](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/actions) muestra los resultados reales de CI, no una garantía previa.
+- La aceptación física utilizó variantes locales equivalentes. El [CI de cierre](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/actions/runs/48165693883) validó las plantillas exactas en un runner Linux desechable: 1.000 clientes, 2.000/2.000 lecturas, Cloud conectado y scheduler sin nuevas etiquetas. No equivale a repetir toda la campaña en dos equipos.
 - Los permisos de redistribución de fuentes externas deben respetarse: [notas de procedencia](demos/edge1000-v4/docs/THIRD_PARTY.md). Las contribuciones y el uso de IA generativa deben confirmarse por los autores.
 
-La memoria académica R6 y su anexo se entregan por separado. Esta rama es una candidata de cierre documental; su promoción como rama predeterminada requiere aceptación del equipo y de las comprobaciones pendientes.
+La memoria académica R6 y su anexo se entregan por separado. Esta es la entrega técnica depurada. La entrega académica requiere confirmación de los autores, contribuciones y condiciones de datos externos; no se presenta como certificación de campo.

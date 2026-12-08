@@ -69,6 +69,10 @@ docker compose -f docker-compose.scheduler-cloud.yml --profile training config -
 
 La dirección reservada 192.0.2.10 sirve solo para validar la sintaxis. No ejecutar up con ella. Para una prueba nueva en VM/CI usar su IP real, servicios y volúmenes desechables independientes. La prueba de una máquina no es una aceptación física de dos máquinas. La [referencia P1–P10](DESPLIEGUE_FINAL.md) y el [procedimiento antiguo fijado](https://github.com/guillen-eng/WildfireSense_Proyecto_IoT/blob/fa8ad009e24119eadd52be01c35e85820dc062ea/demos/edge1000-v4/docs/REPRODUCIR.md) se conservan por trazabilidad; no seguirlos para sustituir el scheduler actual.
 
+## Comprobación limpia publicada
+
+El [recibo CI](CI_ACCEPTANCE_20261208.md) registra el arranque en un runner Linux desechable con las plantillas scheduler exactas, 1.000 clientes y 2.000 lecturas aceptadas, más una invocación del scheduler que correctamente no entrena. Las pruebas unitarias, hashes y validación de configuración son independientes de la prueba de integración. No reutilizar el workflow de CI en los dos equipos activos; no mide su latencia ni repite P1–P10.
+
 ## Alcance
 
 Seis clases y ocho características causales. Preaviso no equivale a sospecha corroborada. TTD se mide desde la ignición sintética; procesamiento/entrega en tiempo de ejecución. Los resultados negativos, fallos y límites son parte de la evidencia. La aceptación del 8 de diciembre corresponde al mismo laboratorio con instalación separada, no a otra infraestructura. No promover modelos por superar únicamente una puerta sintética.

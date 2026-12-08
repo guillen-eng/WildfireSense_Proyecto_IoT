@@ -4,6 +4,8 @@ La lectura principal describe la configuración vigente; los registros fechados 
 
 ## Lectura principal
 
+- [CI_ACCEPTANCE_20261208.md](CI_ACCEPTANCE_20261208.md): comprobación exacta de plantillas y regresión en runner limpio.
+
 - [ARCHITECTURE.md](ARCHITECTURE.md)
 - [CLOUD_CONTRATO_EDGE.md](CLOUD_CONTRATO_EDGE.md)
 - [CLOUD_AI_SCHEDULER.md](CLOUD_AI_SCHEDULER.md)
