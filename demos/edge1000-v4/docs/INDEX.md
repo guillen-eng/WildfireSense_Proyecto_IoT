@@ -4,7 +4,9 @@
 
 | Documento | Descripción |
 |---|---|
-| [Despliegue final](DESPLIEGUE_FINAL.md) | Topología, servicios, límites, persistencia y entrenamiento aislado |
+| [Instalación vigente con planificador](CLOUD_AI_SCHEDULER.md) | Despliegue dedicado, systemd, archivo de evidencias y dashboard |
+| [Aceptación Cloud AI](CLOUD_AI_ACCEPTANCE_20261208.md) | Registro del 8 de diciembre: migración, entrenamiento C7 y concurrencia |
+| [Despliegue técnico previo](DESPLIEGUE_FINAL.md) | Topología y restricciones de referencia de las campañas anteriores |
 | [Reproducción](REPRODUCIR.md) | Pruebas y evaluación reproducible |
 | [Independent reproduction](INDEPENDENT_REPRODUCTION_20261208.md) | Resultados de la auditoría independiente y límites |
 | [Aceptación final](FINAL_ACCEPTANCE_20261207.md) | Cierre físico en ambos ordenadores |
@@ -32,4 +34,4 @@
 
 Los documentos fechados y los protocolos de fases anteriores se conservan como registros contemporáneos de las decisiones, resultados y limitaciones de cada etapa. Una tarea descrita como pendiente en un registro histórico no representa necesariamente una tarea pendiente en la versión final. Los despliegues históricos de un solo ordenador, las políticas alternativas y los candidatos experimentales no forman parte de la configuración operativa aceptada.
 
-La aceptación final se realizó sobre la revisión `1e08f9e`; la etiqueta técnica `wildfiresense-v4-final` incorpora la documentación de cierre sin cambios de runtime. Para conocer el estado vigente se utilizan los documentos de la primera sección.
+La aceptación final se realizó sobre la revisión `1e08f9e`; la etiqueta técnica `wildfiresense-v4-final` incorpora la documentación de cierre sin cambios de runtime. La consolidación del código Cloud AI se publicó posteriormente en `a071eb31e71f4e7d906903483aa6740571eac356`. El recibo de aceptación describe el estado local en el momento de la prueba; su referencia a cambios todavía no publicados es histórica. Para conocer el estado vigente se utilizan los documentos de la primera sección.
