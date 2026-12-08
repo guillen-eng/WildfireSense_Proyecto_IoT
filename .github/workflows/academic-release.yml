@@ -51,3 +51,109 @@ jobs:
           docker compose -f docker-compose.scheduler-cloud.yml --profile training config --services
       - name: Check Markdown links and Python syntax
         run: python scripts/check_release_docs.py
+
+  fresh-template-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: demos/edge1000-v4
+    env:
+      EDGE_MQTT_PORT: "18883"
+      CLOUD_HTTP_PORT: "8091"
+      CLOUD_STATE_VOLUME: wf-repro-ci-state
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare disposable runner only
+        run: |
+          ip=$(ip -4 route get 192.0.2.10 | sed -n 's/.* src \([^ ]*\).*/\1/p')
+          test -n "$ip"
+          test -z "$(docker ps -aq --filter name=wf-iot-cloud-repro)"
+          test -z "$(docker volume ls -q --filter name=wf-repro-ci-state)"
+          mkdir -p "$RUNNER_TEMP/wf-models" "$RUNNER_TEMP/wf-receipts"
+          cp models/forest.json "$RUNNER_TEMP/wf-models/forest.json"
+          sudo install -d -m 755 /var/lib/wildfiresense-cloud-status
+          docker volume create "$CLOUD_STATE_VOLUME"
+          {
+            echo "EDGE_MQTT_BIND_IP=$ip"
+            echo "EDGE_MQTT_HOST=$ip"
+            echo "CLOUD_MODELS_DIR=$RUNNER_TEMP/wf-models"
+          } >> "$GITHUB_ENV"
+      - name: Build exact published runtime and trainer templates
+        run: |
+          docker compose -f docker-compose.scheduler-edge.yml build edge
+          docker compose -f docker-compose.scheduler-cloud.yml --profile training build cloud trainer
+          docker compose -f docker-compose.scheduler-edge.yml up -d --no-build mosquitto edge
+          docker compose -f docker-compose.scheduler-cloud.yml up -d --no-build cloud
+      - name: Wait for MQTT and Edge status
+        run: |
+          python - <<'PY'
+          import json, time, urllib.request
+          for _ in range(60):
+              try:
+                  with urllib.request.urlopen("http://127.0.0.1:8091/api/stats", timeout=3) as f:
+                      d=json.load(f)
+                  if d.get("mqtt_connected") and d.get("edge", {}).get("model") == "rf-a288fc78989a":
+                      break
+              except (OSError, ValueError, AttributeError):
+                  pass
+              time.sleep(2)
+          else:
+              raise SystemExit("Cloud did not receive Edge status")
+          PY
+      - name: Run nominal 1000-client fleet and wait for Cloud flush
+        run: |
+          docker compose -f docker-compose.scheduler-edge.yml run --rm --no-deps -T simulator python -m lab.mqtt_run --scene normal --nodes 1000 --clients 1000 --cycles 2 --period 10 --speed 1 --seed 42 > "$RUNNER_TEMP/wf-receipts/simulator.json"
+          python - <<'PY'
+          import json, os, time, urllib.request
+          from pathlib import Path
+          folder=Path(os.environ["RUNNER_TEMP"])/"wf-receipts"
+          d=json.loads((folder/"simulator.json").read_text())
+          assert d["clients"]==d["publishing_clients"]==d["distinct_nodes_sent"]==1000
+          assert d["sent"]==d["received"]==2000 and d["PDR"]==1
+          assert d["sos_sent"]==d["sos_received"]==0
+          assert d["stats_after"]["model"]=="rf-a288fc78989a"
+          for _ in range(30):
+              with urllib.request.urlopen("http://127.0.0.1:8091/api/stats", timeout=5) as f:
+                  s=json.load(f)
+              if s["mqtt_connected"] and (s["edge"] or {}).get("readings")==2000 and s["total_summaries"]>0 and s["total_zone_windows"]>=4:
+                  break
+              time.sleep(2)
+          else:
+              raise SystemExit("Cloud did not receive expected aggregates")
+          assert s["total_alerts"]==0, s
+          (folder/"cloud.json").write_text(json.dumps(s,indent=2))
+          print("2000/2000 accepted; 1000 independent clients; Cloud received global/zonal windows")
+          PY
+      - name: Exercise operational scheduler eligibility and read-only dashboard
+        run: |
+          image=$(docker image inspect wildfiresense-cloud-ai:trainer-archive-repro --format '{{.Id}}')
+          docker run --rm --network none "$image" python -c 'import inspect; from cloud.labels import training_rows; assert "training_evidence" in inspect.getsource(training_rows)'
+          python ops/scheduler/render_units.py --repo "$PWD" --baseline "$CLOUD_MODELS_DIR/forest.json" --trainer-image "$image" --out-dir "$RUNNER_TEMP/wf-units"
+          sudo python3 ops/scheduler/scheduler_status.py --repo "$PWD" --baseline "$CLOUD_MODELS_DIR/forest.json" --state-dir "$RUNNER_TEMP/wf-scheduler-state" --status-dir /var/lib/wildfiresense-cloud-status --receiver wf-iot-cloud-repro --trainer-image "$image"
+          curl -fsS http://127.0.0.1:8091/api/scheduler > "$RUNNER_TEMP/wf-receipts/scheduler.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"wf-receipts/scheduler.json").read_text())
+          assert d["available"] and d["status"]["phase"]=="completed", d
+          assert d["status"]["last_check"]["action"]=="skipped_no_new", d
+          assert d["status"]["last_check"]["effective_labels"]==0
+          assert d["status"]["last_candidate"] is None
+          PY
+          echo "31fc35607f7dd8b147b6cb0bdcbd86e24484c8b8046f015c71fba614757c4a7b  models/forest.json" | sha256sum -c -
+          echo "31fc35607f7dd8b147b6cb0bdcbd86e24484c8b8046f015c71fba614757c4a7b  $CLOUD_MODELS_DIR/forest.json" | sha256sum -c -
+      - name: Save CI receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fresh-template-smoke-receipts
+          path: ${{ runner.temp }}/wf-receipts
+          if-no-files-found: warn
+      - name: Stop disposable runner services
+        if: always()
+        run: |
+          docker compose -f docker-compose.scheduler-cloud.yml logs --tail 50 cloud || true
+          docker compose -f docker-compose.scheduler-edge.yml logs --tail 50 edge || true
+          docker compose -f docker-compose.scheduler-cloud.yml down || true
+          docker compose -f docker-compose.scheduler-edge.yml down || true
