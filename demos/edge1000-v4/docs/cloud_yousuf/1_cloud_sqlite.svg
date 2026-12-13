@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="1280" height="720" fill="#ffffff"/>
+  <text x="40" y="50" font-size="28" font-weight="700" fill="#0f172a">Cloud architecture and SQLite storage</text>
+  <text x="40" y="78" font-size="15" fill="#475569">PC2 (Linux, Docker) · receiver 0.5 CPU / 128 MiB · one SQLite file in WAL mode · source: cloud/app.py, cloud/readings.py</text>
+
+  <!-- Edge / broker -->
+  <rect x="40" y="120" width="210" height="520" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+  <text x="145" y="150" font-size="17" font-weight="700" text-anchor="middle" fill="#9a3412">PC1: Edge + broker</text>
+  <text x="145" y="172" font-size="13" text-anchor="middle" fill="#9a3412">MQTT topics (wildfiresense/…)</text>
+  <g font-size="14" fill="#7c2d12">
+    <text x="60" y="222">edge/alerts · QoS 1</text>
+    <text x="60" y="330">cloud/analysis · QoS 1</text>
+    <text x="60" y="350" font-size="12" fill="#9a3412">global + zonal summaries</text>
+    <text x="60" y="440">edge/evidence · QoS 1</text>
+    <text x="60" y="460" font-size="12" fill="#9a3412">readings around alarms</text>
+    <text x="60" y="560">edge/ping → cloud/pong</text>
+    <text x="60" y="590">cloud/ack (after storing)</text>
+  </g>
+
+  <!-- Receiver -->
+  <rect x="300" y="120" width="230" height="520" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="415" y="150" font-size="17" font-weight="700" text-anchor="middle" fill="#1e3a8a">Cloud receiver</text>
+  <g font-size="13.5" fill="#1e3a8a">
+    <text x="318" y="200">1. Validate payload</text>
+    <text x="318" y="220">   (type, size ≤ 64 KiB)</text>
+    <text x="318" y="250">2. Deduplicate</text>
+    <text x="318" y="270">   event_id / (run,node,boot,seq)</text>
+    <text x="318" y="300">3. Store in a transaction</text>
+    <text x="318" y="330">4. Application ACK by ID</text>
+    <text x="318" y="350">   (QoS 1 alone ≠ persisted)</text>
+    <text x="318" y="380">5. Prune display readings</text>
+    <text x="318" y="400">   older than 6 h per run</text>
+    <text x="318" y="440">Answer pong → Edge decides</text>
+    <text x="318" y="460">who computes global stats</text>
+    <text x="318" y="500">CLOUD_RETRAIN = 0</text>
+    <text x="318" y="520">(no training inside receiver)</text>
+  </g>
+
+  <!-- arrows topics -> receiver -->
+  <g stroke="#475569" stroke-width="2" marker-end="url(#a)">
+    <line x1="250" y1="217" x2="298" y2="217"/>
+    <line x1="250" y1="335" x2="298" y2="335"/>
+    <line x1="250" y1="445" x2="298" y2="445"/>
+  </g>
+  <line x1="298" y1="575" x2="252" y2="575" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- SQLite -->
+  <rect x="580" y="120" width="420" height="520" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+  <text x="790" y="150" font-size="17" font-weight="700" text-anchor="middle" fill="#14532d">SQLite: 10 tables</text>
+  <g font-size="13.5">
+    <!-- events -->
+    <text x="600" y="185" font-size="13" font-weight="700" fill="#166534">EVENTS (immutable log)</text>
+    <rect x="600" y="192" width="380" height="30" rx="6" fill="#dcfce7"/><text x="612" y="212" fill="#14532d"><tspan font-weight="700">alerts</tspan> · suspicions, prealerts, SOS (unique event_hash)</text>
+    <text x="600" y="248" font-size="13" font-weight="700" fill="#166534">AGGREGATES</text>
+    <rect x="600" y="255" width="380" height="30" rx="6" fill="#dcfce7"/><text x="612" y="275" fill="#14532d"><tspan font-weight="700">summaries</tspan> · global PM2.5 mean/max (Edge or Cloud)</text>
+    <rect x="600" y="290" width="380" height="30" rx="6" fill="#dcfce7"/><text x="612" y="310" fill="#14532d"><tspan font-weight="700">zone_windows</tspan> · 64 zones × 4 variables, every 5 s</text>
+    <text x="600" y="346" font-size="13" font-weight="700" fill="#166534">EVIDENCE (raw readings)</text>
+    <rect x="600" y="353" width="380" height="30" rx="6" fill="#dcfce7"/><text x="612" y="373" fill="#14532d"><tspan font-weight="700">readings</tspan> · dashboard window, last 6 h</text>
+    <rect x="600" y="388" width="380" height="30" rx="6" fill="#dcfce7"/><text x="612" y="408" fill="#14532d"><tspan font-weight="700">training_evidence</tspan> · persistent mirror, no deletion</text>
+    <text x="600" y="444" font-size="13" font-weight="700" fill="#166534">REVIEW AND REFERENCE</text>
+    <rect x="600" y="451" width="380" height="30" rx="6" fill="#dcfce7"/><text x="612" y="471" fill="#14532d"><tspan font-weight="700">labels</tspan> · incident → correct/incorrect + class</text>
+    <rect x="600" y="486" width="380" height="30" rx="6" fill="#dcfce7"/><text x="612" y="506" fill="#14532d"><tspan font-weight="700">truth</tspan> · known scenario per run (lab only)</text>
+    <rect x="600" y="521" width="380" height="30" rx="6" fill="#dcfce7"/><text x="612" y="541" fill="#14532d"><tspan font-weight="700">nodes</tspan> · 1,024 grid cells → zone, x, y</text>
+    <text x="600" y="577" font-size="13" font-weight="700" fill="#166534">MODEL METADATA (legacy, not operational)</text>
+    <rect x="600" y="584" width="185" height="30" rx="6" fill="#f1f5f9"/><text x="612" y="604" fill="#334155"><tspan font-weight="700">models</tspan></text>
+    <rect x="795" y="584" width="185" height="30" rx="6" fill="#f1f5f9"/><text x="807" y="604" fill="#334155"><tspan font-weight="700">retrain_runs</tspan></text>
+  </g>
+  <line x1="530" y1="380" x2="578" y2="380" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- HTTP / dashboard -->
+  <rect x="1050" y="120" width="190" height="250" rx="14" fill="#faf5ff" stroke="#a855f7" stroke-width="2"/>
+  <text x="1145" y="150" font-size="17" font-weight="700" text-anchor="middle" fill="#581c87">HTTP API</text>
+  <g font-size="13" fill="#581c87">
+    <text x="1066" y="180">GET health, stats</text>
+    <text x="1066" y="200">GET alerts, incidents</text>
+    <text x="1066" y="220">GET readings, zones</text>
+    <text x="1066" y="240">GET summaries, nodes</text>
+    <text x="1066" y="260">GET scheduler (read-only)</text>
+    <text x="1066" y="290" font-weight="700">POST labels, truth</text>
+    <text x="1066" y="325">Dashboard via SSH tunnel</text>
+    <text x="1066" y="345">(no public exposure)</text>
+  </g>
+  <line x1="1000" y1="245" x2="1048" y2="245" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="1050" y="400" width="190" height="240" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+  <text x="1145" y="430" font-size="17" font-weight="700" text-anchor="middle" fill="#713f12">Host scheduler</text>
+  <g font-size="13" fill="#713f12">
+    <text x="1066" y="460">Takes a consistent</text>
+    <text x="1066" y="480">SQLite backup</text>
+    <text x="1066" y="500">(online backup API)</text>
+    <text x="1066" y="530">Reads labels +</text>
+    <text x="1066" y="550">training_evidence</text>
+    <text x="1066" y="580">Never writes to the</text>
+    <text x="1066" y="600">live database</text>
+  </g>
+  <line x1="1000" y1="480" x2="1048" y2="480" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+
+  <text x="40" y="685" font-size="13" fill="#64748b">Why SQLite: one local receiver, transactions + unique keys for deduplication, consistent backup for isolated training, no separate DB server. Limit: serialised writes and no global size cap on the training archive.</text>
+</svg>
