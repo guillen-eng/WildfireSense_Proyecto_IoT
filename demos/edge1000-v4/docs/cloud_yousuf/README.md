@@ -8,7 +8,9 @@ Material de esta carpeta:
 |---|---|
 | `1_cloud_sqlite.png/.svg` | Diapositiva de arquitectura Cloud y SQLite |
 | `2_scheduler_gate_rollback.png/.svg` | Diapositiva de reentrenamiento, gate y rollback |
-| `capturas/01..06_*.png` | Capturas reales del dashboard (ver condiciones abajo) |
+| `capturas/01..06_*.png` | Capturas reales del dashboard en una reproducción local (ver condiciones abajo) |
+| `capturas_linux/*.jpeg` | Capturas de la instalación real en PC2 Linux: timer del scheduler y dashboard |
+| `slides/A_*.png`, `slides/B_*.png` | Versiones simplificadas en inglés para las diapositivas de la defensa |
 
 ---
 
@@ -44,7 +46,7 @@ Los preavisos, el SOS y los eventos de salud no entran en la agrupación. El das
 
 Idea para defenderlo: **C5, C6 y C7 demuestran que el mecanismo funciona. Las pruebas operativas demuestran que la instalación real hace lo correcto con pocos datos. El CI demuestra que el código y las plantillas se pueden reproducir.**
 
-**Hueco en el informe R8:** cita C6 y C7 pero **no nombra C5**. El contenido está en el apartado 4.3 ("incident evidence") sin la etiqueta. Si podéis tocarlo, bastaría con añadir "(C5)" en ese apartado y en el mapa de experimentos de la introducción.
+En la versión final del informe (R8.3), C5 ya aparece nombrado en el mapa de experimentos y en el apartado de evidencias de incidentes.
 
 ---
 
@@ -61,7 +63,16 @@ Son **capturas reales** del dashboard de la rama release, tomadas el 12/12/2026 
 | `05_modelo_reentrenamiento.png` | Con `CLOUD_RETRAIN=0`, como en la instalación real. Aquí sale "Planificador externo sin estado disponible" porque el scheduler solo corre en el Linux de PC2 |
 | `06_historial_avisos.png` | Historial de avisos recibidos |
 
-**Lo que falta y solo se puede sacar del PC Linux (Joan o Abel):** la pantalla del planificador con su estado real, que según la aceptación del 8 dic. muestra "1/10 etiquetas nuevas, 1/2 clases efectivas, sin promoción automática". Pídeles esa captura.
+### Capturas de la instalación real en PC2 Linux (carpeta `capturas_linux/`)
+
+Capturas facilitadas por el equipo el 12/12/2026 desde el PC Linux operativo, sin forzar ningún reentrenamiento:
+
+| Archivo | Qué muestra |
+|---|---|
+| `scheduler_terminal_pc2.jpeg` | `wf-scheduler-operational.timer` activo desde el 10 dic., comprobación cada 15 min tras terminar la anterior; `/api/scheduler` devuelve `skipped_insufficient` (1 etiqueta efectiva nueva, 1 clase `fast_fire`, política 10 etiquetas / 2 clases / 6 h), `last_candidate: null`, `exit_code: 0` |
+| `dashboard_scheduler_pc2.jpeg` | Dashboard de la instalación real: incidente etiquetado `fast_fire` (manual), planificador externo "Datos insuficientes · 1/10 etiquetas nuevas · 1/2 clases efectivas · sin promoción automática", modelo `rf-a288fc78989a` |
+
+Para explicar un caso positivo de reentrenamiento se usan los resultados archivados de C7, separados de esta comprobación operativa.
 
 ---
 
@@ -77,9 +88,17 @@ Reglas del guion oficial (`DEFENSA_Y_RESULTADOS.md`): no forzar un candidato, no
 
 ---
 
-## 5. Pendiente para el grupo
+## 5. Aportaciones de Yousuf Harkaoui Ftili
 
-- **Contribuciones individuales:** la sección está vacía en el informe R8.
-- **Confirmar si la memoria final es la R6 o la R8** y dónde está el anexo, que no está en el repo.
-- **Captura del planificador** en el PC Linux (estado real del timer).
-- **Nombrar C5** en el apartado 4.3 del informe y en el mapa de experimentos.
+Área asignada en el informe R8.3: *Cloud architecture, data persistence, dashboard visualisation, model retraining and validation.*
+
+Aportaciones concretas registradas en esta carpeta:
+
+- Revisión del código Cloud de la entrega (`cloud/app.py`, `cloud/readings.py`, `cloud/incidents.py`, `cloud/labels.py`, `ops/scheduler/`, `lab/model_gate.py`, `lab/model_exchange.py`) y documentación de su funcionamiento.
+- Esquema de la arquitectura Cloud y del almacenamiento SQLite (10 tablas, flujo MQTT → receptor → SQLite → API/dashboard).
+- Esquema del ciclo de reentrenamiento: scheduler, trainer aislado, gate sintético, transferencia manual y rollback.
+- Reproducción local del sistema (broker, Edge y Cloud con Docker) con escenarios normal, fast_fire y dual_fire, y capturas del dashboard, incluido el etiquetado manual de un incidente.
+- Explicación de cómo se almacenan, agrupan y etiquetan los incidentes.
+- Clasificación de C5, C6 y C7 frente a las pruebas operativas y el CI, con sus cifras.
+- Revisión de los apartados Cloud del informe frente al repositorio (cifras coherentes; propuesta de nombrar C5, incorporada en R8.3).
+- Guion de pantallas Cloud para la demostración.

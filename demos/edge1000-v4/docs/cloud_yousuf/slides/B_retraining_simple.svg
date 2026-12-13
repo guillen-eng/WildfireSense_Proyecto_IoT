@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="1280" height="720" fill="#ffffff"/>
+  <text x="60" y="70" font-size="34" font-weight="700" fill="#0f172a">Periodic retraining and model validation</text>
+  <text x="60" y="105" font-size="18" fill="#64748b">Every step is checked; nothing reaches the Edge automatically</text>
+
+  <!-- 5 steps -->
+  <g>
+    <rect x="40" y="170" width="210" height="220" rx="18" fill="#faf5ff" stroke="#a855f7" stroke-width="3"/>
+    <text x="145" y="215" font-size="40" font-weight="700" text-anchor="middle" fill="#a855f7">1</text>
+    <text x="145" y="255" font-size="22" font-weight="700" text-anchor="middle" fill="#581c87">Review</text>
+    <text x="145" y="292" font-size="16" text-anchor="middle" fill="#581c87">Operator labels</text>
+    <text x="145" y="316" font-size="16" text-anchor="middle" fill="#581c87">incidents in the</text>
+    <text x="145" y="340" font-size="16" text-anchor="middle" fill="#581c87">dashboard</text>
+  </g>
+  <line x1="250" y1="280" x2="288" y2="280" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <g>
+    <rect x="290" y="170" width="210" height="220" rx="18" fill="#fefce8" stroke="#eab308" stroke-width="3"/>
+    <text x="395" y="215" font-size="40" font-weight="700" text-anchor="middle" fill="#ca8a04">2</text>
+    <text x="395" y="255" font-size="22" font-weight="700" text-anchor="middle" fill="#713f12">Scheduler</text>
+    <text x="395" y="292" font-size="16" text-anchor="middle" fill="#713f12">Every 15 min:</text>
+    <text x="395" y="316" font-size="16" text-anchor="middle" fill="#713f12">≥ 10 new labels</text>
+    <text x="395" y="340" font-size="16" text-anchor="middle" fill="#713f12">≥ 2 classes</text>
+    <text x="395" y="364" font-size="16" text-anchor="middle" fill="#713f12">≥ 6 h since last run</text>
+  </g>
+  <line x1="500" y1="280" x2="538" y2="280" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <g>
+    <rect x="540" y="170" width="210" height="220" rx="18" fill="#eff6ff" stroke="#3b82f6" stroke-width="3"/>
+    <text x="645" y="215" font-size="40" font-weight="700" text-anchor="middle" fill="#2563eb">3</text>
+    <text x="645" y="255" font-size="22" font-weight="700" text-anchor="middle" fill="#1e3a8a">Isolated trainer</text>
+    <text x="645" y="292" font-size="16" text-anchor="middle" fill="#1e3a8a">No network</text>
+    <text x="645" y="316" font-size="16" text-anchor="middle" fill="#1e3a8a">1 CPU · 3 GiB</text>
+    <text x="645" y="340" font-size="16" text-anchor="middle" fill="#1e3a8a">Read-only snapshot</text>
+  </g>
+  <line x1="750" y1="280" x2="788" y2="280" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <g>
+    <rect x="790" y="170" width="210" height="220" rx="18" fill="#f0fdf4" stroke="#22c55e" stroke-width="3"/>
+    <text x="895" y="215" font-size="40" font-weight="700" text-anchor="middle" fill="#16a34a">4</text>
+    <text x="895" y="255" font-size="22" font-weight="700" text-anchor="middle" fill="#14532d">Gate</text>
+    <text x="895" y="292" font-size="16" text-anchor="middle" fill="#14532d">Not worse than</text>
+    <text x="895" y="316" font-size="16" text-anchor="middle" fill="#14532d">the current model</text>
+    <text x="895" y="340" font-size="16" text-anchor="middle" fill="#14532d">+ 9 team scenarios</text>
+  </g>
+  <line x1="1000" y1="280" x2="1038" y2="280" stroke="#475569" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#a)"/>
+  <g>
+    <rect x="1040" y="170" width="210" height="220" rx="18" fill="#fff1f2" stroke="#f43f5e" stroke-width="3"/>
+    <text x="1145" y="215" font-size="40" font-weight="700" text-anchor="middle" fill="#e11d48">5</text>
+    <text x="1145" y="255" font-size="22" font-weight="700" text-anchor="middle" fill="#881337">Manual transfer</text>
+    <text x="1145" y="292" font-size="16" text-anchor="middle" fill="#881337">SHA-256 checked</text>
+    <text x="1145" y="316" font-size="16" text-anchor="middle" fill="#881337">Atomic swap</text>
+    <text x="1145" y="340" font-size="16" text-anchor="middle" fill="#881337">Exact rollback</text>
+  </g>
+
+  <!-- Two cases -->
+  <rect x="40" y="440" width="590" height="200" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="70" y="485" font-size="22" font-weight="700" fill="#0f172a">Operational check (PC2 Linux)</text>
+  <text x="70" y="525" font-size="18" fill="#334155">1/10 new labels · 1/2 classes</text>
+  <text x="70" y="560" font-size="18" fill="#334155">→ training deferred (skipped_insufficient)</text>
+  <text x="70" y="595" font-size="18" fill="#334155">Active model unchanged: rf-a288fc78989a</text>
+
+  <rect x="660" y="440" width="590" height="200" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="690" y="485" font-size="22" font-weight="700" fill="#0f172a">Positive experiment C7 (offline)</text>
+  <text x="690" y="525" font-size="18" fill="#334155">3,234 rows · accuracy 81.36 → 81.87 %</text>
+  <text x="690" y="560" font-size="18" fill="#334155">12/12 fires · 0/24 false alarms · 9/9 scenarios</text>
+  <text x="690" y="595" font-size="18" fill="#334155">Candidate accepted by gate · not promoted</text>
+
+  <text x="640" y="690" font-size="18" font-weight="700" text-anchor="middle" fill="#0f172a">No automatic model promotion</text>
+</svg>

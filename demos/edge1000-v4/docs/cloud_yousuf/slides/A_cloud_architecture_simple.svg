@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="1280" height="720" fill="#ffffff"/>
+  <text x="60" y="70" font-size="34" font-weight="700" fill="#0f172a">Cloud architecture</text>
+  <text x="60" y="105" font-size="18" fill="#64748b">Edge decides and selects; Cloud stores, shows and learns</text>
+
+  <!-- Edge -->
+  <rect x="60" y="200" width="230" height="200" rx="18" fill="#fff7ed" stroke="#fb923c" stroke-width="3"/>
+  <text x="175" y="250" font-size="24" font-weight="700" text-anchor="middle" fill="#9a3412">Edge (PC1)</text>
+  <text x="175" y="290" font-size="17" text-anchor="middle" fill="#7c2d12">Alerts</text>
+  <text x="175" y="318" font-size="17" text-anchor="middle" fill="#7c2d12">Summaries</text>
+  <text x="175" y="346" font-size="17" text-anchor="middle" fill="#7c2d12">Incident evidence</text>
+
+  <line x1="290" y1="300" x2="368" y2="300" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="329" y="285" font-size="15" text-anchor="middle" fill="#475569">MQTT</text>
+  <line x1="368" y1="345" x2="292" y2="345" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="329" y="372" font-size="15" text-anchor="middle" fill="#475569">ACK</text>
+
+  <!-- Receiver -->
+  <rect x="370" y="200" width="230" height="200" rx="18" fill="#eff6ff" stroke="#3b82f6" stroke-width="3"/>
+  <text x="485" y="250" font-size="24" font-weight="700" text-anchor="middle" fill="#1e3a8a">Receiver</text>
+  <text x="485" y="290" font-size="17" text-anchor="middle" fill="#1e3a8a">Validate</text>
+  <text x="485" y="318" font-size="17" text-anchor="middle" fill="#1e3a8a">Deduplicate</text>
+  <text x="485" y="346" font-size="17" text-anchor="middle" fill="#1e3a8a">Store, then ACK</text>
+
+  <line x1="600" y1="300" x2="678" y2="300" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+
+  <!-- SQLite -->
+  <rect x="680" y="160" width="300" height="280" rx="18" fill="#f0fdf4" stroke="#22c55e" stroke-width="3"/>
+  <text x="830" y="205" font-size="24" font-weight="700" text-anchor="middle" fill="#14532d">SQLite</text>
+  <rect x="705" y="225" width="250" height="52" rx="10" fill="#dcfce7"/>
+  <text x="830" y="258" font-size="18" text-anchor="middle" fill="#14532d">Alerts (immutable log)</text>
+  <rect x="705" y="287" width="250" height="52" rx="10" fill="#dcfce7"/>
+  <text x="830" y="320" font-size="18" text-anchor="middle" fill="#14532d">Summaries · evidence</text>
+  <rect x="705" y="349" width="250" height="52" rx="10" fill="#dcfce7"/>
+  <text x="830" y="382" font-size="18" text-anchor="middle" fill="#14532d">Labels · training archive</text>
+
+  <!-- Dashboard -->
+  <line x1="980" y1="250" x2="1058" y2="250" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="1060" y="170" width="170" height="160" rx="18" fill="#faf5ff" stroke="#a855f7" stroke-width="3"/>
+  <text x="1145" y="215" font-size="22" font-weight="700" text-anchor="middle" fill="#581c87">Dashboard</text>
+  <text x="1145" y="252" font-size="16" text-anchor="middle" fill="#581c87">Incidents · map</text>
+  <text x="1145" y="278" font-size="16" text-anchor="middle" fill="#581c87">History · zones</text>
+  <text x="1145" y="304" font-size="16" text-anchor="middle" fill="#581c87">Manual labels</text>
+
+  <!-- Scheduler -->
+  <line x1="830" y1="440" x2="830" y2="508" stroke="#475569" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#a)"/>
+  <text x="845" y="482" font-size="15" fill="#475569">consistent snapshot</text>
+  <rect x="680" y="510" width="300" height="110" rx="18" fill="#fefce8" stroke="#eab308" stroke-width="3"/>
+  <text x="830" y="553" font-size="22" font-weight="700" text-anchor="middle" fill="#713f12">Retraining scheduler</text>
+  <text x="830" y="588" font-size="16" text-anchor="middle" fill="#713f12">Linux host · isolated trainer</text>
+
+  <!-- Bottom notes -->
+  <g font-size="17" fill="#334155">
+    <text x="60" y="500">• Critical detection stays at the Edge</text>
+    <text x="60" y="532">• QoS 1 + application ACK + deduplication</text>
+    <text x="60" y="564">• Evidence = readings around each alarm</text>
+    <text x="60" y="596">• No public exposure (SSH tunnel)</text>
+  </g>
+  <text x="60" y="680" font-size="14" fill="#94a3b8">PC2 Linux · receiver 0.5 CPU / 128 MiB · one SQLite file (WAL)</text>
+</svg>
