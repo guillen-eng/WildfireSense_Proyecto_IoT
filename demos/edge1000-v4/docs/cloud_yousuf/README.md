@@ -11,6 +11,7 @@ Material de esta carpeta:
 | `capturas/01..06_*.png` | Capturas reales del dashboard en una reproducción local (ver condiciones abajo) |
 | `capturas_linux/*.jpeg` | Capturas de la instalación real en PC2 Linux: timer del scheduler y dashboard |
 | `slides/A_*.png`, `slides/B_*.png` | Versiones simplificadas en inglés para las diapositivas de la defensa |
+| `slides/WildfireSense_Cloud_Yousuf.pptx` | 5 diapositivas de la parte Cloud en inglés, con guion en las notas del orador |
 
 ---
 
